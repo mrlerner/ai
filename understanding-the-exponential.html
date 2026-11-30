@@ -311,11 +311,11 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
 <div class="page">
 
 <header class="top">
-  <p class="eyebrow">A reader's guide · figures as of November 30, 2026</p>
+  <p class="eyebrow">Figures as of November 30, 2026</p>
   <h1>Understanding the Exponential</h1>
-  <p class="lede">People expect progress to add: next year about as much better as last year. AI progress has been multiplying instead, and the difference is small at first and then enormous. This page shows the curve, checks the experts against it, and then tries to say what it means.</p>
+  <p class="lede">We expect next year to be about as much better as last year. AI has been multiplying instead. Three charts: how fast, whether the forecasters saw it coming, and who is cashing in.</p>
   <div class="guess" id="guess">
-    <p class="gq"><b>Before you read on, one guess.</b> In March 2025 the longest task an AI could finish on its own took a person about one hour. In late 2023 it had been four minutes. What was it eighteen months after that one-hour mark, in September 2026?</p>
+    <p class="gq"><b>One guess first.</b> In late 2023 the longest task an AI could finish on its own took a person four minutes. By March 2025 it was one hour. What was it in September 2026?</p>
     <div class="chips" role="group" aria-label="Your guess">
       <button type="button" class="chip" data-guess="2">2 hours</button>
       <button type="button" class="chip" data-guess="5">5 hours</button>
@@ -328,14 +328,13 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
 
 <section id="where">
   <div class="col">
-    <p class="eyebrow">Part 1 · The best-measured curve</p>
-    <h2>The longest task AI can finish on its own: projected, measured, and where it goes next</h2>
-    <p>Each dot is a record: the longest software task the best AI model of the day could finish unaided, half the time, as measured by <a href="https://metr.org/time-horizons/">METR</a>. The scale on the left steps up through units of human work: from a second, to one person's year, to a company's year.</p>
-    <p>Past today there are three scenarios. Choose the one you believe and follow it to 2031.</p>
+    <p class="eyebrow">1 · The curve</p>
+    <h2>On the current trend, AI does a company's year of work by 2031</h2>
+    <p>Each dot is the longest software task the best AI model could finish unaided, half the time, as measured by <a href="https://metr.org/time-horizons/">METR</a>. Past today there are three scenarios. Pick one and follow it out.</p>
   </div>
 
   <figure class="fig" id="fig-horizon">
-    <div class="fig-title">Longest task an AI model can complete on its own: measured to 2026, three scenarios to 2031</div>
+    <div class="fig-title">Longest task an AI model can complete on its own</div>
     <div class="legend">
       <span><i class="key-dot"></i>Measured record</span>
       <span><i class="key-solid b"></i>Selected scenario</span>
@@ -346,107 +345,65 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
       <div class="scn" data-scn="low" role="button" tabindex="0" aria-pressed="false">
         <div class="kind">Low</div>
         <div class="stitle">It slows to the old pace</div>
-        <div class="space">×3.3 a year · doubles every 7 months</div>
-        <p><b>What it assumes.</b> The speed-up since 2024 fades and progress returns to its 2019–24 rate.</p>
-        <p><b>Who expects it.</b> METR's first projection in 2025, and the analysts who forecast a slowdown for 2026.</p>
-        <p><b>Record so far.</b> Too low twice. This pace predicted 11 hours for September 2026. The record was 40.</p>
+        <div class="space">×3.3 a year</div>
+        <p>Progress falls back to its 2019–24 rate. METR projected this in 2025, and the record has already beaten it twice.</p>
       </div>
       <div class="scn" data-scn="med" role="button" tabindex="0" aria-pressed="true">
         <div class="kind">Medium</div>
         <div class="stitle">The pace since 2024 holds</div>
-        <div class="space">×10 a year · doubles every 3.6 months</div>
-        <p><b>What it assumes.</b> Tasks keep getting ten times longer each year, the average pace of the public record from 2024 to 2026.</p>
-        <p><b>Who expects it.</b> METR's November 2026 fit. Anthropic describes the same pace. Situational Awareness, written in 2024, is on this path.</p>
-        <p><b>Record so far.</b> The best fit to the last two and a half years of records.</p>
+        <div class="space">×10 a year</div>
+        <p>The last two and a half years continue. This is METR's own fit to the record.</p>
       </div>
       <div class="scn" data-scn="high" role="button" tabindex="0" aria-pressed="false">
         <div class="kind">High</div>
         <div class="stitle">The 2026 speed-up holds</div>
-        <div class="space">×100 a year · doubles every 1.8 months</div>
-        <p><b>What it assumes.</b> Progress stays twice as fast as it was in 2024–25. That is what METR found inside Anthropic in October 2026, because AI now does part of the research.</p>
-        <p><b>Who expects it.</b> AI 2027's authors, whose model has each doubling arrive sooner than the last.</p>
-        <p><b>Record so far.</b> Measured inside one lab, and for seven months on METR's hardest public tests (a 1.65-month doubling, which METR calls noisy).</p>
+        <div class="space">×100 a year</div>
+        <p>Progress stays twice as fast as in 2024–25, which is what METR measured inside Anthropic in October. Seven months of noisy data support it.</p>
       </div>
     </div>
     <details class="tv">
-      <summary>Show the measurements as a table</summary>
+      <summary>Show the measurements</summary>
       <div class="scroll"><table>
         <thead><tr><th>Model</th><th>Lab</th><th>Released</th><th class="num">Longest task at 50% success</th></tr></thead>
         <tbody id="hz-table"></tbody>
       </table></div>
     </details>
-    <figcaption>Source for the dots: METR. Records through 2025 are from its original task set; 2026 records are from the harder combined set in its November 20, 2026 update. The latest record, 40 hours, has a 95% range of 13 hours to over a year of one person's work. Each scenario extends that record at a steady pace: a doubling every 7 months (METR's 2019–24 trend), every 3.61 months (its 2024–26 trend), or every 1.8 months (twice the 2024–26 pace, in line with the speed-up METR measured at Anthropic). The lines are this page's arithmetic. METR itself projects only to mid-2027, where its tests run out at 200-hour tasks. A workday is 8 hours, a work week 40, a year of one person's work 2,000. Above that, lengths are given as the size of team or company that does the same amount of work in a year, because no single task is that long.</figcaption>
+    <figcaption>Source: METR, through its November 20, 2026 update. Scenario lines are arithmetic from the 40-hour record at a doubling every 7, 3.6 or 1.8 months. Above one person's year, lengths are shown as the size of team that does the same work in a year.</figcaption>
   </figure>
 
-
-  <div class="col">
-    <h3>The same three scenarios as a staircase</h3>
-    <p>Growth that multiplies is hard to picture as a size and easy to picture as a schedule. Each rung below is ten times the one before. Low climbs one rung every two years, Medium one a year, High one every six months.</p>
-  </div>
   <div class="fig">
-    <div class="fig-title">When AI can finish each size of job on its own, half the time</div>
+    <div class="fig-title">When AI can do each size of job alone</div>
+    <div class="fig-sub">Each rung is ten times the last. Low climbs one every two years, Medium one a year, High one every six months.</div>
     <div class="scroll"><table class="stairs">
       <thead><tr><th>The job is the size of</th><th>Low</th><th>Medium</th><th>High</th></tr></thead>
       <tbody id="stairs"></tbody>
     </table></div>
-    <figcaption>Dates are when each scenario's line crosses that size, starting from the 40-hour record of September 2026. They are arithmetic on a steady pace and are not forecasts from METR. Nothing above 200 hours can be tested today.</figcaption>
   </div>
 
   <div class="col">
-    <h3>Two numbers that sound alike</h3>
-    <p>"Ten times a year" and "twice as fast" measure different things. Ten times a year is how much longer the tasks get: one hour in early 2025, 40 hours in late 2026. Twice as fast compares one period's speed with another's. Progress that is twice as fast packs twice as many doublings into a year, so ×3.3 a year becomes ×10, and ×10 becomes ×100. The three scenarios are those three speeds.</p>
-    <h3>Which one to believe</h3>
-    <p>This page's pick is Medium, with the newest evidence pointing above it. Medium is the pace the public record has followed for two and a half years, and the forecasts that it would slow during 2026 did not come true. Low has been tested and came in under the record twice. High is what METR's finding at Anthropic implies if it carries over to task length, and it matches seven months of noisy data from METR's hardest tests.</p>
-    <p>All three are far above what a straight line gives. Extend the last 18 months of gains in a straight line, the way most people do in their heads, and 2031 comes out at 170 hours. That is 90 times below even the Low scenario.</p>
-  </div>
-
-  <div class="col"><h3>How far to trust the measurement</h3></div>
-  <div class="brakes">
-    <div><h3>The newest points are barely measurable</h3><p>The 40-hour record has a 95% range of 13 hours to more than a year of one person's work. METR's first task set topped out at 30-hour tasks and models passed it within a year.</p></div>
-    <div><h3>Half the time is not most of the time</h3><p>At 80% reliability the lengths are 4 to 10 times shorter. Most real work needs better than a coin flip.</p></div>
-    <div><h3>Test tasks are cleaner than jobs</h3><p>They are well specified and scored automatically. On the tasks that cost METR the most to build, models do 2.9 times worse.</p></div>
-    <div><h3>The tests run out in 2027</h3><p>METR's hardest task takes 200 hours. On the Medium pace models reach that around July 2027, and everything beyond it is projection.</p></div>
+    <p><b>Which to believe.</b> Medium is the pace the record has followed since 2024, and the slowdown forecast for 2026 never arrived. Low has been tested twice and came in under both times. A straight line through the last 18 months gives 170 hours in 2031, ninety times below even Low.</p>
+    <p><b>The weak points.</b> The 40-hour record could be anywhere from 13 hours to a year of one person's work. It means succeeding half the time on clean test tasks; at 80% reliability the lengths are 4 to 10 times shorter. METR's hardest test is a 200-hour task, so nothing past mid-2027 can be checked yet.</p>
   </div>
 </section>
 <section id="scorecard">
   <div class="col">
-    <p class="eyebrow">Part 2 · The experts against the record</p>
-    <h2>Is AI moving faster or slower than the experts predicted?</h2>
-    <p>It depends which experts, and which part of the world you look at. Three answers hold up.</p>
-  </div>
-  <div class="grid3">
-    <div class="when"><div class="yr">Faster</div><div class="size">than the typical expert expected</div><p class="small">In 2022 the median AI researcher put even odds on machines outperforming people at every task in 2059. In the 2024 survey the date was 2042. The Metaculus forecasting community moved its date for strong AGI from 2052 to 2030 in under five years. Forecasters who keep pulling their dates in have been running behind reality.</p></div>
-    <div class="when"><div class="yr">On schedule</div><div class="size">for the boldest forecasters</div><p class="small">The lab leaders, AI 2027 and Situational Awareness made dated claims that sounded extreme. Of the twelve that have come due, eight were on time or early. Claims due in 2025 mostly ran late; claims due in 2026 mostly did not.</p></div>
-    <div class="when"><div class="yr">Slower</div><div class="size">wherever atoms and institutions are involved</div><p class="small">No forecast about chips, buildings, electricity or big-company revenue has come in early. Measured effects on productivity and employment are still small. What models can do has outrun what the world has done with them.</p></div>
-  </div>
-  <div class="col">
-    <p>The detail behind those three answers follows: sixteen dated claims from the sources, each checked against the latest figure this page could find.</p>
+    <p class="eyebrow">2 · The forecasters</p>
+    <h2>The forecasts that sounded crazy have mostly come true</h2>
+    <p>Sixteen dated claims from the boldest forecasters: the lab leaders, AI 2027 and Situational Awareness. Twelve have come due.</p>
   </div>
   <figure class="fig" id="fig-verdicts">
-    <div class="fig-title">How 16 dated forecasts have held up, as of November 2026</div>
     <div class="plot vd" id="vd-wrap">
       <div class="vd-top">
-        <div class="vd-hero"><div class="vd-num" id="vd-num">8 of 12</div><div class="vd-cap">forecasts that have come due were on time or ahead of schedule. Four more are not yet due.</div></div>
+        <div class="vd-hero"><div class="vd-num" id="vd-num">8 of 12</div><div class="vd-cap">were on time or ahead of schedule. Claims due in 2025 mostly ran late. Claims due in 2026 mostly did not.</div></div>
         <div class="vd-main">
           <div class="segbar" id="vd-bar"></div>
-          <div class="legend"><span><i class="key-box v-a"></i>Ahead of forecast</span><span><i class="key-box v-o"></i>On time</span><span><i class="key-box v-b"></i>Behind forecast</span><span><i class="key-box v-n"></i>Not yet due</span></div>
+          <div class="legend"><span><i class="key-box v-a"></i>Ahead of forecast</span><span><i class="key-box v-o"></i>On time</span><span><i class="key-box v-b"></i>Behind forecast</span></div>
         </div>
       </div>
-      <div class="grid3 vd-panels">
-        <div class="vd-panel"><h3>By when it was due</h3><div id="vd-due"></div><p class="small">Claims due in 2025 mostly ran late. Of the nine due in 2026 or still running, seven are on time or ahead.</p></div>
-        <div class="vd-panel"><h3>By what it was about</h3><div id="vd-kind"></div><p class="small">Five of seven claims about model ability held or were beaten. No claim about chips, buildings or power has run ahead.</p></div>
-        <div class="vd-panel"><h3>By who made it</h3><div id="vd-src"></div><p class="small">Both long forecasts, AI 2027 and Situational Awareness, have hits and misses. The split runs by subject more than by author.</p></div>
-      </div>
-      <div class="vd-check">
-        <h3>Two outside checks on AI 2027</h3>
-        <div class="vd-checkrow"><div class="thinbar" role="img" aria-label="3 ahead, 24 confirmed or on track, 4 behind"><span class="v-a" style="flex:3"></span><span class="v-o" style="flex:24"></span><span class="v-b" style="flex:4"></span></div><p class="small">A <a href="https://www.lesswrong.com/posts/oSWae4bE4mqWy5a6Q/ai-2027-tracker-one-year-of-predictions-vs-reality">reader-run tracker</a> of 53 predictions in the scenario could grade 31 by April 2026: 3 ahead, 24 confirmed or on track, 4 behind.</p></div>
-        <div class="vd-checkrow"><div class="thinbar" role="img" aria-label="75% of forecast pace"><span class="v-b" style="flex:75"></span><span class="v-n" style="flex:25"></span></div><p class="small">The <a href="https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions">authors' own grading</a> put measurable progress at 65% of the scenario's pace for 2025 and about 75% by August 2026. In November they judged AI's speedup of AI research to be five months ahead of it.</p></div>
-      </div>
     </div>
-    <figcaption>Each square is one claim; hover or tab to it for the claim and its source. Verdicts are this page's reading against the latest figure available on November 30, 2026, and the table below gives the evidence for each. Twelve graded claims is a small sample.</figcaption>
-  </figure>
-  <div class="fig">
-    <div class="scroll"><table class="score">
+    <details class="tv">
+      <summary>See all 16 claims and the evidence</summary>
+      <div class="scroll"><table class="score">
       <thead><tr><th>Source and claim</th><th>Due</th><th>What happened</th><th>Verdict</th></tr></thead>
       <tbody>
         <tr><td><b>METR, Mar 2025.</b> Task length doubles about every 7 months, possibly faster since 2024.</td><td>Ongoing</td><td>Doubled every 3.6 months from May 2024 to Sept 2026. One hour became about 40 hours in 18 months.</td><td><span class="pill ahead"><i>▲</i>Ahead</span></td></tr>
@@ -467,128 +424,85 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
         <tr><td><b>Kurzweil, 2005.</b> Human-level AI by 2029.</td><td>2029</td><td>For most of two decades this was the aggressive date. Most of the forecasts above are now earlier.</td><td><span class="pill open"><i>○</i>Not yet due</span></td></tr>
       </tbody>
     </table></div>
-    <figcaption>Verdicts are this page's reading. "On time" for a lab's own goal means the lab says so; no outside group has verified OpenAI's research-intern claim. Revenue run rates are annualized from recent weeks and are not annual revenue.</figcaption>
-  </div>
-  <div class="col"><h3>The same check on one measure: task length</h3></div>
-  <div class="fig">
-    <div class="fig-title">What each source projected for this measure, and how it has done</div>
-    <div class="scroll"><table class="score">
-      <thead><tr><th>Source</th><th>What it projected</th><th>What happened</th><th>Verdict</th></tr></thead>
-      <tbody>
-        <tr><td><b>Linear expectation</b><br>What most people assume</td><td>A straight line through the December 2024 and August 2025 records gives 7 hours for September 2026.</td><td>40 hours. The same test a year earlier also came in low, by 2.6 times.</td><td><span class="pill plain">Too low</span></td></tr>
-        <tr><td><b>METR</b><br>March 2025</td><td>Doubling every 7 months from one hour. One-month tasks around mid-2029. It also flagged a faster 2024–25 trend that would get there in early 2027.</td><td>The 7-month line gives 6.5 hours for September 2026. The record was 40. Progress has followed the faster trend METR flagged as uncertain.</td><td><span class="pill plain">Too low</span></td></tr>
-        <tr><td><b>Situational Awareness</b><br>June 2024</td><td>From "a few minutes" of coherent work in 2024 to a drop-in remote worker by 2027. Its table climbs from minutes to half an hour, half a workday, a work week, then multiple months.</td><td>By September 2026 the record reached a work week: three of the table's four steps, with 15 months left. It measures tokens of thought, not METR's tasks, so the match is approximate.</td><td><span class="pill plain">On track</span></td></tr>
-        <tr><td><b>AI 2027</b><br>April 2025</td><td>Measured at a stricter 80% success rate: about three work weeks by the end of 2026 and tasks of years by March 2027, with each doubling 10% quicker than the last.</td><td>The best measured 80% figure in September 2026 was between 5 and 22 hours, depending on the test. The authors scored themselves at 1.04 times their central path in February 2026.</td><td><span class="pill plain">Too high so far</span></td></tr>
-        <tr><td><b>Slowdown forecasts</b><br>February 2026</td><td>One analyst expected a return to the 7-month pace during 2026 and 2027. A paper fitting an S-curve put the plateau after mid-2026.</td><td>METR's November 2026 fit shows a 3.61-month doubling and no slowdown.</td><td><span class="pill plain">Not so far</span></td></tr>
-        <tr><td><b>METR</b><br>November 2026</td><td>Doubling every 3.61 months, with a 95% range of 2.1 to 4.9. Reaches 200-hour tasks in July 2027. It projects no further.</td><td>Not yet due.</td><td><span class="pill plain">Open</span></td></tr>
-      </tbody>
-    </table></div>
-    <figcaption>Most sources gave a starting value and a growth rate, not dated figures, so the September 2026 comparisons are this page's arithmetic on their numbers. The 80% figures for September 2026 are METR's estimates for GPT-6 Astra on its original task set (22 hours) and its harder verifiable set (5 hours).</figcaption>
+    </details>
+  </figure>
+  <div class="grid3">
+    <div class="when"><div class="yr">Faster</div><div class="size">than the typical expert expected</div><p class="small">In 2022 the median AI researcher put even odds on machines beating people at every task in 2059. Two surveys later the date was 2042.</p></div>
+    <div class="when"><div class="yr">On schedule</div><div class="size">for the boldest forecasters</div><p class="small">Their misses were specific test scores. Their biggest call, that AI would start speeding up AI research, arrived early.</p></div>
+    <div class="when"><div class="yr">Slower</div><div class="size">wherever atoms are involved</div><p class="small">No forecast about chips, buildings, electricity or big-company revenue has come in early.</p></div>
   </div>
 </section>
-
 <section id="sectors">
   <div class="col">
-    <p class="eyebrow">Part 3 · Where the curve lands first</p>
-    <h2>Almost every industry uses AI. A few are in a loop, and they are pulling away.</h2>
-    <p>The curve in Part 1 describes what the models can do. How fast that reaches an industry depends on a loop: a business spends on AI, the spending raises its profit, so it spends more. Where the loop runs, adoption compounds along with the models. Where something breaks it, people still use AI, but the business around them does not change.</p>
-    <p>The loop shows up in what firms spend.</p>
+    <p class="eyebrow">3 · The money</p>
+    <h2>Everyone uses AI. One percent of firms are compounding.</h2>
+    <p>A business spends on AI, the spending raises its profit, so it spends more. Where that loop runs, adoption grows as fast as the models do.</p>
   </div>
   <div class="grid2">
     <figure class="fig">
       <div class="fig-title">AI spending per employee per month, US businesses, October 2026</div>
       <div class="plot" id="spend-plot"></div>
-      <figcaption>Source: Ramp AI Index, from the card and bill-payment data of businesses that use Ramp. The top 1% spend about 600 times what the median firm does, and their spending was rising 14% a month in mid-2026. Ramp says 1% of businesses account for 80% of the revenue going to OpenAI and Anthropic.</figcaption>
+      <figcaption>Source: Ramp AI Index. The top 1% were raising their spending 14% a month in mid-2026, and they account for 80% of the revenue going to OpenAI and Anthropic.</figcaption>
     </figure>
     <div class="fig">
-      <div class="fig-title">What the loop looks like from inside</div>
+      <div class="fig-title">Inside the loop</div>
       <ul class="plain">
-        <li><b>The AI labs.</b> Anthropic spent $18.8 billion on computing in the first nine months of 2026, about 2.3 times its payroll.</li>
-        <li><b>Trading.</b> Jane Street signed a $6 billion computing agreement in April to train trading models. A cloud executive said it operates like an AI lab.</li>
-        <li><b>Software.</b> Google says 75% of its new code is AI-generated. At the top 1% of firms, AI spending per engineer is about $89,000 a year, 40% of what the engineer costs.</li>
-        <li><b>The catch.</b> Uber used its whole 2026 AI budget by April, and its chief operating officer says the link to customer value is not yet clear. Funds that used AI beat other hedge funds before 2017 and no longer do.</li>
+        <li><b>AI labs.</b> Anthropic's computing bill is 2.3 times its payroll.</li>
+        <li><b>Trading.</b> Jane Street signed a $6 billion computing deal in April to train trading models.</li>
+        <li><b>Software.</b> Google says 75% of its new code is AI-generated. The top 1% of firms spend about $89,000 a year per engineer on AI.</li>
+        <li><b>The catch.</b> Uber burned its 2026 AI budget by April and cannot yet tie it to customer value. AI hedge funds no longer beat the rest.</li>
       </ul>
-      <figcaption>Sources: Epoch AI on Anthropic's filing; The Next Web; Semafor; Tom Tunguz on Ramp's data; AI News; NBER.</figcaption>
     </div>
   </div>
-  <div class="col">
-    <h3>Five conditions decide whether the loop runs</h3>
-  </div>
+  <div class="col"><h3>Five conditions decide whether the loop runs</h3></div>
   <div class="tests">
     <div><b>1. Bits</b><span>The output is information, not a physical thing.</span></div>
-    <div><b>2. Scoreboard</b><span>You find out quickly and automatically whether the work was good.</span></div>
-    <div><b>3. Keeps the gain</b><span>Whoever pays for the AI keeps the profit from it.</span></div>
-    <div><b>4. No signature</b><span>No licensed person or regulator has to approve the work.</span></div>
-    <div><b>5. No waiting</b><span>Nothing physical or slow gates the next round.</span></div>
+    <div><b>2. Scoreboard</b><span>You learn fast and automatically whether it worked.</span></div>
+    <div><b>3. Keeps the gain</b><span>Whoever pays for the AI keeps the profit.</span></div>
+    <div><b>4. No signature</b><span>No licensed person or regulator must approve.</span></div>
+    <div><b>5. No waiting</b><span>Nothing physical gates the next round.</span></div>
   </div>
-
   <div class="fig">
-    <div class="fig-title">Which industries pass which test</div>
     <div class="legend"><span><i class="tdot y"></i>Yes</span><span><i class="tdot h"></i>Partly</span><span><i class="tdot n"></i>No</span></div>
     <div class="scroll"><table class="matrix">
       <thead><tr><th>Industry</th><th class="c">Bits</th><th class="c">Score&shy;board</th><th class="c">Keeps the gain</th><th class="c">No signa&shy;ture</th><th class="c">No waiting</th><th>What sets the pace</th></tr></thead>
       <tbody id="matrix"></tbody>
     </table></div>
-    <figcaption id="matrix-cap">The marks are this page's judgment, informed by the figures in the last column. They describe a typical firm in each industry. Sources for the figures are listed at the foot of the page.</figcaption>
+    <figcaption>The marks are this page's judgment. The figures beside them are sourced below.</figcaption>
   </div>
-
-  <div class="col">
-    <h3>The measured version</h3>
-    <p>Two surveys agree with the grid on the order, and both show that use is now widespread. In the Census survey the share of firms using AI runs from half in information businesses to a tenth in transport. In Ramp's payment data even the lowest sector, restaurants and hotels, has 35% of businesses paying for AI. What separates industries is depth, and depth follows the loop.</p>
-  </div>
-  <figure class="fig">
-    <div class="fig-title">Share of US firms using AI, by industry, November 2026</div>
-    <div class="legend"><span><i class="key-box"></i>Industry</span><span><i class="key-box v-o"></i>All firms</span></div>
-    <div class="mlist tight" id="sector-list" role="table" aria-label="Share of firms using AI by industry"></div>
-    <figcaption>Source: Census Bureau Business Trends and Outlook Survey, collected November 2 to 15, 2026. Firms that used AI in any business function in the previous two weeks. Three small sectors are withheld by Census. Census reworded the question in October 2026.</figcaption>
-  </figure>
-
-  <div class="col"><h3>Four things the evidence says about incentives</h3></div>
   <div class="brakes">
-    <div><h3>Arms races move first</h3><p>Trading, security, advertising and the labs share one feature: a small edge is worth a great deal and a rival takes it if you do not. That forces spending even when the gain is competed away, which is what the hedge-fund data shows.</p></div>
-    <div><h3>Incentives decide who keeps the gain, more than who uses the tool</h3><p>Law firms bill by the hour and adopted anyway: use by legal professionals rose from 31% to 69% in a year. But 83% say clients have not asked for lower prices, and demand for lawyer time rose. Hospitals paid per service adopted AI note-takers quickly, and billing went up. The tool spread. The saving stayed inside.</p></div>
-    <div><h3>A required signature is a toll, not a wall</h3><p>No engineering, medical or legal regulator found here bans AI. Every one keeps the licensed person fully responsible. So 81% of physicians use AI, mostly for paperwork, while the one US pilot that lets AI renew prescriptions still has doctors review each one. Courts have sanctioned lawyers in more than 2,000 cases for filing AI-invented citations. The signer gets faster and stays in the loop.</p></div>
-    <div><h3>Government lags as an institution, and physical work is not always slow</h3><p>Public employees use AI about as often as private ones, 43% against 41%. But only 37% say their organization has a clear AI strategy, against 53%, and about 60% of federal AI projects are still pilots. Defense, which is in an arms race, takes nearly all federal AI spending. And Waymo went from 3 cities to 15 in two years: once a machine can do physical work, it can spread quickly.</p></div>
+    <div><h3>Arms races go first</h3><p>Trading, security and the labs spend because a rival will if they do not, even when the edge gets competed away.</p></div>
+    <div><h3>Billing by the hour did not slow lawyers down. It kept the savings.</h3><p>Use by legal professionals went from 31% to 69% in a year. 83% say clients have not asked for lower prices.</p></div>
+    <div><h3>A signature is a toll, not a wall</h3><p>No regulator bans AI and every one keeps the licensed person liable. So 81% of physicians use it, 17% for diagnosis, and the signer stays in the loop.</p></div>
+    <div><h3>Government lags as an institution, not as people</h3><p>Public employees use AI as often as private ones. About 60% of federal AI projects are still pilots.</p></div>
   </div>
-
   <div class="col">
-    <h3>Apply it to your own work</h3>
-    <p>Count how many of the five are true where you work. All five: expect the change within a year or two, at the pace of the staircase in Part 1. Three or four: find the one that fails, because that is your industry's clock. Two or fewer: you will use AI every day while your industry stays much the same, until the signature or the rule that protects the work is rewritten.</p>
+    <p><b>Apply it to your own work.</b> All five true: expect the change within a year or two. One fails: that is your industry's clock. Two or fewer: you will use AI daily while your industry stays the same, until the rule that protects the work is rewritten.</p>
   </div>
 </section>
 <section id="watch">
   <div class="col">
     <p class="eyebrow">What to watch</p>
-    <h2>Four numbers that will show which scenario we are in</h2>
-    <p>The next year is unusually informative, because the scenarios are about to separate. Each of these will move one way or the other.</p>
+    <h2>By this time next year we will know which curve we are on</h2>
   </div>
   <div class="brakes">
-    <div><h3>Task length by late 2027</h3><p>Medium says models pass METR's 200-hour ceiling around July 2027. Low says the record is still near 130 hours in September. A straight line says under 80. Anything above 200 means the trend did not bend.</p></div>
-    <div><h3>The speed-up number</h3><p>METR measured about 2× at Anthropic in October 2026. If the next assessment reads 3× or more, progress is compounding and High is live. If it falls back toward 1×, this year was a one-off.</p></div>
-    <div><h3>Reliability</h3><p>In May 2026 the best model managed 16-to-20-hour tasks half the time but only 3-to-4-hour tasks at 80%. The scenarios only matter for real work if the reliable number grows as fast as the headline one.</p></div>
-    <div><h3>Adoption outside the labs</h3><p>The share of US firms using AI rose 8 points in the past year, from 17% to 25%. A faster rise than that, or a visible move in productivity figures, would mean the curve is reaching the economy.</p></div>
+    <div><h3>Task length</h3><p>Above 200 hours by late 2027 means the trend did not bend. Under 130 means Low.</p></div>
+    <div><h3>The speed-up</h3><p>METR measured 2× at Anthropic. A reading of 3× or more means progress is compounding.</p></div>
+    <div><h3>Reliability</h3><p>The best model does 16-hour tasks half the time and 3-hour tasks at 80%. The second number has to keep up.</p></div>
+    <div><h3>The median firm</h3><p>$16 a month per employee today. If that starts multiplying, the loop has left the top 1%.</p></div>
   </div>
 </section>
 <footer>
   <div class="col">
     <p class="eyebrow">Sources and method</p>
-    <p class="small">Figures were read from the sources below on November 30, 2026. METR and Epoch AI numbers come from their published data files. Lab revenue for 2026, OpenAI's user counts and some forecast medians come from press reports or summaries and are marked as such where used; check the linked page before citing any figure. Quotations are kept to a minimum and forecasts are paraphrased. Verdicts, unit conversions, the arithmetic behind the scenarios and the grid of industries in Part 3 are this page's own. The page was compiled with Claude, an Anthropic model, and Anthropic is one of the sources graded here.</p>
+    <p class="small">Figures were read on November 30, 2026. Some come from press reports and summaries, so check the linked source before citing one. Scenario arithmetic, verdicts and the industry grid are this page's own. Compiled with Claude, an Anthropic model; Anthropic is one of the sources graded here.</p>
   </div>
   <ul class="sources">
-    <li>METR: <a href="https://metr.org/time-horizons/">time horizons page and data</a>; <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">Measuring AI Ability to Complete Long Tasks</a> (Mar 2025); <a href="https://metr.org/blog/2026-1-29-time-horizon-1-1/">Time Horizon 1.1</a> (Jan 2026); <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">Q4 2026 capability update</a>; <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment">assessment of AI R&amp;D acceleration at Anthropic</a>; <a href="https://metr.org/blog/2026-02-24-uplift-update/">developer productivity update</a>; <a href="https://metr.org/blog/2026-06-26-gpt-5-6-sol/">GPT-5.6 Sol evaluation</a></li>
-    <li>Epoch AI: <a href="https://epoch.ai/benchmarks/eci">Capabilities Index</a>; <a href="https://epoch.ai/trends">trends</a>; <a href="https://epoch.ai/data/data-centers?view=table">data centers</a>; <a href="https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling">computing capacity</a>; <a href="https://epoch.ai/publications/the-plunging-price-of-thought">The plunging price of thought</a>; <a href="https://epoch.ai/gradient-updates/the-least-understood-driver-of-ai-progress">The least understood driver of AI progress</a></li>
-    <li>Anthropic: <a href="https://www.darioamodei.com/essay/machines-of-loving-grace">Machines of Loving Grace</a>; <a href="https://www.anthropic.com/news/anthropic-s-recommendations-ostp-u-s-ai-action-plan">OSTP submission</a> (Mar 2025); <a href="https://www.darioamodei.com/essay/the-adolescence-of-technology">The Adolescence of Technology</a>; <a href="https://darioamodei.com/post/we-must-pace-the-frontier">We Must Pace the Frontier</a> and <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">part 2</a>; <a href="https://www.anthropic.com/institute/recursive-self-improvement">When AI builds itself</a>; <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Fable 5.2 announcement</a>; <a href="https://anthropic.com/institute/econ-scenarios">economic scenarios</a>; <a href="https://anthropic.com/research/economic-index-june-2026-report">Economic Index</a></li>
-    <li>OpenAI: <a href="https://ia.samaltman.com/">The Intelligence Age</a>; <a href="https://blog.samaltman.com/three-observations">Three Observations</a>; <a href="https://blog.samaltman.com/the-gentle-singularity">The Gentle Singularity</a>; <a href="https://techcrunch.com/2025/10/28/sam-altman-says-openai-will-have-a-legitimate-ai-researcher-by-2028/">Oct 2025 goals</a> (TechCrunch); <a href="https://openai.com/index/research-acceleration-view-inside-openai/">Research acceleration: a view inside OpenAI</a>; <a href="https://openai.com/index/research-acceleration-jagged-frontier/">The jagged frontier</a>; <a href="https://openai.com/index/pacing-model-development-cyber-capabilities/">Pacing model development</a>; <a href="https://openai.com/index/perplexity-and-intelligence/">Perplexity and Intelligence</a></li>
-    <li>AI Futures Project: <a href="https://ai-2027.com/">AI 2027</a>; <a href="https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions">Grading AI 2027's 2025 predictions</a>; <a href="https://www.lesswrong.com/posts/qPco9BX5kmKCDzzW9/clarifying-how-our-ai-timelines-forecasts-have-changed-since">how the forecasts changed</a>; <a href="https://blog.aifutures.org/p/q25-2026-timelines-update-uplift">Aug 2026 update</a>; <a href="https://blog.aifutures.org/p/q35-timelines-update-looks-like-the">Nov 2026 update</a>. Critique: <a href="https://titotal.substack.com/p/a-deep-critique-of-ai-2027s-bad-timeline">titotal</a></li>
-    <li>Situational Awareness: <a href="https://situational-awareness.ai/">the essay</a>; scorecards by <a href="https://www.lesswrong.com/posts/EGGruXRxGQx6RQt8x/situational-awareness-a-one-year-retrospective">Delisle</a>, <a href="https://ea.greaterwrong.com/posts/awAbNh3AnDwKjQtXR/situational-awareness-a-two-year-scorecard">Edison</a> and <a href="https://philippdubach.com/posts/aschenbrenners-receipts/">Dubach</a></li>
-    <li>The singularity tradition: <a href="https://edoras.sdsu.edu/~vinge/misc/singularity.html">Vinge, The Coming Technological Singularity</a> (1993), which quotes I. J. Good (1965); <a href="https://uk.finance.yahoo.com/news/ai-scientist-ray-kurzweil-going-150002858.html">Kurzweil interview</a> (Jun 2024); <a href="https://www.su.org/about">Singularity</a></li>
-    <li>Google DeepMind: <a href="https://www.digit.in/news/general/google-deepmind-ceo-says-agi-may-arrive-by-2030-calls-current-ai-agents-a-practice-run.html">Hassabis, May 2026</a>; <a href="https://officechai.com/ai/google-deepmind-co-founder-shane-legg-has-been-predicting-agi-by-2028-since-2009-and-he-still-sticks-with-it">Legg</a>; Jack Clark, <a href="https://jack-clark.net/2026/05/04/import-ai-455-automating-ai-research/">Import AI 455</a></li>
-    <li>Forecast aggregates: Metaculus <a href="https://www.metaculus.com/questions/5121/date-of-artificial-general-intelligence/">strong AGI</a> and <a href="https://www.metaculus.com/questions/3479/date-weakly-general-ai-is-publicly-known/">weakly general AI</a> questions (read from Internet Archive snapshots, November 2026); <a href="https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf">AI Impacts survey of 1,580 researchers</a></li>
-    <li>Skeptics and models: <a href="https://knightcolumbia.org/content/ai-as-normal-technology">AI as Normal Technology</a>; <a href="https://www.normaltech.ai/p/why-ai-hasnt-replaced-software-engineers">Why AI hasn't replaced software engineers</a>; <a href="https://www.forethought.org/research/how-quick-and-big-would-a-software-intelligence-explosion-be">Forethought on a software intelligence explosion</a>; <a href="https://icml.cc/virtual/2026/poster/67206">AI Capabilities Are Not Increasing Exponentially</a> (ICML 2026)</li>
-    <li>Money, power and adoption: <a href="https://platformonomics.com/?p=34926">Platformonomics capex</a>; <a href="https://www.cnbc.com/2026/10/29/microsoft-google-ai-capex-estimates.html">CNBC on 2026 guidance</a>; <a href="https://247wallst.com/investing/2026/11/11/anthropic-says-its-revenue-run-rate-jumped-to-an-81-billion-run-rate/">Anthropic run rate</a> (24/7 Wall St); <a href="https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/">OpenAI revenue through 2025</a>; <a href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025">Lawrence Berkeley Lab data-center energy</a>; <a href="https://www.census.gov/hfp/btos/downloads/National.xlsx">Census Business Trends and Outlook Survey</a>; <a href="https://www.nber.org/papers/w34836">Firm Data on AI</a> (NBER); <a href="https://www.federalreserve.gov/econres/feds/files/2026074pap.pdf">Federal Reserve staff paper</a>; <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">Canaries in the Coal Mine</a> (Stanford)</li>
-    <li>Mathematics: <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean community certification of the Riemann proof</a>; <a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/">Scientific American on the independent checks</a>; <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/">Rubinstein's guide in progress</a>; <a href="https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/">Quanta on OpenAI's earlier result</a>; <a href="https://github.com/openai/math">OpenAI's mathematics repository</a>; <a href="https://www.anthropic.com/research/riemann-zeta">Anthropic's August result</a>; <a href="https://en.wikipedia.org/wiki/List_of_mathematical_discoveries_made_with_artificial_intelligence">Wikipedia's list of AI mathematical discoveries</a>; <a href="https://arxiv.org/abs/2608.02859">The crisis of AI-generated mathematics</a>; <a href="https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/">MIT Technology Review</a></li>
-    <li>Industries and incentives: <a href="https://ramp.com/data/ai-index">Ramp AI Index</a>; <a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/">Menlo Ventures, State of Enterprise AI 2026</a>; <a href="https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth">Epoch AI on lab computing spend</a>; <a href="https://tomtunguz.com/ai-spend-breakeven-2029">Tom Tunguz on AI spend per engineer</a>; <a href="https://thenextweb.com/news/jane-street-coreweave-6-billion-cloud-1-billion-equity-ai">Jane Street's computing deal</a>; <a href="https://www.nber.org/digest/202609/artificial-intelligence-and-hedge-fund-investing">NBER on AI hedge funds</a>; <a href="https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated">Google's AI-generated code</a>; <a href="https://www.artificialintelligence-news.com/news/shrink-token-budget-not-team/">Uber's token budget</a>; <a href="https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-agentic-ai-in-chip-design-tools-in-2026-cadence-synopsys-and-siemens-all-pitch-autonomous-engineers">AI in chip design</a>; <a href="https://abovethelaw.com/2026/03/the-billable-hours-existential-crisis-has-an-access-to-justice-silver-lining/">legal industry survey</a>; <a href="https://ama-assn.org/practice-management/digital-health/more-80-physicians-use-ai-professionally-ama-survey">AMA physician survey</a>; <a href="https://dopl.idaho.gov/wp-content/uploads/2026/01/IPELS-AI-Statement.pdf">engineering boards' position on AI</a>; <a href="https://www.buildingenclosureonline.com/articles/94250-new-bluebeam-report-shows-early-ai-adopters-in-aec-seeing-significant-roi-despite-uneven-adoption">Bluebeam survey of building-design firms</a>; <a href="https://thenextweb.com/news/utah-ai-prescription-refills-doctronic">Utah's prescription pilot</a>; <a href="https://www.opb.org/article/2026/04/03/penalties-stack-up-as-ai-spreads-through-the-legal-system/">court sanctions for AI errors</a>; <a href="https://www.gallup.com/workplace/702983/adoption-rapidly-growing-public-sector.aspx">Gallup on public-sector use</a>; <a href="https://www.brookings.edu/articles/assessing-the-state-of-ai-adoption-across-the-federal-government/">Brookings on federal adoption</a>; <a href="https://techcrunch.com/?p=3169174">Waymo fleet data</a></li>
-    <li>Work and life: <a href="https://www.census.gov/hfp/btos/data">Census BTOS by sector</a>; <a href="https://www.census.gov/library/stories/2026/08/ai-use-at-work.html">Census on AI use at work</a>; <a href="https://www.genaiadoptiontracker.com/">Real-Time Population Survey tracker</a>; <a href="https://www.anthropic.com/research/labor-market-impacts">Anthropic, Labor market impacts of AI</a>; <a href="https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/PI_2026.06.17_Americans-and-AI_REPORT.pdf">Pew, Americans and AI 2026</a>; <a href="https://www.pewresearch.org/internet/2026/02/24/how-teens-use-and-view-ai/">Pew, How Teens Use and View AI</a>; <a href="https://www.newyorkfed.org/research/college-labor-market">New York Fed on recent graduates</a>; <a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-ai-usage-among-doctors-doubles-confidence-technology-grows">AMA physician survey</a>; <a href="https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices">FDA list of AI-enabled devices</a>; <a href="https://www.fool.com/research/magnificent-seven-sp-500/">largest companies' share of the S&amp;P 500</a></li>
+    <li>Task length: METR <a href="https://metr.org/time-horizons/">time horizons</a>, <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">Q4 2026 update</a>, <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment">assessment of Anthropic's speed-up</a>, <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">2025 paper</a></li>
+    <li>Forecasts: <a href="https://ai-2027.com/">AI 2027</a> and <a href="https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions">its authors' grading</a>; <a href="https://situational-awareness.ai/">Situational Awareness</a>; <a href="https://www.darioamodei.com/essay/machines-of-loving-grace">Dario Amodei</a>; <a href="https://blog.samaltman.com/the-gentle-singularity">Sam Altman</a>; <a href="https://openai.com/index/research-acceleration-view-inside-openai/">OpenAI on its research-intern goal</a>; <a href="https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf">AI Impacts researcher survey</a></li>
+    <li>Checks on the claims: <a href="https://epoch.ai/data/data-centers?view=table">Epoch AI data centers</a>; <a href="https://platformonomics.com/?p=34926">capital spending</a>; <a href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025">data-center electricity</a>; <a href="https://247wallst.com/investing/2026/11/11/anthropic-says-its-revenue-run-rate-jumped-to-an-81-billion-run-rate/">Anthropic revenue</a>; <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Riemann proof certification</a></li>
+    <li>Spending and the loop: <a href="https://ramp.com/data/ai-index">Ramp AI Index</a>; <a href="https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth">Epoch AI on lab computing spend</a>; <a href="https://tomtunguz.com/ai-spend-breakeven-2029">AI spend per engineer</a>; <a href="https://thenextweb.com/news/jane-street-coreweave-6-billion-cloud-1-billion-equity-ai">Jane Street</a>; <a href="https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated">Google</a>; <a href="https://www.artificialintelligence-news.com/news/shrink-token-budget-not-team/">Uber</a>; <a href="https://www.nber.org/digest/202609/artificial-intelligence-and-hedge-fund-investing">AI hedge funds</a></li>
+    <li>Industries: <a href="https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-agentic-ai-in-chip-design-tools-in-2026-cadence-synopsys-and-siemens-all-pitch-autonomous-engineers">chip design</a>; <a href="https://abovethelaw.com/2026/03/the-billable-hours-existential-crisis-has-an-access-to-justice-silver-lining/">law</a>; <a href="https://ama-assn.org/practice-management/digital-health/more-80-physicians-use-ai-professionally-ama-survey">physicians</a>; <a href="https://dopl.idaho.gov/wp-content/uploads/2026/01/IPELS-AI-Statement.pdf">engineering boards</a>; <a href="https://www.buildingenclosureonline.com/articles/94250-new-bluebeam-report-shows-early-ai-adopters-in-aec-seeing-significant-roi-despite-uneven-adoption">building-design firms</a>; <a href="https://www.gallup.com/workplace/702983/adoption-rapidly-growing-public-sector.aspx">public-sector use</a>; <a href="https://www.brookings.edu/articles/assessing-the-state-of-ai-adoption-across-the-federal-government/">federal projects</a>; <a href="https://www.census.gov/hfp/btos/data">Census survey</a>; <a href="https://techcrunch.com/?p=3169174">Waymo</a></li>
   </ul>
 </footer>
 </div>
@@ -795,24 +709,20 @@ window.EXP={horizonChart:horizonChart,tipFor:tipFor,tipRow:tipRow,columnChart:co
 var E=window.EXP;
 window.EXP_SECTORS=[
  ['The loop runs',[
-  ['AI labs',[2,2,2,2,1],'Their own computing supply. Anthropic’s computing bill is 2.3 times its payroll.'],
-  ['Quantitative trading',[2,2,2,2,2],'Rivals. The scoreboard is daily profit, and the edge is competed away.'],
-  ['For-profit software',[2,2,2,2,2],'Rivals. Google says 75% of its new code is AI-generated.'],
-  ['Digital advertising',[2,2,2,2,2],'Rivals. Every change is tested on live traffic within hours.'],
-  ['Cybersecurity',[2,2,2,1,2],'Attackers. One model found over 6,000 serious flaws in open-source code in 2026.']]],
+  ['AI labs',[2,2,2,2,1],'Their own computing supply.'],
+  ['Quantitative trading',[2,2,2,2,2],'Rivals. The scoreboard is daily profit.'],
+  ['For-profit software',[2,2,2,2,2],'Rivals. Tests are the scoreboard.']]],
  ['One thing in the way',[
-  ['Chip design',[2,2,2,2,0],'Fabrication. Single design steps run 10 to 50 times faster, by vendors’ accounts; making the chip still takes months.'],
-  ['Customer support',[2,1,2,2,2],'Quality. A vendor reports 76% of contacts resolved by AI; an independent test found 38%.'],
-  ['Banking and insurance',[2,1,2,1,2],'Regulators. 74% of finance firms pay for AI, but models that make decisions need approval.']]],
+  ['Chip design',[2,2,2,2,0],'Fabrication. Design steps run 10 to 50 times faster; making the chip takes months.'],
+  ['Banking and insurance',[2,1,2,1,2],'Regulators, who must approve models that make decisions.']]],
  ['Widely used, loop broken',[
-  ['Law',[2,1,1,0,2],'The hourly bill and the bar. Use doubled in a year; prices did not fall.'],
-  ['Medicine',[1,1,1,0,0],'The licence and the trial. 81% of physicians use AI, 17% for diagnosis.'],
-  ['Drug discovery',[1,0,2,0,0],'Trials. The first AI-designed drug reached final-stage trials in 2026; the trial runs a year.'],
-  ['Licensed engineering and architecture',[2,1,1,0,0],'The stamp and the permit. 27% of firms use AI; 43% still rely on physical signatures.'],
-  ['Government',[2,0,0,1,0],'Budgets and blame. About 60% of federal AI projects are still pilots.']]],
+  ['Law',[2,1,1,0,2],'The hourly bill and the bar.'],
+  ['Medicine',[1,1,1,0,0],'The licence and the trial.'],
+  ['Licensed engineering',[2,1,1,0,0],'The stamp and the permit. 43% of firms still rely on physical signatures.'],
+  ['Government',[2,0,0,1,0],'Budgets set 18 months ahead, and blame for failure.']]],
  ['Atoms',[
-  ['Construction, farming, mining',[0,1,2,1,0],'The physical work. 16% of construction firms use AI.'],
-  ['Driving',[0,2,2,1,1],'Vehicles and city permits. Waymo gives 500,000 paid rides a week in 15 cities.']]]
+  ['Construction',[0,1,2,1,0],'The physical work. 16% of firms use AI.'],
+  ['Driving',[0,2,2,1,1],'Vehicles and city permits. Waymo went from 3 cities to 15 in two years.']]]
 ];
 
 /* METR records, minutes. Through 2025: Time Horizon 1.1 file. 2026: pooled TH1.1 + TH2 (Nov 20, 2026). Record-setters only. */
@@ -863,7 +773,7 @@ var models=[
     gb.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
     var g=b.getAttribute('data-guess');ga.textContent='';
     E.H('b','',ga,g==='40'?'Right: 40 hours.':'It was 40 hours.');
-    ga.appendChild(document.createTextNode(' A straight line through the earlier gain gives about 2 hours. Doubling at the old pace gives about 6. The record beat both, because the pace itself had sped up. Almost everyone guesses low on this, including the experts who measured it.'));
+    ga.appendChild(document.createTextNode(' A straight line gives 2 hours. The old doubling rate gives 6. Almost everyone guesses low, including the experts who measured it.'));
     ga.hidden=false;});});
   [['sv-low',low],['sv-med',med],['sv-high',high]].forEach(function(p){
     var dl=document.getElementById(p[0]);if(!dl)return;
