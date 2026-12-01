@@ -330,37 +330,16 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
   <div class="col">
     <p class="eyebrow">1 · The curve</p>
     <h2>On the current trend, AI does a company's year of work by 2031</h2>
-    <p>Each dot is the longest software task the best AI model could finish unaided, half the time, as measured by <a href="https://metr.org/time-horizons/">METR</a>. Past today there are three scenarios. Pick one and follow it out.</p>
+    <p>Each dot is the longest software task the best AI model could finish unaided, half the time, as measured by <a href="https://metr.org/time-horizons/">METR</a>. The orange line is our best estimate of where it goes: the pace of the last two and a half years, continued.</p>
   </div>
 
   <figure class="fig" id="fig-horizon">
     <div class="fig-title">Longest task an AI model can complete on its own</div>
     <div class="legend">
       <span><i class="key-dot"></i>Measured record</span>
-      <span><i class="key-solid b"></i>Selected scenario</span>
-      <span><i class="key-solid n"></i>Other scenarios</span>
+      <span><i class="key-solid b"></i>Best estimate: ten times longer each year</span>
     </div>
     <div class="plot" id="hz-plot"></div>
-    <div class="grid3 scns" role="group" aria-label="Choose a scenario to highlight">
-      <div class="scn" data-scn="low" role="button" tabindex="0" aria-pressed="false">
-        <div class="kind">Low</div>
-        <div class="stitle">It slows to the old pace</div>
-        <div class="space">×3.3 a year</div>
-        <p>Progress falls back to its 2019–24 rate. METR projected this in 2025, and the record has already beaten it twice.</p>
-      </div>
-      <div class="scn" data-scn="med" role="button" tabindex="0" aria-pressed="true">
-        <div class="kind">Medium</div>
-        <div class="stitle">The pace since 2024 holds</div>
-        <div class="space">×10 a year</div>
-        <p>The last two and a half years continue. This is METR's own fit to the record.</p>
-      </div>
-      <div class="scn" data-scn="high" role="button" tabindex="0" aria-pressed="false">
-        <div class="kind">High</div>
-        <div class="stitle">The 2026 speed-up holds</div>
-        <div class="space">×100 a year</div>
-        <p>Progress stays twice as fast as in 2024–25, which is what METR measured inside Anthropic in October. Seven months of noisy data support it.</p>
-      </div>
-    </div>
     <details class="tv">
       <summary>Show the measurements</summary>
       <div class="scroll"><table>
@@ -368,20 +347,20 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
         <tbody id="hz-table"></tbody>
       </table></div>
     </details>
-    <figcaption>Source: METR, through its November 20, 2026 update. Scenario lines are arithmetic from the 40-hour record at a doubling every 7, 3.6 or 1.8 months. Above one person's year, lengths are shown as the size of team that does the same work in a year.</figcaption>
+    <figcaption>Source: METR, through its November 20, 2026 update. The estimate extends the 40-hour record at METR's fitted pace, a doubling every 3.61 months. Above one person's year, lengths are shown as the size of team that does the same work in a year.</figcaption>
   </figure>
 
   <div class="fig">
     <div class="fig-title">When AI can do each size of job alone</div>
-    <div class="fig-sub">Each rung is ten times the last. Low climbs one every two years, Medium one a year, High one every six months.</div>
+    <div class="fig-sub">Each rung is ten times the last. On the best estimate, AI climbs one a year.</div>
     <div class="scroll"><table class="stairs">
-      <thead><tr><th>The job is the size of</th><th>Low</th><th>Medium</th><th>High</th></tr></thead>
+      <thead><tr><th>The job is the size of</th><th>Best estimate</th></tr></thead>
       <tbody id="stairs"></tbody>
     </table></div>
   </div>
 
   <div class="col">
-    <p><b>Which to believe.</b> Medium is the pace the record has followed since 2024, and the slowdown forecast for 2026 never arrived. Low has been tested twice and came in under both times. A straight line through the last 18 months gives 170 hours in 2031, ninety times below even Low.</p>
+    <p><b>Why this estimate.</b> It is the pace the record has followed since 2024. Every earlier projection came in low, including METR's own, and the slowdown forecast for 2026 never arrived. It could still be wrong in either direction: at the 2019–24 pace each rung takes two years, and if the speed-up METR measured inside Anthropic holds, six months.</p>
     <p><b>The weak points.</b> The 40-hour record could be anywhere from 13 hours to a year of one person's work. It means succeeding half the time on clean test tasks; at 80% reliability the lengths are 4 to 10 times shorter. METR's hardest test is a 200-hour task, so nothing past mid-2027 can be checked yet.</p>
   </div>
 </section>
@@ -486,7 +465,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
     <h2>By this time next year we will know which curve we are on</h2>
   </div>
   <div class="brakes">
-    <div><h3>Task length</h3><p>Above 200 hours by late 2027 means the trend did not bend. Under 130 means Low.</p></div>
+    <div><h3>Task length</h3><p>Above 200 hours by late 2027 means the trend did not bend. Under 130 means it has slowed to the old pace.</p></div>
     <div><h3>The speed-up</h3><p>METR measured 2× at Anthropic. A reading of 3× or more means progress is compounding.</p></div>
     <div><h3>Reliability</h3><p>The best model does 16-hour tasks half the time and 3-hour tasks at 80%. The second number has to keep up.</p></div>
     <div><h3>The median firm</h3><p>$16 a month per employee today. If that starts multiplying, the loop has left the top 1%.</p></div>
@@ -757,17 +736,13 @@ var models=[
   var T0=2026.672,M0=2416.33;
   function pace(months){return function(t){return M0*Math.pow(2,(t-T0)*12/months);};}
   var low=pace(7),med=pace(3.61),high=pace(1.805);
-  E.horizonChart({models:models,xmin:2019,xmax:2031.7,today:2026.915,ymin:1/120,ymax:2.4e9,selected:'med',gutter:158,
-    aria:'Longest task an AI model can complete on its own from 2019 to 2031: measured records and low, medium and high scenarios',
-    lines:[
-      {id:'low',name:'Low: old pace',cls:'p-scn',t0:T0,f:low,end:['Low','team of 8','for a year'],labelSmall:{t:2031.6,dy:-8,text:'Low'}},
-      {id:'med',name:'Medium: pace since 2024',cls:'p-scn',t0:T0,f:med,end:['Medium','company of 2,000','for a year'],labelSmall:{t:2031.4,dy:4,text:'Medium'}},
-      {id:'high',name:'High: 2026 speed-up',cls:'p-scn',t0:T0,f:high,label:{t:2029.3,dx:12,dy:0,anchor:'start',text:'High: off the chart in 2029'},labelSmall:{t:2029.3,dx:8,dy:0,anchor:'start',text:'High'}}
-    ]});
+  E.horizonChart({models:models,xmin:2019,xmax:2031.7,today:2026.915,ymin:1/120,ymax:2.4e9,gutter:158,
+    aria:'Longest task an AI model can complete on its own from 2019 to 2031: measured records and a best-estimate projection',
+    lines:[{name:'Best estimate',key:'k-b',cls:'p-main',t0:T0,f:med,end:['Best estimate','company of 2,000','for a year'],labelSmall:{t:2031.4,dy:4,text:'Best estimate'}}]});
   var st=document.getElementById('stairs');
   if(st){[['One person for a work month',167],['One person for a year',2000],['A team of 10 for a year',2e4],['A company of 100 for a year',2e5],['A company of 1,000 for a year',2e6],['A company of 10,000 for a year',2e7]].forEach(function(r){
     var tr=E.H('tr','',st);E.H('td','',tr,r[0]);
-    [7,3.61,1.805].forEach(function(mo,i){var t=T0+Math.log2(r[1]*60/M0)*mo/12;E.H('td',i===1?'sel':'',tr,t>2040?'after 2040':E.ym(t));});});}
+    var t=T0+Math.log2(r[1]*60/M0)*3.61/12;E.H('td','sel',tr,E.ym(t));});}
   var gb=document.querySelectorAll('[data-guess]'),ga=document.getElementById('guess-a');
   gb.forEach(function(b){b.addEventListener('click',function(){
     gb.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
