@@ -384,6 +384,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
 .g-ring{fill:var(--surface);stroke:var(--ink);stroke-width:2}
 .key-dot.est{background:var(--surface);border:2px solid var(--proj)}
 .key-band{width:18px;height:10px;border-radius:2px;background:var(--neutral);opacity:.6;flex:none}
+.tip-one{font:400 12.5px/1.4 var(--ui)}.tip-one strong{font-weight:600}
 </style>
 </head>
 <body>
@@ -1001,11 +1002,11 @@ function trendChart(id,cfg){
       var r=svg.getBoundingClientRect(),px=Math.max(m.l,Math.min(m.l+pw,ev.clientX-r.left)),py=ev.clientY-r.top;
       var t=cfg.xmin+(px-m.l)/pw*(cfg.xmax-cfg.xmin);
       cross.setAttribute('x1',px);cross.setAttribute('x2',px);cross.setAttribute('visibility','visible');
-      tip.show(px,Math.max(m.t+40,py),function(tp){H('div','tip-head',tp,ym(Math.min(t,cfg.xmax-.01))+(t>cfg.today?' · projected':''));
-        var vals={};
-        cfg.lines.forEach(function(L){if(t<L.t0)return;vals[L.id]=L.f(t);tipRow(tp,(cfg.fmt||big)(L.f(t)),L.name,L.key);});
-        if(cfg.share&&vals[cfg.share[0]]&&vals[cfg.share[1]])H('div','tip-foot',tp,cfg.share[2]+' '+Math.round(100*vals[cfg.share[0]]/(vals[cfg.share[0]]+vals[cfg.share[1]]))+'% '+cfg.share[3]);
-        if(b)H('div','tip-foot',tp,b.tip+': '+cnum(b.lo(t))+' to '+cnum(b.hi(t)));});
+      var vals={};cfg.lines.forEach(function(L){if(t>=L.t0)vals[L.id]=L.f(t);});
+      var va=vals[cfg.share[0]],vb=vals[cfg.share[1]];
+      if(!va||!vb){tip.hide();cross.setAttribute('visibility','hidden');return;}
+      tip.show(px,Math.max(m.t+40,py),function(tp){H('div','tip-head',tp,ym(Math.min(t,cfg.xmax-.01))+(t>cfg.today?' \u00b7 projected':''));
+        var ln=H('div','tip-one',tp,cfg.share[2]+' ');H('strong','',ln,Math.round(100*va/(va+vb))+'%');ln.appendChild(document.createTextNode(' '+cfg.share[3]));});
     }
     hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
     hit.addEventListener('pointerleave',function(){tip.hide();cross.setAttribute('visibility','hidden');});
