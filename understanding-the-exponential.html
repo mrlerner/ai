@@ -264,6 +264,7 @@ table.stairs td.sel{color:var(--ink);font-weight:600}
 table.stairs th.sel{color:var(--ink)}
 table.stairs td{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 table.stairs td:first-child{white-space:normal;color:var(--ink)}
+table.stairs td.ex{white-space:normal;min-width:15rem;color:var(--ink-2)}
 .fic{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:12px;max-width:46rem}
 .fic .tag{font:600 .72rem/1.3 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--proj)}
 .fic h3{font:700 1.25rem/1.2 var(--display);letter-spacing:-.01em}
@@ -352,9 +353,9 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
 
   <div class="fig">
     <div class="fig-title">When AI can do each size of job alone</div>
-    <div class="fig-sub">Each rung is ten times the last. On the best estimate, AI climbs one a year.</div>
+    <div class="fig-sub">Each rung is ten times the last. On the best estimate, AI climbs one a year. The examples show the scale of work, for jobs that can be done on a computer.</div>
     <div class="scroll"><table class="stairs">
-      <thead><tr><th>The job is the size of</th><th>Best estimate</th></tr></thead>
+      <thead><tr><th>The job is the size of</th><th>Best estimate</th><th>For example</th></tr></thead>
       <tbody id="stairs"></tbody>
     </table></div>
   </div>
@@ -762,9 +763,16 @@ var models=[
     aria:'Longest task an AI model can complete on its own from 2019 to 2031: measured records and a best-estimate projection',
     lines:[{name:'Best estimate',key:'k-b',cls:'p-main',t0:T0,f:med,end:['Best estimate','company of 2,000','for a year'],labelSmall:{t:2031.4,dy:4,text:'Best estimate'}}]});
   var st=document.getElementById('stairs');
-  if(st){[['One person for a work month',167],['One person for a year',2000],['A team of 10 for a year',2e4],['A company of 100 for a year',2e5],['A company of 1,000 for a year',2e6],['A company of 10,000 for a year',2e7]].forEach(function(r){
+  if(st){[
+    ['One person for a work month',167,'Set up a small business\u2019s online store from scratch: catalogue, payments, shipping.'],
+    ['One person for a year',2000,'Write, test and release a complete app, the kind a solo developer ships in a year.'],
+    ['A team of 10 for a year',2e4,'A startup\u2019s first product: designed, built, tested and launched.'],
+    ['A company of 100 for a year',2e5,'A full video game from a mid-sized studio. Or every system a regional bank runs on, rebuilt.'],
+    ['A company of 1,000 for a year',2e6,'The complete engineering design of a new car. Or a year of research at a mid-sized drug company.'],
+    ['A company of 10,000 for a year',2e7,'Everything a company the size of Netflix does in a year, from one request.']
+   ].forEach(function(r){
     var tr=E.H('tr','',st);E.H('td','',tr,r[0]);
-    var t=T0+Math.log2(r[1]*60/M0)*3.61/12;E.H('td','sel',tr,E.ym(t));});}
+    var t=T0+Math.log2(r[1]*60/M0)*3.61/12;E.H('td','sel',tr,E.ym(t));E.H('td','ex',tr,r[2]);});}
   var gb=document.querySelectorAll('[data-guess]'),ga=document.getElementById('guess-a');
   gb.forEach(function(b){b.addEventListener('click',function(){
     gb.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
