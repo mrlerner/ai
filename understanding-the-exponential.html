@@ -516,6 +516,12 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
     <figcaption>This is all computing power, not only AI. One unit is everything on Earth at the end of 2022: every phone, PC, games console, server and AI chip together. The orange line is what <a href="https://epoch.ai/data/ai-chip-users">OpenAI and Anthropic use</a>: Epoch AI's estimates for the end of 2024 and 2025, and ours for 2026 (the hollow dot), from reports that the two have about 9 gigawatts between them. The blue line is everyone else: the world's phones, PCs, consoles and ordinary servers, plus every other AI chip sold, which <a href="https://epoch.ai/data-insights/ai-chip-production">Epoch AI</a> counts through September 2026. It starts flat because phones and PCs barely grow, and turns upward in 2025 as AI chips overtake them. Nobody has measured the phones and PCs. We count them as 20 million of Nvidia's H100 chip; other counts run from 12 to 50 million, which moves the crossing by three months at most. The projection continues two measured trends: AI chips grow 2.5 times a year, and the two labs' share of them keeps rising as it has, from 9% to 14% to about 20%. <a href="https://www.dwarkesh.com/p/dylan-patel-3">Dylan Patel of SemiAnalysis</a> puts the crossing at the end of 2028, counting only chips that are switched on. The labs rent nearly all their chips, so this counts who uses them, not who owns them.</figcaption>
   </figure>
 
+  <figure class="fig" id="fig-owners">
+    <div class="fig-title">Who owns the world's computing power, end of 2025</div>
+    <div class="plot" id="own-plot"></div>
+    <figcaption>Each company's share of all the computing power on Earth, counted the same way as the chart above. The chips are <a href="https://epoch.ai/data-insights/hyperscalers-control-most-compute">Epoch AI's count</a> of what each owned at the end of 2025, the latest full year. These four own a third of everything. OpenAI and Anthropic used 8% that year and owned almost none of it: they rent, mostly from Microsoft, Amazon, Google and Oracle. If the four have kept their shares of AI chips through 2026, Google is near 17% today and the others between 8% and 12%.</figcaption>
+  </figure>
+
   <div class="grid3">
     <div class="when"><div class="yr">3%, 8%, 14%</div><div class="size">of all the computing power on Earth was used by OpenAI and Anthropic at the end of 2024, 2025 and 2026</div><p class="small">Of AI chips alone: 9%, 14% and 20%. Epoch AI for the first two years; the third is our estimate. In 2025 the world's stock of AI chips tripled and theirs grew five times.</p></div>
     <div class="when"><div class="yr">1 chip, 1,300 phones</div><div class="size">Nvidia's 2026 chip does the arithmetic of about 1,300 top-end phones</div><p class="small">Nvidia's own figure for Rubin against a flagship phone's graphics chip. That is how ten million chips a year outweigh billions of phones.</p></div>
@@ -1283,6 +1289,10 @@ E.columnChart('capex-plot',{height:250,unit:'capital spending',aria:'Capital spe
     var tr=E.H('tr','',tb);E.H('td','',tr,r[1]+' ('+r[2]+')');E.H('td','num',tr,fx(fo(r[0])));E.H('td','num',tr,has?fx(fl(r[0])):'no figure');E.H('td','num',tr,has?Math.round(100*fl(r[0])/(fl(r[0])+fo(r[0])))+'%':'');});}
   window.EXP_CMP={U:U,TH:TH,fl:fl,fo:fo};
 })();
+/* Who owns it: AI chips owned at end of 2025 (Epoch AI owners file, Apr 15, 2026) over all computing on Earth (AI chips 20.93M + this page's 17.4M for everything else) */
+E.columnChart('own-plot',{height:220,unit:'of all computing on Earth',aria:'Share of all computing power on Earth owned at the end of 2025: Google 13 percent, Microsoft 9, Amazon 6, Meta 6',
+  fmt:function(v){return v+'%';},max:15,
+  rows:[{l:'Google',v:13,sub:'24% of all AI chips'},{l:'Microsoft',v:9,sub:'16% of all AI chips'},{l:'Amazon',v:6,sub:'12% of all AI chips'},{l:'Meta',v:6,sub:'11% of all AI chips'}]});
 window.EXP_DATA_OK=true;
 })();
 </script>
