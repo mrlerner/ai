@@ -314,24 +314,12 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
 <header class="top">
   <p class="eyebrow">Figures as of November 30, 2026</p>
   <h1>Understanding the Exponential</h1>
-  <p class="lede">We expect next year to be about as much better as last year. AI has been multiplying instead. Four parts: how fast, whether it is speeding up, whether the forecasters saw it coming, and who is cashing in.</p>
-  <div class="guess" id="guess">
-    <p class="gq"><b>One guess first.</b> In late 2023 the longest task an AI could finish on its own took a person four minutes. By March 2025 it was one hour. What was it in September 2026?</p>
-    <div class="chips" role="group" aria-label="Your guess">
-      <button type="button" class="chip" data-guess="2">2 hours</button>
-      <button type="button" class="chip" data-guess="5">5 hours</button>
-      <button type="button" class="chip" data-guess="12">12 hours</button>
-      <button type="button" class="chip" data-guess="40">40 hours</button>
-    </div>
-    <p class="ga" id="guess-a" hidden></p>
-  </div>
 </header>
 
 <section id="where">
   <div class="col">
     <p class="eyebrow">1 · The curve</p>
     <h2>On the current trend, AI does a company's year of work by 2031</h2>
-    <p>Each dot is the longest software task the best AI model could finish unaided, half the time, as measured by <a href="https://metr.org/time-horizons/">METR</a>. The orange line is our best estimate of where it goes: the pace of the last two and a half years, continued.</p>
   </div>
 
   <figure class="fig" id="fig-horizon">
@@ -348,28 +336,22 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
         <tbody id="hz-table"></tbody>
       </table></div>
     </details>
-    <figcaption>Source: METR, through its November 20, 2026 update. The estimate extends the 40-hour record at METR's fitted pace, a doubling every 3.61 months. Above one person's year, lengths are shown as the size of team that does the same work in a year.</figcaption>
+    <figcaption>Each dot is the longest software task the best AI model could finish unaided, half the time, as measured by <a href="https://metr.org/time-horizons/">METR</a> through November 20, 2026. The orange line is our best estimate: the pace of the last two and a half years continued, a doubling every 3.61 months. Above one person's year, lengths are shown as the size of team that does the same work in a year.</figcaption>
   </figure>
 
   <div class="fig">
     <div class="fig-title">When AI can do each size of job alone</div>
-    <div class="fig-sub">Each rung is ten times the last. On the best estimate, AI climbs one a year. The examples show the scale of work, for jobs that can be done on a computer.</div>
     <div class="scroll"><table class="stairs">
       <thead><tr><th>The job is the size of</th><th>Best estimate</th><th>For example</th></tr></thead>
       <tbody id="stairs"></tbody>
     </table></div>
-  </div>
-
-  <div class="col">
-    <p><b>Why this estimate.</b> It is the pace the record has followed since 2024. Every earlier projection came in low, including METR's own, and the slowdown forecast for 2026 never arrived. It could still be wrong in either direction: at the 2019–24 pace each rung takes two years, and if the speed-up METR measured inside Anthropic holds, six months.</p>
-    <p><b>The weak points.</b> The 40-hour record could be anywhere from 13 hours to a year of one person's work. It means succeeding half the time on clean test tasks; at 80% reliability the lengths are 4 to 10 times shorter. METR's hardest test is a 200-hour task, so nothing past mid-2027 can be checked yet.</p>
+    <figcaption>Why this estimate: it is the pace the record has followed since 2024, and every earlier projection came in low. It could be off either way. At the 2019–24 pace each rung takes two years; if the speed-up measured inside Anthropic holds, six months. Weak points: the 40-hour record could be anywhere from 13 hours to a year of one person's work, it means succeeding half the time on clean test tasks, and nothing past 200 hours can be tested yet. Examples are for work that can be done on a computer.</figcaption>
   </div>
 </section>
 <section id="pace">
   <div class="col">
     <p class="eyebrow">2 · The pace</p>
     <h2>AI improved twice as fast this year as last. The next five years could hold twenty-five.</h2>
-    <p>In November METR, working with inside access, judged that Anthropic was improving its models at about twice the rate of 2024–25. It put about 80% of the speed-up down to AI doing part of the research. The line in Part 1 assumes the pace holds steady. This is what happens if it does not.</p>
   </div>
   <figure class="fig">
     <div class="fig-title">How long one year of 2024-style progress takes</div>
@@ -380,11 +362,10 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
       <div class="mrow" role="row"><div class="mname" role="cell"><b>4×</b> 2027</div><div class="mtrack" role="cell"><i class="v-a" style="width:25%"></i></div><div class="mval" role="cell">3 months</div></div>
       <div class="mrow" role="row"><div class="mname" role="cell"><b>5×</b> 2028 to 2031</div><div class="mtrack" role="cell"><i class="v-a" style="width:20%"></i></div><div class="mval" role="cell">10 weeks</div></div>
     </div>
-    <figcaption>Our estimate: one more doubling in 2027, then levelling off near 5×, within a range of 3× to 10×. Added up, that is about 25 years of 2024-style progress by the end of 2031, and between 16 and 44 across the range. METR's 2× could itself be anywhere from 1.3× to 3×.</figcaption>
+    <figcaption>In November 2026 METR, with inside access, judged that Anthropic was improving its models at about twice the rate of 2024–25, and put about 80% of that down to AI doing part of the research. Its 2× could be anywhere from 1.3× to 3×. Our estimate: one more doubling in 2027, then levelling off near 5×, within a range of 3× to 10×. That adds up to about 25 years of 2024-style progress by the end of 2031, and between 16 and 44 across the range. Part 1 assumes the pace holds steady instead.</figcaption>
   </figure>
   <div class="fig">
     <div class="fig-title">What that adds up to</div>
-    <div class="fig-sub">Each year of 2024-style progress makes the longest task ten times longer. So speed compounds into size.</div>
     <div class="scroll"><table class="stairs">
       <thead><tr><th>By the end of</th><th>Compared with today</th><th>One request could equal</th></tr></thead>
       <tbody>
@@ -394,7 +375,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
         <tr><td>2031</td><td class="sel">A 1 followed by 24 zeros</td><td class="ex">Nothing we have a measure for.</td></tr>
       </tbody>
     </table></div>
-    <figcaption>Arithmetic on our estimate, not a forecast anyone has published. Past 2028 the numbers stop describing tasks at all. That break in the yardstick is what the word "singularity" was coined for.</figcaption>
+    <figcaption>Each year of 2024-style progress makes the longest task ten times longer. This is arithmetic on our estimate, not a forecast anyone has published. Past 2028 the numbers stop describing tasks at all, and that break in the yardstick is what the word "singularity" was coined for.</figcaption>
   </div>
   <div class="fic">
     <div class="tag">Fiction · if the estimate holds</div>
@@ -410,7 +391,6 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
   <div class="col">
     <p class="eyebrow">3 · The forecasters</p>
     <h2>The forecasts that sounded crazy have mostly come true</h2>
-    <p>Sixteen dated claims from the boldest forecasters: the lab leaders, AI 2027 and Situational Awareness. Twelve have come due.</p>
   </div>
   <figure class="fig" id="fig-verdicts">
     <div class="plot vd" id="vd-wrap">
@@ -446,6 +426,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
       </tbody>
     </table></div>
     </details>
+    <figcaption>Sixteen dated claims from the lab leaders, AI 2027 and Situational Awareness, checked against the latest figures. Twelve have come due. Verdicts are this page's reading.</figcaption>
   </figure>
   <div class="grid3">
     <div class="when"><div class="yr">Faster</div><div class="size">than the typical expert expected</div><p class="small">In 2022 the median AI researcher put even odds on machines beating people at every task in 2059. Two surveys later the date was 2042.</p></div>
@@ -457,13 +438,12 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
   <div class="col">
     <p class="eyebrow">4 · The money</p>
     <h2>Everyone uses AI. One percent of firms are compounding.</h2>
-    <p>A business spends on AI, the spending raises its profit, so it spends more. Where that loop runs, adoption grows as fast as the models do.</p>
   </div>
   <div class="grid2">
     <figure class="fig">
       <div class="fig-title">AI spending per employee per month, US businesses, October 2026</div>
       <div class="plot" id="spend-plot"></div>
-      <figcaption>Source: Ramp AI Index. The top 1% were raising their spending 14% a month in mid-2026, and they account for 80% of the revenue going to OpenAI and Anthropic.</figcaption>
+      <figcaption>Source: Ramp AI Index. The loop: a business spends on AI, the spending raises its profit, so it spends more. The top 1% were raising their spending 14% a month in mid-2026, and they account for 80% of the revenue going to OpenAI and Anthropic.</figcaption>
     </figure>
     <div class="fig">
       <div class="fig-title">Inside the loop</div>
