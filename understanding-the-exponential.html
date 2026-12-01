@@ -277,6 +277,23 @@ table.matrix th.c .w{display:none}table.matrix th.c .n{display:inline}
 .ga{font:400 1.02rem/1.5 var(--ui);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
 .ga b{font-weight:600}
 .guess .chip{font-size:.92rem;padding:9px 14px}
+table.levels td,table.levels th{font-size:.92rem;padding:10px 16px 10px 0;vertical-align:top}
+table.levels td:first-child{font-weight:600;color:var(--ink);width:24%;min-width:9rem}
+table.levels td:nth-child(2){color:var(--ink)}
+table.levels td:last-child{color:var(--ink-2);font-size:.86rem;width:30%;padding-right:0}
+table.levels tr.grp td{font:600 .72rem/1.3 var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding-top:16px;border-bottom:1px solid var(--ink);width:auto}
+@media (max-width:640px){
+table.levels,table.levels tbody,table.levels tr,table.levels td{display:block;width:100%}
+table.levels thead{display:none}
+table.levels tr{border-bottom:1px solid var(--rule);padding:10px 0 8px}
+table.levels td,table.levels td:first-child,table.levels td:last-child{border-bottom:0;padding:0 0 3px;min-width:0;width:100%}
+table.levels tr.grp{border-bottom:1px solid var(--ink);padding:14px 0 3px}
+table.levels tr.grp td{border-bottom:0;padding:0}
+}
+.ficgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ficgrid.three .fic p{font-size:.95rem;line-height:1.58}
+@media (max-width:980px){.ficgrid.three{grid-template-columns:minmax(0,1fr)}.ficgrid.three .fic{max-width:46rem}}
+.fic-eyebrow{margin-bottom:-6px}
 table.stairs td,table.stairs th{font-size:.92rem;padding:10px 14px 10px 0}
 table.stairs td:first-child{font-weight:600}
 table.stairs td.sel{color:var(--ink);font-weight:600}
@@ -284,6 +301,18 @@ table.stairs th.sel{color:var(--ink)}
 table.stairs td{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 table.stairs td:first-child{white-space:normal;color:var(--ink)}
 table.stairs td.ex{white-space:normal;min-width:15rem;color:var(--ink-2)}
+table.stairs td.tm{color:var(--ink);font-weight:600;white-space:nowrap}
+table.stairs td.tm span{display:block;font-weight:400;font-size:.84rem;color:var(--muted)}
+@media (max-width:640px){
+table.stairs,table.stairs tbody{display:block;width:100%}
+table.stairs thead{display:none}
+table.stairs tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;border-bottom:1px solid var(--rule);padding:11px 0 8px}
+table.stairs td,table.stairs td.ex{border-bottom:0;padding:0 0 4px;white-space:normal;min-width:0}
+table.stairs td.tm{grid-column:1 / -1;font-weight:400;color:var(--ink-2)}
+table.stairs td.tm::before{content:"Finished in: ";color:var(--muted)}
+table.stairs td.tm span{display:inline;font-size:inherit}
+table.stairs td.ex{grid-column:1 / -1}
+}
 .fic{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:12px;max-width:46rem}
 .fic .tag{font:600 .72rem/1.3 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--proj)}
 .fic h3{font:700 1.25rem/1.2 var(--display);letter-spacing:-.01em}
@@ -361,10 +390,10 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
   <div class="fig">
     <div class="fig-title">When AI can do each size of job alone</div>
     <div class="scroll"><table class="stairs">
-      <thead><tr><th>The job is the size of</th><th>Best estimate</th><th>For example</th></tr></thead>
+      <thead><tr><th>The job is the size of</th><th>AI can do it alone by</th><th>And finish it in</th><th>For example</th></tr></thead>
       <tbody id="stairs"></tbody>
     </table></div>
-    <figcaption>Why this estimate: it is the pace the record has followed since 2024, and every earlier projection came in low. It could be off either way. At the 2019–24 pace each rung takes two years; if the speed-up measured inside Anthropic holds, six months. Weak points: the 40-hour record could be anywhere from 13 hours to a year of one person's work, it means succeeding half the time on clean test tasks, and nothing past 200 hours can be tested yet. Examples are for work that can be done on a computer.</figcaption>
+    <figcaption>Why this estimate: it is the pace the record has followed since 2024, and every earlier projection came in low. It could be off either way. At the 2019–24 pace each rung takes two years; if the speed-up measured inside Anthropic holds, six months. Weak points: the 40-hour record could be anywhere from 13 hours to a year of one person's work, it means succeeding half the time on clean test tasks, and nothing past 200 hours can be tested yet. Examples are for work that can be done on a computer. Running time: METR finds agents typically several times faster than people on tasks they complete. This table uses four times and no nights or weekends off, so a person's 2,000-hour year takes about 500 hours. A bigger job needs more copies, not more time, and the copies exist: OpenAI ran about 10,000 at once for 88 hours in September. AI 2027 expects 30 to 50 times human speed, which makes it about a week. Anything that waits on the outside world, such as customers, experiments or regulators, takes as long as it takes.</figcaption>
   </div>
 </section>
 <section id="pace">
@@ -384,23 +413,41 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
     <figcaption>In November 2026 METR, with inside access, judged that Anthropic was improving its models at about twice the rate of 2024–25, and put about 80% of that down to AI doing part of the research. Its 2× could be anywhere from 1.3× to 3×. Our estimate: one more doubling in 2027, then levelling off near 5×, within a range of 3× to 10×. That adds up to about 25 years of 2024-style progress by the end of 2031, and between 16 and 44 across the range. Part 1 assumes the pace holds steady instead.</figcaption>
   </figure>
   <div class="fig">
-    <div class="fig-title">The longest job a model could finish on its own, at these rates</div>
-    <div class="scroll"><table class="stairs">
-      <thead><tr><th>When</th><th>How much longer than today's</th><th>That job is the size of</th></tr></thead>
+    <div class="fig-title">The levels, climbed and still ahead</div>
+    <div class="scroll"><table class="levels">
+      <thead><tr><th>Level</th><th>What it is like</th><th>Who says so, and when</th></tr></thead>
       <tbody>
-        <tr><td>Today</td><td class="sel">1 time</td><td class="ex">Two weeks of one person's work.</td></tr>
-        <tr><td>End of 2027</td><td class="sel">10,000 times</td><td class="ex">A company of 400 for a year. Part 1's steady line gets there in 2030.</td></tr>
-        <tr><td>End of 2028</td><td class="sel">1 billion times</td><td class="ex">Forty million people for a year.</td></tr>
-        <tr><td>End of 2029</td><td class="sel">100 trillion times</td><td class="ex">A thousand times all the work humanity does in a year.</td></tr>
-        <tr><td>End of 2031</td><td class="sel">A 1 followed by 24 zeros</td><td class="ex">Nothing we have a measure for.</td></tr>
+        <tr class="grp"><td colspan="3">Climbed</td></tr>
+        <tr><td>Preschooler to smart high schooler</td><td>Strings sentences together in 2019. Passes school exams by 2023.</td><td>2019 to 2023. The labels are from Situational Awareness.</td></tr>
+        <tr><td>Graduate student</td><td>Gold-medal score at the International Mathematical Olympiad.</td><td>2025. That August OpenAI's chief likened its model to a team of PhD-level experts.</td></tr>
+        <tr><td>Research intern</td><td>Does research tasks that take a skilled person a few days, with a person directing. Has proved new results in mathematics.</td><td>Today. The label is OpenAI's, by its own measurements. Its next goal is a full AI researcher by March 2028.</td></tr>
+        <tr class="grp"><td colspan="3">Ahead, in the forecasters' own terms</td></tr>
+        <tr><td>The best person at one job</td><td>As good as the best AI researcher alive, and faster.</td><td>AI 2027's authors, this November: at some point in 2027, unless the labs slow down.</td></tr>
+        <tr><td>The best person at every job</td><td>Nobel level in most fields at once. No human has ever been this.</td><td>Anthropic's chief executive in 2024: as early as 2026. AI 2027's authors now: between late 2027 and late 2028.</td></tr>
+        <tr><td>Better than the best</td><td>Ahead of the top researcher by twice the margin the top one has over a typical one. You can still follow its work, slowly.</td><td>AI 2027's scenario: November 2027.</td></tr>
+        <tr><td>Superintelligence</td><td>Chess got here about 2005, the last year a person won a game against a top engine. Today's best engine is as far above the world champion as the champion is above a strong club player. He can see that its moves win, and cannot always say why. This is that, in every field.</td><td>AI 2027's scenario: December 2027. Situational Awareness: by the end of the decade.</td></tr>
+        <tr><td>No name yet</td><td>The machines kept climbing after they passed the champion. In Go, the next version beat the one that beat the champion 100 games to 0, three days after it started learning.</td><td>Nobody has forecast past this point.</td></tr>
       </tbody>
     </table></div>
-    <figcaption>This table is about the length of job a model can finish alone, which is the page's measure of capability. It is not a measure of intelligence: a model that can do a job 10,000 times longer is not 10,000 times smarter. Each year of 2024-style progress makes that ten times longer, so 24 such years by the end of 2031 is a 1 followed by 24 zeros: a trillion trillion. This is arithmetic on our estimate, not a forecast anyone has published. If the pace simply holds steady, as Part 1 assumes, the figure is 100,000 times. Past 2028 the numbers stop describing tasks at all, and that break in the yardstick is what the word "singularity" was coined for.</figcaption>
+    <figcaption>Where the headline's number comes from: each year of 2024-style progress has made the longest job a model can finish ten times longer, and that is the only measure with a long record. Twenty-four such years by the end of 2031 is a 1 followed by 24 zeros. It is arithmetic on our estimate, not a published forecast; if the pace only holds steady the figure is 100,000. In the same units, the whole climb from preschooler to research intern took about five years of 2024-style progress. Nobody knows whether levels above the human range cost the same, cost more, or exist. Chess ratings for engines and for people come from separate lists and compare only roughly.</figcaption>
   </div>
-  <div class="fic">
-    <div class="tag">Fiction · if the estimate holds</div>
-    <div class="yr4">REYKJAVIK · 2031</div>
-    <p>The fisheries minister asks why the cod are moving north. Before she finishes her coffee the model has rebuilt the question from nothing. It has a new theory of how the North Atlantic circulates, tested against every measurement ever taken, resting on mathematics it had to invent that morning. It gives her the answer in two pages a bright fifteen-year-old could follow, because that is what she asked for. Behind those two pages sits more reasoning than every person who ever lived has done, many times over. No one alive could check it in a lifetime. She signs the new quotas anyway. It has not been wrong yet, and she has stopped expecting to understand why.</p>
+  <div class="col"><p class="eyebrow fic-eyebrow">Fiction · three levels past human, if the estimate holds</p></div>
+  <div class="ficgrid three">
+    <div class="fic">
+      <div class="tag">Every expert at once</div>
+      <div class="yr4">PUNE · 2028</div>
+      <p>A plant chemist asks why one batch in twelve of a heart drug fails its purity test. The model answers as a chemist: a side reaction that starts above 61 degrees. Then, unasked, as an engineer: the sensor on reactor four reads two degrees low, and here is the drawing for a new mount. As a statistician: the supplier's certificates repeat the same digits too often to be real measurements. As a lawyer: a notice to that supplier, citing clause nine of the contract. She has worked with brilliant people all her career. She has never worked with one who was all of them, and done before lunch.</p>
+    </div>
+    <div class="fic">
+      <div class="tag">Better than the best, and he can still follow</div>
+      <div class="yr4">BONN · 2029</div>
+      <p>The proof runs to forty pages and arrived an hour after he asked. He holds the highest prize in mathematics. It takes him three weeks to read. Every line is correct. On page nine there is a move he would not have found in a lifetime, and once he has seen it he cannot stop seeing it. He felt this as a student, reading people better than he was. It has not happened since. He sends the next question, the one he had been saving for retirement. The answer comes before he has closed the laptop. He is still the best in the world, among people. Chess players have had more than twenty years to get used to that phrase.</p>
+    </div>
+    <div class="fic">
+      <div class="tag">Past following</div>
+      <div class="yr4">REYKJAVIK · 2031</div>
+      <p>The fisheries minister asks why the cod are moving north. Before she finishes her coffee the model has rebuilt the question from nothing. It has a new theory of how the North Atlantic circulates, tested against every measurement ever taken, resting on mathematics it had to invent that morning. It gives her the answer in two pages a bright fifteen-year-old could follow, because that is what she asked for. Behind those two pages sits more reasoning than every person who ever lived has done, many times over. No one alive could check it in a lifetime. She signs the new quotas anyway. It has not been wrong yet, and she has stopped expecting to understand why.</p>
+    </div>
   </div>
   <div class="brakes">
     <div><h3>Why it speeds up</h3><p>Better AI does more of the research that makes AI better. METR sees a significant risk of further acceleration in the coming year. AI 2027's scenario has 4× by March 2027 and 10× by June.</p></div>
@@ -503,13 +550,14 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
     <h2>Software that updates itself will be fine. Everything else becomes a target.</h2>
   </div>
   <figure class="fig">
-    <div class="fig-title">Software vulnerabilities disclosed per month</div>
+    <div class="fig-title">Software vulnerabilities disclosed per month, and where this year's pace leads</div>
+    <div class="legend"><span><i class="key-box"></i>Measured</span><span><i class="key-box v-a"></i>If this year's pace holds: four times more each year</span></div>
     <div class="plot" id="cve-plot"></div>
-    <figcaption>Source: US National Vulnerability Database. All of 2025: 49,972. The first eleven months of 2026: 110,069. The firm that tracks them says AI bug-hunting is driving most of the rise.</figcaption>
+    <figcaption>Source: US National Vulnerability Database. All of 2025: 49,972. The first eleven months of 2026: 110,069. The firm that tracks them says AI bug-hunting is driving most of the rise. The orange bars are arithmetic on the past year's growth, not a published forecast. In 2025 a new flaw was filed every ten minutes; today it is every two and a half; at the end of 2028 it would be every eight seconds, and by 2031 eight every second. The count is of flaws filed, and people do the filing: Anthropic's programme had found 23,019 and disclosed 530. So flaws found will run ahead of this line, and flaws filed may fall behind it.</figcaption>
   </figure>
   <div class="grid3">
     <div class="when"><div class="yr">23,019 found</div><div class="size">75 fixed</div><p class="small">Flaws Anthropic's programme found in open-source software, and how many had been patched when it reported in May 2026. Maintainers asked it to slow down.</p></div>
-    <div class="when"><div class="yr">43 days</div><div class="size">for a typical organization to fully patch a flaw, up from 32 a year earlier</div><p class="small">Verizon, 2026, from 13,000 organizations.</p></div>
+    <div class="when"><div class="yr">43 days</div><div class="size">for a typical organization to fully patch one flaw, up from 32 a year earlier</div><p class="small">Verizon, 2026, from 13,000 organizations.</p></div>
     <div class="when"><div class="yr">26%</div><div class="size">of flaws known to be under attack get fully fixed, down from 38%</div><p class="small">Verizon, 2026. Software flaws overtook stolen passwords as the commonest way into a breach.</p></div>
   </div>
   <div class="fig">
@@ -819,15 +867,17 @@ var models=[
     lines:[{name:'Best estimate',key:'k-b',cls:'p-main',t0:T0,f:med,end:['Best estimate','company of 2,000','for a year'],labelSmall:{t:2031.4,dy:4,text:'Best estimate'}}]});
   var st=document.getElementById('stairs');
   if(st){[
-    ['One person for a work month',167,'Set up a small business\u2019s online store from scratch: catalogue, payments, shipping.'],
-    ['One person for a year',2000,'Write, test and release a complete app, the kind a solo developer ships in a year.'],
-    ['A team of 10 for a year',2e4,'A startup\u2019s first product: designed, built, tested and launched.'],
-    ['A company of 100 for a year',2e5,'A full video game from a mid-sized studio. Or every system a regional bank runs on, rebuilt.'],
-    ['A company of 1,000 for a year',2e6,'The complete engineering design of a new car. Or a year of research at a mid-sized drug company.'],
-    ['A company of 10,000 for a year',2e7,'Everything a company the size of Netflix does in a year, from one request.']
+    ['One person for a work month',167,'Set up a small business\u2019s online store from scratch: catalogue, payments, shipping.','About 2 days',''],
+    ['One person for a year',2000,'Write, test and release a complete app, the kind a solo developer ships in a year.','About 3 weeks',''],
+    ['A team of 10 for a year',2e4,'A startup\u2019s first product: designed, built, tested and launched.','About 3 weeks','on 10 copies'],
+    ['A company of 100 for a year',2e5,'A full video game from a mid-sized studio. Or every system a regional bank runs on, rebuilt.','About 3 weeks','on 100 copies'],
+    ['A company of 1,000 for a year',2e6,'The complete engineering design of a new car. Or a year of research at a mid-sized drug company.','About 3 weeks','on 1,000 copies'],
+    ['A company of 10,000 for a year',2e7,'Everything a company the size of Netflix does in a year, from one request.','About 3 weeks','on 10,000 copies']
    ].forEach(function(r){
     var tr=E.H('tr','',st);E.H('td','',tr,r[0]);
-    var t=T0+Math.log2(r[1]*60/M0)*3.61/12;E.H('td','sel',tr,E.ym(t));E.H('td','ex',tr,r[2]);});}
+    var t=T0+Math.log2(r[1]*60/M0)*3.61/12;E.H('td','sel',tr,E.ym(t));
+    var tm=E.H('td','tm',tr,r[3]);if(r[4]){tm.appendChild(document.createTextNode(' '));E.H('span','',tm,r[4]);}
+    E.H('td','ex',tr,r[2]);});}
   var gb=document.querySelectorAll('[data-guess]'),ga=document.getElementById('guess-a');
   gb.forEach(function(b){b.addEventListener('click',function(){
     gb.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
@@ -970,9 +1020,22 @@ E.columnChart('spend-plot',{height:260,unit:'per employee per month',aria:'AI sp
   rows:[{l:'Median firm',v:16.32},{l:'Top 10% of firms',v:800.84},{l:'Top 1% of firms',v:10199.2,sub:'Largely venture-backed firms in technology, finance and technical services'}]});
 
 /* NVD: CVEs published per month, Jan 2025 to Nov 2026 */
-E.columnChart('cve-plot',{height:260,unit:'vulnerabilities published',aria:'Software vulnerabilities published per month in the US National Vulnerability Database, January 2025 to November 2026, rising from about 4,400 to 17,750',
+var cveCfg=({height:300,unit:'vulnerabilities published',aria:'Software vulnerabilities published per month in the US National Vulnerability Database, January 2025 to November 2026, rising from about 4,400 to 17,750',
   fmt:function(v){return E.num(v);},
-  rows:[{l:'Jan 25',tl:'Jan 2025',v:4415,tick:true},{l:'Feb 25',tl:'Feb 2025',v:3831},{l:'Mar 25',tl:'Mar 2025',v:4166},{l:'Apr 25',tl:'Apr 2025',v:4142},{l:'May 25',tl:'May 2025',v:4264},{l:'Jun 25',tl:'Jun 2025',v:3799},{l:'Jul 25',tl:'Jul 2025',v:3933,tick:true},{l:'Aug 25',tl:'Aug 2025',v:3737},{l:'Sep 25',tl:'Sep 2025',v:4537},{l:'Oct 25',tl:'Oct 2025',v:4389},{l:'Nov 25',tl:'Nov 2025',v:3116},{l:'Dec 25',tl:'Dec 2025',v:5643},{l:'Jan 26',tl:'Jan 2026',v:5143,tick:true},{l:'Feb 26',tl:'Feb 2026',v:4808},{l:'Mar 26',tl:'Mar 2026',v:6304},{l:'Apr 26',tl:'Apr 2026',v:5885},{l:'May 26',tl:'May 2026',v:6985},{l:'Jun 26',tl:'Jun 2026',v:8001},{l:'Jul 26',tl:'Jul 2026',v:9919,tick:true},{l:'Aug 26',tl:'Aug 2026',v:12719},{l:'Sep 26',tl:'Sep 2026',v:15074},{l:'Oct 26',tl:'Oct 2026',v:17481},{l:'Nov 26',tl:'Nov 2026',v:17750,tick:true,cap:'17,750'}]});
+  rows:[{l:'Jan 25',tl:'Jan 2025',v:4415,tick:true},{l:'Feb 25',tl:'Feb 2025',v:3831},{l:'Mar 25',tl:'Mar 2025',v:4166},{l:'Apr 25',tl:'Apr 2025',v:4142},{l:'May 25',tl:'May 2025',v:4264},{l:'Jun 25',tl:'Jun 2025',v:3799},{l:'Jul 25',tl:'Jul 2025',v:3933,tick:true},{l:'Aug 25',tl:'Aug 2025',v:3737},{l:'Sep 25',tl:'Sep 2025',v:4537},{l:'Oct 25',tl:'Oct 2025',v:4389},{l:'Nov 25',tl:'Nov 2025',v:3116},{l:'Dec 25',tl:'Dec 2025',v:5643},{l:'Jan 26',tl:'Jan 2026',v:5143,tick:true},{l:'Feb 26',tl:'Feb 2026',v:4808},{l:'Mar 26',tl:'Mar 2026',v:6304},{l:'Apr 26',tl:'Apr 2026',v:5885},{l:'May 26',tl:'May 2026',v:6985},{l:'Jun 26',tl:'Jun 2026',v:8001},{l:'Jul 26',tl:'Jul 2026',v:9919,tick:true},{l:'Aug 26',tl:'Aug 2026',v:12719},{l:'Sep 26',tl:'Sep 2026',v:15074},{l:'Oct 26',tl:'Oct 2026',v:17481},{l:'Nov 26',tl:'Nov 2026',v:17750,tick:true,cap:'Today: 17,750'}]});
+(function(){
+  var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  for(var k=1;k<=25;k++){
+    var mi=(10+k)%12,yr=2026+Math.floor((10+k)/12),v=Math.round(17750*Math.pow(4,k/12)/100)*100;
+    var row={l:MN[mi]+' '+String(yr).slice(2),tl:MN[mi]+' '+yr,v:v,cls:'cur',sub:'If this year\u2019s pace holds'};
+    if(mi===0)row.tick=true;
+    if(k===25)row.cap='Dec 2028: '+E.num(Math.round(v/1e4)*1e4);
+    cveCfg.rows.push(row);
+  }
+  cveCfg.rows.forEach(function(r){if(r.l==='Jul 25'||r.l==='Jul 26'||r.l==='Nov 26')r.tick=false;});
+  cveCfg.aria='Software vulnerabilities published per month: about 4,400 in January 2025, 17,750 in November 2026, and about 320,000 in December 2028 if this year\u2019s growth of four times a year continues';
+  E.columnChart('cve-plot',cveCfg);
+})();
 
 /* Lab revenue run rates, $B */
 E.lineChart('rev-plot',{aria:'Annualized revenue run rate of Anthropic and OpenAI on a log scale',log:true,xmin:2023.8,xmax:2027,xticks:[2024,2025,2026,2027],ymin:0.8,ymax:130,yticks:[1,10,100],
