@@ -385,6 +385,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
 .key-dot.est{background:var(--surface);border:2px solid var(--proj)}
 .key-band{width:18px;height:10px;border-radius:2px;background:var(--neutral);opacity:.6;flex:none}
 .tip-one{font:400 12.5px/1.4 var(--ui)}.tip-one strong{font-weight:600}
+details.tv .cap{font:400 .82rem/1.5 var(--ui);color:var(--muted);max-width:50rem;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -409,13 +410,13 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
     </div>
     <div class="plot" id="hz-plot"></div>
     <details class="tv">
-      <summary>Show the measurements</summary>
+      <summary>Show the measurements and fine print</summary>
       <div class="scroll"><table>
         <thead><tr><th>Model</th><th>Lab</th><th>Released</th><th class="num">Longest task at 50% success</th></tr></thead>
         <tbody id="hz-table"></tbody>
       </table></div>
+      <p class="cap">Each dot is the longest software task the best AI model could finish unaided, half the time, as measured by <a href="https://metr.org/time-horizons/">METR</a> through November 20, 2026. The orange line is our best estimate: the pace of the last two and a half years continued, a doubling every 3.61 months. Above one person's year, lengths are shown as the size of team that does the same work in a year.</p>
     </details>
-    <figcaption>Each dot is the longest software task the best AI model could finish unaided, half the time, as measured by <a href="https://metr.org/time-horizons/">METR</a> through November 20, 2026. The orange line is our best estimate: the pace of the last two and a half years continued, a doubling every 3.61 months. Above one person's year, lengths are shown as the size of team that does the same work in a year.</figcaption>
   </figure>
 
   <div class="fig">
@@ -424,7 +425,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
       <thead><tr><th>The job is the size of</th><th>AI can do it alone by</th><th>And finish it in</th><th>For example</th></tr></thead>
       <tbody id="stairs"></tbody>
     </table></div>
-    <figcaption>Why this estimate: it is the pace the record has followed since 2024, and every earlier projection came in low. It could be off either way. At the 2019–24 pace each rung takes two years; if the speed-up measured inside Anthropic holds, six months. Weak points: the 40-hour record could be anywhere from 13 hours to a year of one person's work, it means succeeding half the time on clean test tasks, and nothing past 200 hours can be tested yet. Examples are for work that can be done on a computer. Running time assumes as many copies as the job needs, all working at once, so a company's year takes no longer than one person's. What sets the time is how fast each copy works. METR finds agents typically several times faster than people today. We use four times, around the clock, doubling each year to 100 times in 2031. AI 2027 expects 30 to 50 times; Anthropic's chief and Situational Awareness describe 10 to 100. Two things this cannot compress: a step that needs an earlier step's result, and anything that waits on customers, experiments or regulators.</figcaption>
+    <details class="tv"><summary>Fine print</summary><p class="cap">Why this estimate: it is the pace the record has followed since 2024, and every earlier projection came in low. It could be off either way. At the 2019–24 pace each rung takes two years; if the speed-up measured inside Anthropic holds, six months. Weak points: the 40-hour record could be anywhere from 13 hours to a year of one person's work, it means succeeding half the time on clean test tasks, and nothing past 200 hours can be tested yet. Examples are for work that can be done on a computer. Running time assumes as many copies as the job needs, all working at once, so a company's year takes no longer than one person's. What sets the time is how fast each copy works. METR finds agents typically several times faster than people today. We use four times, around the clock, doubling each year to 100 times in 2031. AI 2027 expects 30 to 50 times; Anthropic's chief and Situational Awareness describe 10 to 100. Two things this cannot compress: a step that needs an earlier step's result, and anything that waits on customers, experiments or regulators.</p></details>
   </div>
   <div class="col"><p class="eyebrow fic-eyebrow">2031 provocations · fiction</p></div>
   <div class="ficgrid three">
@@ -483,8 +484,8 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
         <tr><td><b>Kurzweil, 2005.</b> Human-level AI by 2029.</td><td>2029</td><td>For most of two decades this was the aggressive date. Most of the forecasts above are now earlier.</td><td><span class="pill open"><i>○</i>Not yet due</span></td></tr>
       </tbody>
     </table></div>
+      <p class="cap">Sixteen dated claims from the lab leaders, AI 2027 and Situational Awareness, checked against the latest figures. Twelve have come due. Verdicts are this page's reading.</p>
     </details>
-    <figcaption>Sixteen dated claims from the lab leaders, AI 2027 and Situational Awareness, checked against the latest figures. Twelve have come due. Verdicts are this page's reading.</figcaption>
   </figure>
   <div class="grid3">
     <div class="when"><div class="yr">Faster</div><div class="size">than the boldest forecaster expected three months ago</div><p class="small">In August the lead author of AI 2027 expected an AI as good as the best AI researcher in December 2028. In November he said May 2027: nineteen months sooner, on three months of evidence.</p></div>
@@ -507,19 +508,23 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
     </div>
     <div class="plot" id="cmp-plot"></div>
     <details class="tv">
-      <summary>Show the numbers</summary>
+      <summary>Show the numbers and fine print</summary>
       <div class="scroll"><table>
         <thead><tr><th>End of</th><th class="num">Everyone else on Earth</th><th class="num">OpenAI + Anthropic</th><th class="num">The two labs' share of all computing</th></tr></thead>
         <tbody id="cmp-table"></tbody>
       </table></div>
+      <p class="cap">This is all computing power, not only AI. One unit is everything on Earth at the end of 2022: every phone, PC, games console, server and AI chip together. The orange line is what <a href="https://epoch.ai/data/ai-chip-users">OpenAI and Anthropic use</a>: Epoch AI's estimates for the end of 2024 and 2025, and ours for 2026 (the hollow dot), from reports that the two have about 9 gigawatts between them. The blue line is everyone else: the world's phones, PCs, consoles and ordinary servers, plus every other AI chip sold, which <a href="https://epoch.ai/data-insights/ai-chip-production">Epoch AI</a> counts through September 2026. It starts flat because phones and PCs barely grow, and turns upward in 2025 as AI chips overtake them. Nobody has measured the phones and PCs. We count them as 20 million of Nvidia's H100 chip; other counts run from 12 to 50 million, which moves the crossing by three months at most. The projection continues two measured trends: AI chips grow 2.5 times a year, and the two labs' share of them keeps rising as it has, from 9% to 14% to about 20%. <a href="https://www.dwarkesh.com/p/dylan-patel-3">Dylan Patel of SemiAnalysis</a> puts the crossing at the end of 2028, counting only chips that are switched on. The labs rent nearly all their chips, so this counts who uses them, not who owns them.</p>
     </details>
-    <figcaption>This is all computing power, not only AI. One unit is everything on Earth at the end of 2022: every phone, PC, games console, server and AI chip together. The orange line is what <a href="https://epoch.ai/data/ai-chip-users">OpenAI and Anthropic use</a>: Epoch AI's estimates for the end of 2024 and 2025, and ours for 2026 (the hollow dot), from reports that the two have about 9 gigawatts between them. The blue line is everyone else: the world's phones, PCs, consoles and ordinary servers, plus every other AI chip sold, which <a href="https://epoch.ai/data-insights/ai-chip-production">Epoch AI</a> counts through September 2026. It starts flat because phones and PCs barely grow, and turns upward in 2025 as AI chips overtake them. Nobody has measured the phones and PCs. We count them as 20 million of Nvidia's H100 chip; other counts run from 12 to 50 million, which moves the crossing by three months at most. The projection continues two measured trends: AI chips grow 2.5 times a year, and the two labs' share of them keeps rising as it has, from 9% to 14% to about 20%. <a href="https://www.dwarkesh.com/p/dylan-patel-3">Dylan Patel of SemiAnalysis</a> puts the crossing at the end of 2028, counting only chips that are switched on. The labs rent nearly all their chips, so this counts who uses them, not who owns them.</figcaption>
   </figure>
 
   <figure class="fig" id="fig-owners">
-    <div class="fig-title">Who owns the world's computing power, end of 2025</div>
+    <div class="fig-title">Who has the world's computing power, end of 2026 (our estimates)</div>
+    <div class="legend">
+      <span><i class="key-dot"></i>Owns</span>
+      <span><i class="key-dot proj"></i>Uses, mostly rented from cloud companies</span>
+    </div>
     <div class="plot" id="own-plot"></div>
-    <figcaption>Each company's share of all the computing power on Earth, counted the same way as the chart above. The chips are <a href="https://epoch.ai/data-insights/hyperscalers-control-most-compute">Epoch AI's count</a> of what each owned at the end of 2025, the latest full year. These four own a third of everything. OpenAI and Anthropic used 8% that year and owned almost none of it: they rent, mostly from Microsoft, Amazon, Google and Oracle. If the four have kept their shares of AI chips through 2026, Google is near 17% today and the others between 8% and 12%.</figcaption>
+    <details class="tv"><summary>Fine print</summary><p class="cap">Each company's share of all the computing power on Earth, counted the same way as the chart above. These are our estimates; nobody has published ownership for the end of 2026. We start from <a href="https://epoch.ai/data-insights/hyperscalers-control-most-compute">Epoch AI's count</a> of what each company owned at the end of 2025 (Google 13% of all computing, Microsoft 9%, Amazon 6%, Meta 6%) and add 2026's chips: each company's own designs, plus Nvidia and AMD chips split as they were in 2025. Every Google-designed chip is counted as Google's, which overstates it a little. The orange bars overlap the blue ones: OpenAI and Anthropic rent nearly all their computing, mostly from Microsoft, Amazon, Google and Oracle. Their split of the combined 14% follows reported gigawatts.</p></details>
   </figure>
 
   <div class="grid3">
@@ -566,7 +571,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
       <div class="mrow" role="row"><div class="mname" role="cell"><b>4×</b> 2027</div><div class="mtrack" role="cell"><i class="v-a" style="width:25%"></i></div><div class="mval" role="cell">3 months</div></div>
       <div class="mrow" role="row"><div class="mname" role="cell"><b>5×</b> 2028 to 2031</div><div class="mtrack" role="cell"><i class="v-a" style="width:20%"></i></div><div class="mval" role="cell">10 weeks</div></div>
     </div>
-    <figcaption>In November 2026 METR, with inside access, judged that Anthropic was improving its models at about twice the rate of 2024–25, and put about 80% of that down to AI doing part of the research. Its 2× could be anywhere from 1.3× to 3×. Our estimate: one more doubling in 2027, then levelling off near 5×, within a range of 3× to 10×. That adds up to about 25 years of 2024-style progress by the end of 2031, and between 16 and 44 across the range. Part 1 assumes the pace holds steady instead.</figcaption>
+    <details class="tv"><summary>Fine print</summary><p class="cap">In November 2026 METR, with inside access, judged that Anthropic was improving its models at about twice the rate of 2024–25, and put about 80% of that down to AI doing part of the research. Its 2× could be anywhere from 1.3× to 3×. Our estimate: one more doubling in 2027, then levelling off near 5×, within a range of 3× to 10×. That adds up to about 25 years of 2024-style progress by the end of 2031, and between 16 and 44 across the range. Part 1 assumes the pace holds steady instead.</p></details>
   </figure>
   <div class="fig">
     <div class="fig-title">The levels, climbed and still ahead</div>
@@ -585,7 +590,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
         <tr><td>The Canopy</td><td>It stopped explaining itself around '31, when the explanations stopped fitting in a human head. Now things just arrive: a vaccine, an alloy, a proof three million pages long with a one-line summary for us. We live under it the way a forest floor lives under leaves. What light we get is what it lets through.</td><td>Nobody has forecast past superintelligence. The name and the picture are this page's invention.</td></tr>
       </tbody>
     </table></div>
-    <figcaption>Where the headline comes from: 2019 is GPT-2, which Situational Awareness likened to a preschooler. 2026 is the year of the results in the table; the labs announced them, and outside mathematicians have checked some and not others. Progress here is counted in doublings of the longest job a model can finish, the only measure with a long record. From 2019 to today took about 15. The pace estimate above holds about 80 more by the end of 2031, five times the whole climb so far. "A century of science in a weekend" is fiction to make that imaginable, not a calculation. If the pace only holds steady there are about 17 more doublings, not 80. Nobody knows whether levels above the human range cost the same, cost more, or exist. Chess ratings for engines and for people come from separate lists and compare only roughly.</figcaption>
+    <details class="tv"><summary>Fine print</summary><p class="cap">Where the headline comes from: 2019 is GPT-2, which Situational Awareness likened to a preschooler. 2026 is the year of the results in the table; the labs announced them, and outside mathematicians have checked some and not others. Progress here is counted in doublings of the longest job a model can finish, the only measure with a long record. From 2019 to today took about 15. The pace estimate above holds about 80 more by the end of 2031, five times the whole climb so far. "A century of science in a weekend" is fiction to make that imaginable, not a calculation. If the pace only holds steady there are about 17 more doublings, not 80. Nobody knows whether levels above the human range cost the same, cost more, or exist. Chess ratings for engines and for people come from separate lists and compare only roughly.</p></details>
   </div>
   <div class="brakes">
     <div><h3>Why it speeds up</h3><p>Better AI does more of the research that makes AI better. METR sees a significant risk of further acceleration in the coming year. AI 2027's scenario has 4× by March 2027 and 10× by June.</p></div>
@@ -634,7 +639,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
         <tr><td>Uber<span>ride hailing</span></td><td>Used up its whole 2026 budget for AI coding tools in four months.</td><td>Its operating chief said the link to features shipped is not there yet.</td><td>Engineers are now reported to be capped at $1,500 a month per tool.</td></tr>
       </tbody>
     </table></div>
-    <figcaption>The one percent: on Ramp's card data, the top 1% of firms that pay for AI spend about $10,200 a month per employee, against $16 at the typical firm. "Reported" means unnamed sources in the press. The labs do not name their customers; Anthropic's IPO filing says only that its ten biggest Fortune 500 customers spend under 1% of their expenses on it. The case against all of this, from Apollo's chief economist: most heavy buyers are venture-funded, so much of the spending is investors' money passing through startups to the labs.</figcaption>
+    <details class="tv"><summary>Fine print</summary><p class="cap">The one percent: on Ramp's card data, the top 1% of firms that pay for AI spend about $10,200 a month per employee, against $16 at the typical firm. "Reported" means unnamed sources in the press. The labs do not name their customers; Anthropic's IPO filing says only that its ten biggest Fortune 500 customers spend under 1% of their expenses on it. The case against all of this, from Apollo's chief economist: most heavy buyers are venture-funded, so much of the spending is investors' money passing through startups to the labs.</p></details>
   </div>
   <div class="brakes">
     <div><h3>A loop can switch on inside a year</h3><p>In July 2025 XBOW's founder said its bounties did not cover its computing. Fifteen months later one bounty paid six times the bill. In a December 2025 Anthropic study, $3,476 of scanning new crypto contracts found flaws worth $3,694 in simulation: break-even, one model ago.</p></div>
@@ -656,7 +661,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
       <thead><tr><th>Industry</th><th class="c"><span class="w">Bits</span><span class="n" aria-hidden="true">1</span></th><th class="c"><span class="w">Score&shy;board</span><span class="n" aria-hidden="true">2</span></th><th class="c"><span class="w">Keeps the gain</span><span class="n" aria-hidden="true">3</span></th><th class="c"><span class="w">No signa&shy;ture</span><span class="n" aria-hidden="true">4</span></th><th class="c"><span class="w">No waiting</span><span class="n" aria-hidden="true">5</span></th><th>What sets the pace</th></tr></thead>
       <tbody id="matrix"></tbody>
     </table></div>
-    <figcaption>The marks are this page's judgment. Figures in the last column are sourced below; several come from press reports of private deals.</figcaption>
+    <details class="tv"><summary>Fine print</summary><p class="cap">The marks are this page's judgment. Figures in the last column are sourced below; several come from press reports of private deals.</p></details>
   </div>
   <div class="col">
     <p><b>Apply it to your own work.</b> All five true: expect the change within a year or two. One fails: that is your industry's clock. Two or fewer: you will use AI daily while your industry stays the same, until the rule that protects the work is rewritten.</p>
@@ -701,12 +706,12 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
         <tr><td>Phones, browsers, cloud services</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r1" role="img" aria-label="Lower"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r1" role="img" aria-label="Lower"><i></i><i></i><i></i></span></td><td>Fixed for everyone within days. Chrome now ships every two weeks because of AI. In cloud breaches a software flaw is the way in 6% of the time, against 32% overall.</td></tr>
       </tbody>
     </table></div>
-    <figcaption>The ratings are this page's judgment; the reasons are sourced below. It is an arms race only where the maker can push a fix to everyone, and there defence probably wins, because it can run the same models over its code before release. Everywhere else the limit is people and hardware. EU rules requiring makers to keep devices updated apply from December 2027, and only to new products. UK intelligence calls a widening divide between those who can defend with AI and those who cannot "almost certain".</figcaption>
+    <details class="tv"><summary>Fine print</summary><p class="cap">The ratings are this page's judgment; the reasons are sourced below. It is an arms race only where the maker can push a fix to everyone, and there defence probably wins, because it can run the same models over its code before release. Everywhere else the limit is people and hardware. EU rules requiring makers to keep devices updated apply from December 2027, and only to new products. UK intelligence calls a widening divide between those who can defend with AI and those who cannot "almost certain".</p></details>
   </div>
   <figure class="fig">
     <div class="fig-title">Software vulnerabilities disclosed per month</div>
     <div class="plot" id="cve-plot"></div>
-    <figcaption>Source: US National Vulnerability Database. All of 2025: 49,972. The first eleven months of 2026: 110,069. In 2025 a new flaw was filed every ten minutes; this month, every two and a half. The firm that tracks them says AI bug-hunting is driving most of the rise. We do not project this line. It counts flaws filed, and people do the filing: Anthropic's programme had found 23,019 and disclosed 530. November's rise was 1.5%.</figcaption>
+    <details class="tv"><summary>Fine print</summary><p class="cap">Source: US National Vulnerability Database. All of 2025: 49,972. The first eleven months of 2026: 110,069. In 2025 a new flaw was filed every ten minutes; this month, every two and a half. The firm that tracks them says AI bug-hunting is driving most of the rise. We do not project this line. It counts flaws filed, and people do the filing: Anthropic's programme had found 23,019 and disclosed 530. November's rise was 1.5%.</p></details>
   </figure>
   <div class="grid3">
     <div class="when"><div class="yr">23,019 found</div><div class="size">75 fixed</div><p class="small">Flaws Anthropic's programme found in open-source software, and how many had been patched when it reported in May 2026. Maintainers asked it to slow down.</p></div>
@@ -1289,10 +1294,12 @@ E.columnChart('capex-plot',{height:250,unit:'capital spending',aria:'Capital spe
     var tr=E.H('tr','',tb);E.H('td','',tr,r[1]+' ('+r[2]+')');E.H('td','num',tr,fx(fo(r[0])));E.H('td','num',tr,has?fx(fl(r[0])):'no figure');E.H('td','num',tr,has?Math.round(100*fl(r[0])/(fl(r[0])+fo(r[0])))+'%':'');});}
   window.EXP_CMP={U:U,TH:TH,fl:fl,fo:fo};
 })();
-/* Who owns it: AI chips owned at end of 2025 (Epoch AI owners file, Apr 15, 2026) over all computing on Earth (AI chips 20.93M + this page's 17.4M for everything else) */
-E.columnChart('own-plot',{height:220,unit:'of all computing on Earth',aria:'Share of all computing power on Earth owned at the end of 2025: Google 13 percent, Microsoft 9, Amazon 6, Meta 6',
-  fmt:function(v){return v+'%';},max:15,
-  rows:[{l:'Google',v:13,sub:'24% of all AI chips'},{l:'Microsoft',v:9,sub:'16% of all AI chips'},{l:'Amazon',v:6,sub:'12% of all AI chips'},{l:'Meta',v:6,sub:'11% of all AI chips'}]});
+/* Who has it, end of 2026: this page's estimates. Owners: Epoch AI end-2025 holdings plus 2026 chips by maker (each company's own chips,
+   and Nvidia and AMD chips split as in 2025). Labs: the main chart's end-2026 figure split by reported gigawatts. Denominator: all computing on Earth. */
+E.columnChart('own-plot',{height:230,unit:'of all computing on Earth',aria:'Estimated share of all computing power on Earth at the end of 2026: owned by Google 19 percent, Microsoft 11, Amazon 8, Meta 8; used by OpenAI 8 and Anthropic 6',
+  fmt:function(v){return v+'%';},max:22,
+  rows:[{l:'Google',v:19,sub:'Owns'},{l:'Microsoft',v:11,sub:'Owns'},{l:'Amazon',v:8,sub:'Owns'},{l:'Meta',v:8,sub:'Owns'},
+        {l:'OpenAI',v:8,cls:'cur',sub:'Uses, mostly rented'},{l:'Anthropic',v:6,cls:'cur',sub:'Uses, mostly rented'}]});
 window.EXP_DATA_OK=true;
 })();
 </script>
