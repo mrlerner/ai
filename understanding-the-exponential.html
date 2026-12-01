@@ -376,6 +376,14 @@ table.stairs td.ex{grid-column:1 / -1}
 .sources li{break-inside:avoid;margin-bottom:6px;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--rule);padding-top:20px}
 @media (prefers-reduced-motion:no-preference){.g-pt,.ft-dot{transition:r .12s}}
+.g-tl{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.g-tl.meas{stroke-width:1.5}
+.g-tl.w{stroke:var(--measured)}.g-tl.l{stroke:var(--proj)}
+.g-tp{stroke:var(--surface);stroke-width:2}.g-tp.w{fill:var(--measured)}.g-tp.l{fill:var(--proj)}
+.g-tp.est{fill:var(--surface);stroke:var(--proj);stroke-width:2}
+.g-tband{fill:var(--neutral);opacity:.38}
+.g-ring{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.key-dot.est{background:var(--surface);border:2px solid var(--proj)}
+.key-band{width:18px;height:10px;border-radius:2px;background:var(--neutral);opacity:.6;flex:none}
 </style>
 </head>
 <body>
@@ -483,9 +491,64 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
     <div class="when"><div class="yr">Slower</div><div class="size">wherever atoms are involved</div><p class="small">No forecast about chips, buildings, electricity or big-company revenue has come in early.</p></div>
   </div>
 </section>
+<section id="compute">
+  <div class="col">
+    <p class="eyebrow">3 · The machines</p>
+    <h2>AI chips are overtaking every phone and PC on Earth. By 2029 two companies use most of them.</h2>
+  </div>
+
+  <figure class="fig" id="fig-compute">
+    <div class="fig-title">Computing power, counted in Nvidia H100 chips</div>
+    <div class="legend">
+      <span><i class="key-dot"></i>Every AI chip sold since 2022</span>
+      <span><i class="key-dot proj"></i>Used by OpenAI and Anthropic</span>
+      <span><i class="key-dot est"></i>Our estimate</span>
+      <span><i class="key-band"></i>Every phone, PC and games console on Earth</span>
+    </div>
+    <div class="plot" id="cmp-plot"></div>
+    <details class="tv">
+      <summary>Show the numbers</summary>
+      <div class="scroll"><table>
+        <thead><tr><th>End of</th><th class="num">All AI chips</th><th class="num">OpenAI + Anthropic</th><th class="num">Their share</th></tr></thead>
+        <tbody id="cmp-table"></tbody>
+      </table></div>
+    </details>
+    <figcaption>Blue dots are every AI chip sold since 2022, counted by <a href="https://epoch.ai/data-insights/ai-chip-production">Epoch AI</a> through September 2026 in units of Nvidia's H100, the standard chip of 2023. Orange dots are the chips <a href="https://epoch.ai/data/ai-chip-users">OpenAI and Anthropic were using</a> at the end of 2024 and 2025, also from Epoch. The hollow dot is our estimate for the end of 2026, from reports that the two have about 9 gigawatts between them. The blue line continues the pace Epoch measures, 2.5 times a year. The orange line continues the labs' gain on everyone else: their share has gone from 9% to 14% to about 20%, and on that drift passes half in 2029. <a href="https://www.dwarkesh.com/p/dylan-patel-3">Dylan Patel of SemiAnalysis</a> says the end of 2028, counting only chips that are switched on. The grey band is every phone, PC, games console and ordinary server on Earth. Nobody has measured it: the bottom edge is our own count and the top is the most generous we found. The labs rent nearly all their chips, so this counts who uses them, not who owns them.</figcaption>
+  </figure>
+
+  <div class="grid3">
+    <div class="when"><div class="yr">9%, 14%, 20%</div><div class="size">of all AI chips were used by OpenAI and Anthropic at the end of 2024, 2025 and 2026</div><p class="small">Epoch AI for the first two. The third is our estimate. In 2025 the world's stock of AI chips tripled and theirs grew five times.</p></div>
+    <div class="when"><div class="yr">1 chip, 1,300 phones</div><div class="size">Nvidia's 2026 chip does the arithmetic of about 1,300 top-end phones</div><p class="small">Nvidia's own figure for Rubin against a flagship phone's graphics chip. That is how ten million chips a year outweigh billions of phones.</p></div>
+    <div class="when"><div class="yr">100 times</div><div class="size">By 2031 AI chips do about a hundred times the arithmetic of every phone, PC and console combined</div><p class="small">On the chart's best estimate. Today the two are roughly level.</p></div>
+  </div>
+
+  <div class="brakes">
+    <div><h3>Why it keeps going</h3><p>The buildings are going up. SemiAnalysis counts over 24 gigawatts of data centres in late construction for 2027 and expects 43 to 50 to be added that year, about as much as the world had built in total through 2024. About a trillion dollars of data-centre leases were signed in 2026. Anthropic's filing lists $895 billion of computing commitments. Both labs' computing bills are growing three to four times a year.</p></div>
+    <div><h3>Why it bends</h3><p>Atoms. By 2031 the blue line needs more electricity than the whole United States uses today, by our arithmetic. In April 0.3 of the 9 gigawatts planned for OpenAI's Stargate sites was running. The labs are tenants: five cloud companies own 71% of AI chips, and Google's own lab uses about as many as either of them. Patel cut his own 2027 figure from 40 to 50 percent of new chips to 25 to 40 within five weeks.</p></div>
+  </div>
+
+  <div class="col"><p class="eyebrow fic-eyebrow">2031 provocations · fiction</p></div>
+  <div class="ficgrid three">
+    <div class="fic">
+      <div class="tag">The price of thought</div>
+      <div class="yr4">FRANKFURT · 2031</div>
+      <p>Twice a year two companies announce what an hour of machine thinking will cost. Markets watch it the way they once watched central banks, because everything is now made of it: a drug trial, a bridge design, a war. In March the price goes up four percent. A shipyard in Busan cancels a hull. Ghana's health ministry puts off a vaccine until autumn. The central bank calls an emergency meeting and finds there is nothing it can do. Its own forecasts run on the same machines, at the new price.</p>
+    </div>
+    <div class="fic">
+      <div class="tag">The quiet town</div>
+      <div class="yr4">ABILENE · 2031</div>
+      <p>The campus outside town draws more electricity than New York City. Three hundred people work there, most of them on the cooling. None of them knows what it is doing this week. On Tuesday it finished a year of engineering for a carmaker in Stuttgart. On Wednesday it ran Kenya's tax system. The diner by the interstate is no busier than it was, and the school district is still the town's biggest employer. The largest thing ever built to think with has fewer staff than the supermarket across the road.</p>
+    </div>
+    <div class="fic">
+      <div class="tag">The lease</div>
+      <div class="yr4">JAKARTA · 2031</div>
+      <p>Indonesia's schools, courts and clinics run on computing rented from one of the two companies. The lease ends in June. The company does not want more money; it has more than it can spend. It wants what it cannot buy enough of: forty years of the country's geothermal steam, to power its next campus. Parliament votes on Thursday. Both sides are writing their speeches on the machines the vote is about.</p>
+    </div>
+  </div>
+</section>
 <section id="pace">
   <div class="col">
-    <p class="eyebrow">3 · The pace</p>
+    <p class="eyebrow">4 · The pace</p>
     <h2>Seven years from preschooler to solving problems the best mathematicians could not. By 2031, a century of science in a weekend.</h2>
   </div>
   <figure class="fig">
@@ -543,7 +606,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
 </section>
 <section id="sectors">
   <div class="col">
-    <p class="eyebrow">4 · The money</p>
+    <p class="eyebrow">5 · The money</p>
     <h2>One percent of firms are compounding. Look at how they get paid.</h2>
   </div>
   <div class="fig">
@@ -613,7 +676,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
 </section>
 <section id="cyber">
   <div class="col">
-    <p class="eyebrow">5 · The attack</p>
+    <p class="eyebrow">6 · The attack</p>
     <h2>Software that updates itself will be fine. Everything else becomes a target.</h2>
   </div>
   <div class="fig">
@@ -687,6 +750,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
   <ul class="sources">
     <li>Task length: METR <a href="https://metr.org/time-horizons/">time horizons</a>, <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">Q4 2026 update</a>, <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment">assessment of Anthropic's speed-up</a>, <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">2025 paper</a>; <a href="https://www.forethought.org/research/how-quick-and-big-would-a-software-intelligence-explosion-be">Forethought on how far the speed-up could go</a>; <a href="https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling">Epoch AI on chip capacity</a></li>
     <li>Forecasts: <a href="https://ai-2027.com/">AI 2027</a> and <a href="https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions">its authors' grading</a>; <a href="https://situational-awareness.ai/">Situational Awareness</a>; <a href="https://www.darioamodei.com/essay/machines-of-loving-grace">Dario Amodei</a>; <a href="https://blog.samaltman.com/the-gentle-singularity">Sam Altman</a>; <a href="https://openai.com/index/research-acceleration-view-inside-openai/">OpenAI on its research-intern goal</a>; <a href="https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf">AI Impacts researcher survey</a>; <a href="https://blog.aifutures.org/p/q35-timelines-update-looks-like-the">AI 2027's authors, November 2026</a>; <a href="https://openai.com/index/navier-stokes-solution/">OpenAI's Navier–Stokes solution</a>; <a href="https://www.npr.org/2026/09/22/nx-s1-5968588/openai-navier-stokes-problem-mathematicians-learn-little">mathematicians on that proof</a>; <a href="https://quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019">the partial Riemann result</a>; <a href="https://www.anthropic.com/research/riemann-zeta">Anthropic's zeta-zeros result</a>; <a href="https://www.fortune.com/2026/07/21/ai-solves-jacobian-conjecture-levant-alpoge-claude-fable-5/">the Jacobian conjecture</a></li>
+    <li>Computing power: Epoch AI on <a href="https://epoch.ai/data-insights/ai-chip-production">AI chips sold</a>, <a href="https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling">their pace</a>, <a href="https://epoch.ai/data/ai-chip-users">who uses them</a>, <a href="https://epoch.ai/data-insights/hyperscalers-control-most-compute">who owns them</a>, <a href="https://epoch.ai/gradient-updates/frontier-labs-dont-use-most-ai-compute">the labs' share</a> and <a href="https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand">Stargate</a>; <a href="https://www.dwarkesh.com/p/dylan-patel-3">Dylan Patel on the Dwarkesh Podcast</a>; <a href="https://newsletter.semianalysis.com/p/datacenters-2027-the-year-of-acceleration">SemiAnalysis on 2027 data centres</a>; <a href="https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/">OpenAI's capacity figures</a>; <a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/">Nvidia Rubin</a>; <a href="https://earthcompute.org/">Earth Compute</a>, an anonymous tracker, for the upper count of phones and PCs</li>
     <li>Checks on the claims: <a href="https://epoch.ai/data/data-centers?view=table">Epoch AI data centers</a>; <a href="https://platformonomics.com/?p=34926">capital spending</a>; <a href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025">data-center electricity</a>; <a href="https://247wallst.com/investing/2026/11/11/anthropic-says-its-revenue-run-rate-jumped-to-an-81-billion-run-rate/">Anthropic revenue</a>; <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Riemann proof certification</a></li>
     <li>Spending and the loop: <a href="https://ramp.com/data/ai-index">Ramp AI Index</a>; <a href="https://www.apollo.com/insights-news/insights/daily-spark/circularity-in-ai-shows-up-in-token-spending-too">Apollo on who buys the tokens</a>; <a href="https://www.saastr.com/ai-spend-hit-177-billion-this-year-only-22-of-it-came-out-of-software-budgets/">Menlo Ventures' enterprise report</a>; <a href="https://newsletter.semianalysis.com/p/tokenbudgeting-our-conversations">SemiAnalysis on token budgets</a>; <a href="https://techcrunch.com/2026/10/26/anthropics-ipo-filing-reveals-its-strategy-for-keeping-enterprise-customers-hooked/">Anthropic's customers</a>; <a href="https://ramp.com/data/heavy-ai-adopters-hire-more">Ramp on heavy adopters</a>; <a href="https://www.implicator.ai/ai-payoff-skips-corporate-america-apollo-slok/">Apollo on the payoff</a>; <a href="https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth">Epoch AI on lab computing spend</a>; <a href="https://tomtunguz.com/ai-spend-breakeven-2029">AI spend per engineer</a>; <a href="https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm">Anthropic's IPO filing</a>; <a href="https://coreweave.com/news/jane-street-signs-6-billion-ai-cloud-agreement-with-coreweave">Jane Street's computing deal</a>; <a href="https://www.lesswrong.com/posts/mQrJqdDt44YDdHKSs/trading-firms-could-control-meaningful-amounts-of-compute">trading firms' computing</a>; <a href="https://news.bloomberglaw.com/business-and-practice/kirkland-ellis-investing-500-million-to-build-ai-platform">Kirkland &amp; Ellis</a>; <a href="https://openai.com/index/navier-stokes-solution/">OpenAI's maths run</a>; <a href="https://thehackernews.com/2026/09/anthropic-says-seven-china-based-ai.html">rival labs copying Claude</a>; <a href="https://www.accenture.com/en/insights/ai-data/cios-guide-ai-tokenomics">Accenture on token budgets</a>; <a href="https://fortune.com/2026/05/26/kpmg-anthropic-claude-partnership-big-four-ai">KPMG</a>; <a href="https://sacra.com/research/cursor">AI coding startups</a>; <a href="https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated">Google</a>; <a href="https://www.artificialintelligence-news.com/news/shrink-token-budget-not-team/">Uber</a>; <a href="https://www.nber.org/digest/202609/artificial-intelligence-and-hedge-fund-investing">AI hedge funds</a>; <a href="https://thenextweb.com/news/crusoe-jane-street-13-billion-ai-cloud-deal">Jane Street's second deal</a>; <a href="https://fortune.com/2026/08/15/jane-street-loss-15-billion-situational-awareness-stake-ai-bets/">Jane Street's July loss</a>; <a href="https://hedgeweek.com/news/hudson-river-trading-racks-up-record-11-4bn-revenue-amid-market-volatility">Hudson River Trading's quarter</a>; <a href="https://www.efinancialcareers.com/news/ai-token-use-traders">traders' token bills</a>; <a href="https://www.gurufocus.com/news/9014732/applovin-corp-app-q2-2026-earnings-call-highlights-record-revenue-and-strategic-expansion-amid-model-timing-challenges">AppLovin's earnings call</a>; <a href="https://xbow.com/blog/xbow-built-a-chrome-full-chain-exploit">XBOW's Chrome bounty</a>; <a href="https://cyberscoop.com/is-xbows-success-the-beginning-of-the-end-of-human-led-bug-hunting-not-yet/">XBOW in 2025</a>; <a href="https://www.anthropic.com/research/smart-contracts">Anthropic's contract-scanning study</a>; <a href="https://www.abajournal.com/news/article/morgan-morgan-aims-to-spend-1b-on-ai-sell-its-platform-to-other-firms">Morgan &amp; Morgan</a>; <a href="https://www.pymnts.com/healthcare/2026/unitedhealths-ai-is-rebuilding-the-payment-layer-of-american-healthcare/">UnitedHealth</a>; <a href="https://semafor.com/article/06/03/2026/ai-token-costs-are-exceeding-some-employees-salaries">JPMorgan</a>; <a href="https://fortune.com/2026/05/26/uber-coo-ai-spending-tokens-claude-code/">Uber's operating chief</a>; <a href="https://newsletter.semianalysis.com/">SemiAnalysis's GDPx benchmark</a>; <a href="https://www.financemagnates.com/forex/brokers/xtx-markets-revenue-rises-43-to-393-billion-in-2025/">XTX Markets</a></li>
     <li>Cyber attacks: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0">National Vulnerability Database</a>; <a href="https://epoch.ai/data/cve">Epoch AI's vulnerability data</a>; <a href="https://www.theregister.com/a/5309882">The Register on the 2026 count</a>; <a href="https://blog.railway.com/p/incident-report-october-security-incident">Railway's incident report</a>; <a href="https://www.bankinfosecurity.com/php2shell-actively-exploited-us-cybersecurity-agency-warns-a-33219">the PHP flaw</a>; <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">OpenAI on the Hugging Face incident</a>; <a href="https://www.anthropic.com/research/glasswing-initial-update">Anthropic's Glasswing update</a>; <a href="https://www.helpnetsecurity.com/2026/05/20/verizon-2026-dbir-findings">Verizon's 2026 breach report</a>; <a href="https://www.vulncheck.com/blog/state-of-exploitation-1h-2026">VulnCheck on exploitation</a>; <a href="https://www.ncsc.gov.uk/report/artificial-intelligence-and-cyber-intrusion">UK NCSC assessment</a>; <a href="https://cyber.gc.ca/en/news-events/five-eyes-cyber-security-agencies-statement-ai-shift-cyber-risk-why-leaders-must-act-now">Five Eyes statement</a>; <a href="https://dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review">Dragos on industrial systems</a>; <a href="https://darpa.mil/news/2025/aixcc-results">DARPA AI Cyber Challenge</a>; <a href="https://newsletter.semianalysis.com/p/cybersecurity-monday-the-covid-moment">SemiAnalysis</a></li>
@@ -890,7 +954,67 @@ function lineChart(id,cfg){
   onResize(wrap,draw);
 }
 
-window.EXP={horizonChart:horizonChart,tipFor:tipFor,tipRow:tipRow,columnChart:columnChart,lineChart:lineChart,S:S,H:H,num:num,human:human,ym:ym};
+/* ---------- 5. Two measured series and their projections on one log scale, with a reference band ---------- */
+function trendChart(id,cfg){
+  var wrap=$(id);if(!wrap)return;var tip=tipFor(wrap);
+  function draw(){
+    var old=wrap.querySelector('svg');if(old)old.remove();
+    var W=wrap.clientWidth,small=W<560,Ht=small?380:480;
+    var m={l:small?44:104,r:small?12:24,t:30,b:28},pw=W-m.l-m.r,ph=Ht-m.t-m.b;
+    var svg=S('svg',{width:W,height:Ht,role:'img','aria-label':cfg.aria});wrap.insertBefore(svg,wrap.firstChild);
+    var x=function(t){return m.l+(t-cfg.xmin)/(cfg.xmax-cfg.xmin)*pw;};
+    var lo=Math.log10(cfg.ymin),hi=Math.log10(cfg.ymax);
+    var y=function(v){return m.t+(1-(Math.log10(v)-lo)/(hi-lo))*ph;};
+    S('rect',{x:x(cfg.today),y:m.t,width:x(cfg.xmax)-x(cfg.today),height:ph,'class':'g-future'},svg);
+    cfg.yticks.forEach(function(k){var yy=Math.round(y(k[0]))+.5;
+      S('line',{x1:m.l,x2:W-m.r,y1:yy,y2:yy,'class':'g-grid'},svg);
+      S('text',{x:m.l-8,y:yy+4,'text-anchor':'end','class':'g-tick'},svg,small?k[2]:k[1]);});
+    S('line',{x1:m.l,x2:W-m.r,y1:m.t+ph+.5,y2:m.t+ph+.5,'class':'g-axis'},svg);
+    for(var yr=Math.ceil(cfg.xmin);yr<=cfg.xmax;yr++){
+      if(small&&yr%2)continue;
+      S('text',{x:x(yr),y:Ht-8,'text-anchor':yr>=cfg.xmax?'end':'middle','class':'g-tick'},svg,String(yr));
+      S('line',{x1:x(yr),x2:x(yr),y1:m.t+ph,y2:m.t+ph+4,'class':'g-axis'},svg);
+    }
+    function path(f,t0,t1){var d='',n=90;for(var i=0;i<=n;i++){var t=t0+(t1-t0)*i/n;d+=(i?'L':'M')+x(t).toFixed(1)+' '+y(f(t)).toFixed(1);}return d;}
+    var b=cfg.band;
+    if(b){var d=path(b.hi,cfg.xmin,cfg.xmax),n=40;
+      for(var i=n;i>=0;i--){var t=cfg.xmin+(cfg.xmax-cfg.xmin)*i/n;d+='L'+x(t).toFixed(1)+' '+y(b.lo(t)).toFixed(1);}
+      S('path',{d:d+'Z','class':'g-tband'},svg);
+      if(!small)S('text',{x:W-m.r-4,y:y(b.lo(cfg.xmax))+15,'text-anchor':'end','class':'g-plab sub'},svg,b.label);}
+    cfg.lines.forEach(function(L){
+      S('path',{d:path(L.f,L.t0,L.split),'class':'g-tl meas '+L.cls},svg);
+      S('path',{d:path(L.f,L.split,cfg.xmax),'class':'g-tl '+L.cls},svg);});
+    var tx=Math.round(x(cfg.today))+.5;
+    S('line',{x1:tx,x2:tx,y1:m.t-12,y2:m.t+ph,'class':'g-today'},svg);
+    S('text',{x:tx-6,y:m.t-8,'text-anchor':'end','class':'g-lab'},svg,small?'measured':'measured so far');
+    S('text',{x:tx+6,y:m.t-8,'text-anchor':'start','class':'g-lab'},svg,'projected');
+    cfg.lines.forEach(function(L){L.pts.forEach(function(p){
+      S('circle',{cx:x(p[0]),cy:y(p[1]),r:small?3:4,'class':'g-tp '+L.cls+(p[3]?' est':'')},svg);});});
+    cfg.lines.forEach(function(L){var lb=small&&L.labelSmall?L.labelSmall:L.label;if(!lb)return;
+      S('text',{x:x(lb.t)+(lb.dx||0),y:y(L.f(lb.t))+(lb.dy||0),'text-anchor':lb.anchor||'end','class':'g-plab'},svg,lb.text);});
+    (cfg.marks||[]).forEach(function(k){var kx=x(k.t),ky=y(k.f(k.t));
+      S('circle',{cx:kx,cy:ky,r:6,'class':'g-ring'},svg);
+      var tt=S('text',{x:kx+11,y:ky+17,'text-anchor':'start','class':'g-plab'},svg);
+      (small&&k.textSmall?k.textSmall:k.text).forEach(function(s,i){S('tspan',{x:kx+11,dy:i?14:0,'class':i?'t-r':''},tt,s);});});
+    var cross=S('line',{y1:m.t,y2:m.t+ph,'class':'g-cross',visibility:'hidden'},svg);
+    var hit=S('rect',{x:m.l,y:m.t-12,width:pw,height:ph+12,fill:'transparent'},svg);
+    function move(ev){
+      var r=svg.getBoundingClientRect(),px=Math.max(m.l,Math.min(m.l+pw,ev.clientX-r.left)),py=ev.clientY-r.top;
+      var t=cfg.xmin+(px-m.l)/pw*(cfg.xmax-cfg.xmin);
+      cross.setAttribute('x1',px);cross.setAttribute('x2',px);cross.setAttribute('visibility','visible');
+      tip.show(px,Math.max(m.t+40,py),function(tp){H('div','tip-head',tp,ym(Math.min(t,cfg.xmax-.01))+(t>cfg.today?' · projected':''));
+        var vals={};
+        cfg.lines.forEach(function(L){if(t<L.t0)return;vals[L.id]=L.f(t);tipRow(tp,big(L.f(t)),L.name,L.key);});
+        if(cfg.share&&vals[cfg.share[0]]&&vals[cfg.share[1]])H('div','tip-foot',tp,Math.round(100*vals[cfg.share[0]]/vals[cfg.share[1]])+'% '+cfg.share[2]);
+        if(b)H('div','tip-foot',tp,b.tip+': '+cnum(b.lo(t))+' to '+cnum(b.hi(t)));});
+    }
+    hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
+    hit.addEventListener('pointerleave',function(){tip.hide();cross.setAttribute('visibility','hidden');});
+  }
+  onResize(wrap,draw);
+}
+
+window.EXP={horizonChart:horizonChart,tipFor:tipFor,tipRow:tipRow,columnChart:columnChart,lineChart:lineChart,trendChart:trendChart,big:big,S:S,H:H,num:num,human:human,ym:ym};
 })();
 (function(){
 'use strict';
@@ -1121,6 +1245,34 @@ E.lineChart('rev-plot',{aria:'Annualized revenue run rate of Anthropic and OpenA
 E.columnChart('capex-plot',{height:250,unit:'capital spending',aria:'Capital spending by the four largest cloud companies, 2023 to 2027',
   fmt:function(v){return v>=1000?'$'+(v/1000).toFixed(1)+'T':'$'+v+'B';},
   rows:[{l:'2023',v:155},{l:'2024',v:251},{l:'2025',v:416},{l:'2026',v:730,est:true,sub:'Sum of October 2026 guidance: $720B to $740B'},{l:'2027',v:1100,est:true,sub:'Analyst forecasts: $1.08T to $1.14T'}]});
+/* Computing power in H100-equivalents. World: Epoch AI cumulative chip sales by quarter (file generated Nov 24, 2026).
+   Labs: Epoch AI chip users, year-end medians; the end-2026 point is this page's estimate. */
+(function(){
+  var world=[[2023.0,0.30e6],[2023.25,0.42e6],[2023.5,0.67e6],[2023.75,1.06e6],[2024.0,1.59e6],[2024.25,2.45e6],[2024.5,3.49e6],[2024.75,4.78e6],
+    [2025.0,6.69e6],[2025.25,9.25e6],[2025.5,12.18e6],[2025.75,15.89e6],[2026.0,20.30e6],[2026.25,25.28e6],[2026.5,31.61e6],[2026.75,37.63e6]];
+  var TW=2026.75,W0=37.63e6,GW=2.5;           /* world: 2.5 times a year from the last measured quarter */
+  var TL=2027.0,O0=0.25,GO=1.7;                /* labs: odds against everyone else, 20% share at end of 2026, growing 1.7 times a year */
+  function interp(pts,t){for(var i=1;i<pts.length;i++){if(t<=pts[i][0]){var a=pts[i-1],b=pts[i],q=(t-a[0])/(b[0]-a[0]);return Math.pow(10,Math.log10(a[1])+q*(Math.log10(b[1])-Math.log10(a[1])));}}return pts[pts.length-1][1];}
+  function fw(t){return t<=TW?interp(world,t):W0*Math.pow(GW,t-TW);}
+  function share(t){var o=O0*Math.pow(GO,t-TL);return o/(1+o);}
+  var labs=[[2025.0,0.595e6],[2026.0,2.93e6],[2027.0,fw(2027.0)*share(2027.0),true]];
+  function fl(t){return t<=TL?interp(labs,t):fw(t)*share(t);}
+  var TH=TL+Math.log(1/O0)/Math.log(GO);       /* the labs pass half */
+  var B=2026.9,bl=function(t){return 12e6*Math.pow(1.15,t-B);},bh=function(t){return 50e6*Math.pow(1.15,t-B);};
+  E.trendChart('cmp-plot',{xmin:2022.7,xmax:2032,today:2026.915,ymin:1e5,ymax:1e10,
+    aria:'Computing power in Nvidia H100 equivalents from 2022 to 2031 on a log scale: all AI chips sold, the chips used by OpenAI and Anthropic, and every phone, PC and games console on Earth',
+    yticks:[[1e5,'100,000 chips','100K'],[1e6,'1 million','1M'],[1e7,'10 million','10M'],[1e8,'100 million','100M'],[1e9,'1 billion','1B'],[1e10,'10 billion','10B']],
+    band:{lo:bl,hi:bh,label:'Every phone, PC and games console on Earth',labelSmall:'Every phone, PC and console',tip:'Phones, PCs, consoles (rough)'},
+    share:['labs','world','of all AI chips'],
+    lines:[
+      {id:'world',name:'All AI chips',key:'',cls:'w',f:fw,t0:2023.0,split:TW,pts:world,label:{t:2031.2,dy:-12,text:'All AI chips',anchor:'end'}},
+      {id:'labs',name:'OpenAI + Anthropic',key:'k-b',cls:'l',f:fl,t0:2025.0,split:TL,pts:labs,label:{t:2025.0,dx:10,dy:6,text:'OpenAI + Anthropic',anchor:'start'},labelSmall:{t:2027.3,dx:6,dy:30,text:'OpenAI + Anthropic',anchor:'start'}}
+    ],
+    marks:[{t:TH,f:fl,text:['More than half','of all AI chips: '+Math.floor(TH)],textSmall:['Over half','in '+Math.floor(TH)]}]});
+  var tb=document.getElementById('cmp-table');
+  if(tb){[[2025.0,'2024','measured'],[2026.0,'2025','measured'],[2027.0,'2026','our estimate'],[2028.0,'2027','projected'],[2029.0,'2028','projected'],[2030.0,'2029','projected'],[2031.0,'2030','projected'],[2032.0,'2031','projected']].forEach(function(r){
+    var tr=E.H('tr','',tb);E.H('td','',tr,r[1]+' ('+r[2]+')');E.H('td','num',tr,E.big(fw(r[0])));E.H('td','num',tr,E.big(fl(r[0])));E.H('td','num',tr,Math.round(100*fl(r[0])/fw(r[0]))+'%');});}
+})();
 window.EXP_DATA_OK=true;
 })();
 </script>
