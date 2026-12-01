@@ -414,13 +414,13 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
       <thead><tr><th>The job is the size of</th><th>AI can do it alone by</th><th>And finish it in</th><th>For example</th></tr></thead>
       <tbody id="stairs"></tbody>
     </table></div>
-    <figcaption>Why this estimate: it is the pace the record has followed since 2024, and every earlier projection came in low. It could be off either way. At the 2019–24 pace each rung takes two years; if the speed-up measured inside Anthropic holds, six months. Weak points: the 40-hour record could be anywhere from 13 hours to a year of one person's work, it means succeeding half the time on clean test tasks, and nothing past 200 hours can be tested yet. Examples are for work that can be done on a computer. Running time: METR finds agents typically several times faster than people on tasks they complete. This table uses four times and no nights or weekends off, so a person's 2,000-hour year takes about 500 hours. A bigger job needs more copies, not more time, and the copies exist: OpenAI ran about 10,000 at once for 88 hours in September. AI 2027 expects 30 to 50 times human speed, which makes it about a week. Anything that waits on the outside world, such as customers, experiments or regulators, takes as long as it takes.</figcaption>
+    <figcaption>Why this estimate: it is the pace the record has followed since 2024, and every earlier projection came in low. It could be off either way. At the 2019–24 pace each rung takes two years; if the speed-up measured inside Anthropic holds, six months. Weak points: the 40-hour record could be anywhere from 13 hours to a year of one person's work, it means succeeding half the time on clean test tasks, and nothing past 200 hours can be tested yet. Examples are for work that can be done on a computer. Running time assumes as many copies as the job needs, all working at once, so a company's year takes no longer than one person's. What sets the time is how fast each copy works. METR finds agents typically several times faster than people today. We use four times, around the clock, doubling each year to 100 times in 2031. AI 2027 expects 30 to 50 times; Anthropic's chief and Situational Awareness describe 10 to 100. Two things this cannot compress: a step that needs an earlier step's result, and anything that waits on customers, experiments or regulators.</figcaption>
   </div>
 </section>
 <section id="pace">
   <div class="col">
     <p class="eyebrow">2 · The pace</p>
-    <h2>In 2031, models might be a trillion trillion times more capable than today, based on these growth rates</h2>
+    <h2>AI went from preschooler to research intern in seven years. At these growth rates it repeats that climb five times by 2031.</h2>
   </div>
   <figure class="fig">
     <div class="fig-title">How long one year of 2024-style progress takes</div>
@@ -450,7 +450,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
         <tr><td>No name yet</td><td>The machines kept climbing after they passed the champion. In Go, the next version beat the one that beat the champion 100 games to 0, three days after it started learning.</td><td>Nobody has forecast past this point.</td></tr>
       </tbody>
     </table></div>
-    <figcaption>Where the headline's number comes from: each year of 2024-style progress has made the longest job a model can finish ten times longer, and that is the only measure with a long record. Twenty-four such years by the end of 2031 is a 1 followed by 24 zeros. It is arithmetic on our estimate, not a published forecast; if the pace only holds steady the figure is 100,000. In the same units, the whole climb from preschooler to research intern took about five years of 2024-style progress. Nobody knows whether levels above the human range cost the same, cost more, or exist. Chess ratings for engines and for people come from separate lists and compare only roughly.</figcaption>
+    <figcaption>Where the headline comes from: progress here is counted in doublings of the longest job a model can finish, the only measure with a long record. From preschooler in 2019 to research intern today took about 15 doublings. The pace estimate above holds about 80 more by the end of 2031: that climb, five times over. In raw terms it is jobs a trillion trillion times longer, a number too large to mean anything, which is why this part uses levels instead. It is arithmetic on our estimate, not a published forecast. If the pace only holds steady, the climb is repeated once, not five times. Nobody knows whether levels above the human range cost the same, cost more, or exist. Chess ratings for engines and for people come from separate lists and compare only roughly.</figcaption>
   </div>
   <div class="col"><p class="eyebrow fic-eyebrow">Fiction · three levels past human, if the estimate holds</p></div>
   <div class="ficgrid three">
@@ -881,12 +881,12 @@ var models=[
     lines:[{name:'Best estimate',key:'k-b',cls:'p-main',t0:T0,f:med,end:['Best estimate','company of 2,000','for a year'],labelSmall:{t:2031.4,dy:4,text:'Best estimate'}}]});
   var st=document.getElementById('stairs');
   if(st){[
-    ['One person for a work month',167,'Set up a small business\u2019s online store from scratch: catalogue, payments, shipping.','About 2 days',''],
-    ['One person for a year',2000,'Write, test and release a complete app, the kind a solo developer ships in a year.','About 3 weeks',''],
-    ['A team of 10 for a year',2e4,'A startup\u2019s first product: designed, built, tested and launched.','About 3 weeks','on 10 copies'],
-    ['A company of 100 for a year',2e5,'A full video game from a mid-sized studio. Or every system a regional bank runs on, rebuilt.','About 3 weeks','on 100 copies'],
-    ['A company of 1,000 for a year',2e6,'The complete engineering design of a new car. Or a year of research at a mid-sized drug company.','About 3 weeks','on 1,000 copies'],
-    ['A company of 10,000 for a year',2e7,'Everything a company the size of Netflix does in a year, from one request.','About 3 weeks','on 10,000 copies']
+    ['One person for a work month',167,'Set up a small business\u2019s online store from scratch: catalogue, payments, shipping.','About a day and a half',''],
+    ['One person for a year',2000,'Write, test and release a complete app, the kind a solo developer ships in a year.','About a week',''],
+    ['A team of 10 for a year',2e4,'A startup\u2019s first product: designed, built, tested and launched.','About 4 days',''],
+    ['A company of 100 for a year',2e5,'A full video game from a mid-sized studio. Or every system a regional bank runs on, rebuilt.','About 2 days',''],
+    ['A company of 1,000 for a year',2e6,'The complete engineering design of a new car. Or a year of research at a mid-sized drug company.','About a day',''],
+    ['A company of 10,000 for a year',2e7,'Everything a company the size of Netflix does in a year, from one request.','Under a day','']
    ].forEach(function(r){
     var tr=E.H('tr','',st);E.H('td','',tr,r[0]);
     var t=T0+Math.log2(r[1]*60/M0)*3.61/12;E.H('td','sel',tr,E.ym(t));
