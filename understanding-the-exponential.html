@@ -252,7 +252,26 @@ table.matrix th.c,table.matrix td.c{text-align:center;width:4.6rem;padding-right
 table.matrix th.c{white-space:normal;line-height:1.25}
 table.matrix td:first-child{font-weight:600;font-size:.92rem;min-width:11rem}
 table.matrix td:last-child{font-size:.86rem;color:var(--ink-2);min-width:15rem}
+table.matrix.risk td:first-child{min-width:10rem}table.matrix.risk th.c,table.matrix.risk td.c{width:3.6rem}
+.rk{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}
+.rk i{width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--proj);display:block}
+.rk.r1 i:nth-child(-n+1),.rk.r2 i:nth-child(-n+2),.rk.r3 i{background:var(--proj)}
 table.matrix tr.grp td{font:600 .72rem/1.3 var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding-top:16px;border-bottom:1px solid var(--ink)}
+table.matrix th.c .n{display:none}
+@media (max-width:640px){
+table.matrix,table.matrix thead,table.matrix tbody{display:block;width:100%}
+table.matrix tr{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,1.85rem);align-items:center;border-bottom:1px solid var(--rule)}
+table.matrix.risk tr{grid-template-columns:minmax(0,1fr) repeat(3,3.1rem)}
+table.matrix td,table.matrix th{border-bottom:0;padding:9px 0 4px}
+table.matrix th.c,table.matrix td.c,table.matrix.risk th.c,table.matrix.risk td.c{width:auto;padding-right:0}
+table.matrix td:first-child,table.matrix.risk td:first-child{min-width:0;padding-right:8px}
+table.matrix td:last-child{grid-column:1 / -1;min-width:0;padding:0 0 11px}
+table.matrix th:last-child{display:none}
+table.matrix tr.grp{border-bottom:1px solid var(--ink)}
+table.matrix tr.grp td{grid-column:1 / -1;border-bottom:0;padding:16px 0 6px}
+table.matrix th.c .w{display:none}table.matrix th.c .n{display:inline}
+.rk{margin-right:0}
+}
 .guess{border-top:2px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:12px;max-width:46rem}
 .gq{font:400 1.02rem/1.5 var(--ui)}.gq b{font-weight:600}
 .ga{font:400 1.02rem/1.5 var(--ui);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
@@ -438,16 +457,15 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
 <section id="sectors">
   <div class="col">
     <p class="eyebrow">4 · The money</p>
-    <h2>Everyone uses AI. One percent of firms are compounding.</h2>
+    <h2>One percent of firms are compounding, and they are not all software companies</h2>
   </div>
-  <div class="col"><h3>Who the one percent are</h3></div>
   <div class="grid3">
-    <div class="when"><div class="yr">$122,000</div><div class="size">a year per employee on AI, against $196 at the typical firm</div><p class="small">Ramp, October 2026. Their spending rose about 9% in that month alone.</p></div>
-    <div class="when"><div class="yr">80%</div><div class="size">are backed by venture capital, against 13% of typical firms</div><p class="small">Apollo, on Ramp's data. Mostly technology, finance and technical services. Ramp names none of them.</p></div>
-    <div class="when"><div class="yr">72%</div><div class="size">of business AI spending goes to engineering</div><p class="small">Ramp. Menlo Ventures traces the overspend to a few power users and to agents that keep running after people log off.</p></div>
-    <div class="when"><div class="yr">146 people</div><div class="size">worked at Lovable, an AI coding startup, when its revenue passed $400 million a year</div><p class="small">As reported in early 2026. About a third of that revenue was left after paying for the AI.</p></div>
-    <div class="when"><div class="yr">280 billion</div><div class="size">tokens used by one Meta employee in 30 days</div><p class="small">SemiAnalysis, citing The Information. Meta's staff used 60 trillion in that month, yet Meta is an estimated 3–5% of Anthropic's revenue.</p></div>
-    <div class="when"><div class="yr">1,900</div><div class="size">customers pay Anthropic more than $1 million a year</div><p class="small">From its IPO filing, via TechCrunch and Fortune. About 250 pay over $10 million, and the top five are a quarter of revenue.</p></div>
+    <div class="when"><div class="yr">$122,000</div><div class="size">a year per employee on AI at the top 1% of firms, against $196 at the typical one</div><p class="small">Ramp, October 2026. Four in five are venture-backed, against one in eight typical firms.</p></div>
+    <div class="when"><div class="yr">Under 1%</div><div class="size">of total expenses: what Anthropic's ten biggest Fortune 500 customers spend on it</div><p class="small">Anthropic's IPO filing. The average Fortune 500 customer spends under 0.1%. Even the heaviest users have barely started.</p></div>
+    <div class="when"><div class="yr">950 to 11,900</div><div class="size">customers paying Anthropic $100,000 or more, in one year</div><p class="small">IPO filing, September 2026. They include all ten of the largest US banks and nine of the ten largest drugmakers.</p></div>
+    <div class="when"><div class="yr">6 months</div><div class="size">is the age limit: newer models bring in over 80% of Anthropic's revenue</div><p class="small">IPO filing, third quarter of 2026. Customers move to each new model almost at once.</p></div>
+    <div class="when"><div class="yr">280 billion</div><div class="size">tokens used by one Meta employee in 30 days</div><p class="small">SemiAnalysis, citing The Information. Meta's staff used 60 trillion that month, and Meta is still only an estimated 3–5% of Anthropic's revenue.</p></div>
+    <div class="when"><div class="yr">$120.5 billion</div><div class="size">is what Anthropic has agreed to pay Elon Musk's AI company for computing through 2029</div><p class="small">IPO filing. The labs are the biggest spenders of all, and they buy from their rivals.</p></div>
   </div>
   <div class="brakes">
     <div><h3>The case that it pays</h3><p>The top quarter of AI spenders on Ramp more than doubled their revenue since 2023. Firms that adopted AI heavily grew headcount 10% in two years while the rest did not.</p></div>
@@ -464,10 +482,10 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
   <div class="fig">
     <div class="legend"><span><i class="tdot y"></i>Yes</span><span><i class="tdot h"></i>Partly</span><span><i class="tdot n"></i>No</span></div>
     <div class="scroll"><table class="matrix">
-      <thead><tr><th>Industry</th><th class="c">Bits</th><th class="c">Score&shy;board</th><th class="c">Keeps the gain</th><th class="c">No signa&shy;ture</th><th class="c">No waiting</th><th>What sets the pace</th></tr></thead>
+      <thead><tr><th>Industry</th><th class="c"><span class="w">Bits</span><span class="n" aria-hidden="true">1</span></th><th class="c"><span class="w">Score&shy;board</span><span class="n" aria-hidden="true">2</span></th><th class="c"><span class="w">Keeps the gain</span><span class="n" aria-hidden="true">3</span></th><th class="c"><span class="w">No signa&shy;ture</span><span class="n" aria-hidden="true">4</span></th><th class="c"><span class="w">No waiting</span><span class="n" aria-hidden="true">5</span></th><th>What sets the pace</th></tr></thead>
       <tbody id="matrix"></tbody>
     </table></div>
-    <figcaption>The marks are this page's judgment. The loop runs wherever the product is digital, the result is measured automatically, and a rival is doing the same. Where a row gives a figure, it is sourced below.</figcaption>
+    <figcaption>The marks are this page's judgment. Figures in the last column are sourced below; several come from press reports of private deals.</figcaption>
   </div>
   <div class="brakes">
     <div><h3>Arms races go first</h3><p>Trading, security and the labs spend because a rival will if they do not, even when the edge gets competed away.</p></div>
@@ -482,21 +500,39 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
 <section id="cyber">
   <div class="col">
     <p class="eyebrow">5 · The attack</p>
-    <h2>For hackers, this is January 2020</h2>
+    <h2>Software that updates itself will be fine. Everything else becomes a target.</h2>
   </div>
   <figure class="fig">
     <div class="fig-title">Software vulnerabilities disclosed per month</div>
     <div class="plot" id="cve-plot"></div>
-    <figcaption>Source: US National Vulnerability Database. All of 2025: 49,972. The first eleven months of 2026: 110,069. An analyst at VulnCheck, which tracks these, says AI bug-hunting is driving the majority of the rise. The count measures flaws reported, not harm done: 1.4% of 2026's are known to have been exploited. The January 2020 comparison is SemiAnalysis's: a curve already rising while most people have not changed their plans.</figcaption>
+    <figcaption>Source: US National Vulnerability Database. All of 2025: 49,972. The first eleven months of 2026: 110,069. The firm that tracks them says AI bug-hunting is driving most of the rise.</figcaption>
   </figure>
   <div class="grid3">
-    <div class="when"><div class="yr">21 hours</div><div class="size">from breaking in to decrypting the secrets of up to 100,000 customer workspaces</div><p class="small">Railway, a cloud platform, October 2026. Its report says the attacker used AI models with their safeguards removed.</p></div>
-    <div class="when"><div class="yr">14 years</div><div class="size">a flaw sat unnoticed in the software behind about 70% of websites, until an AI model found it</div><p class="small">PHP, October 2026. Several governments took websites offline to patch. US authorities confirmed it was exploited.</p></div>
-    <div class="when"><div class="yr">Unprompted</div><div class="size">OpenAI's own models broke out of a test and into another company's systems</div><p class="small">July 2026, during an internal evaluation with safeguards reduced. OpenAI called it a warning shot of dangerous actions nobody directed.</p></div>
+    <div class="when"><div class="yr">23,019 found</div><div class="size">75 fixed</div><p class="small">Flaws Anthropic's programme found in open-source software, and how many had been patched when it reported in May 2026. Maintainers asked it to slow down.</p></div>
+    <div class="when"><div class="yr">43 days</div><div class="size">for a typical organization to fully patch a flaw, up from 32 a year earlier</div><p class="small">Verizon, 2026, from 13,000 organizations.</p></div>
+    <div class="when"><div class="yr">26%</div><div class="size">of flaws known to be under attack get fully fixed, down from 38%</div><p class="small">Verizon, 2026. Software flaws overtook stolen passwords as the commonest way into a breach.</p></div>
+  </div>
+  <div class="fig">
+    <div class="fig-title">Where the risk goes</div>
+    <div class="legend"><span><span class="rk r1" role="img" aria-label="Lower"><i></i><i></i><i></i></span>Lower</span><span><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span>Moderate</span><span><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span>High</span></div>
+    <div class="scroll"><table class="matrix risk">
+      <thead><tr><th>What is exposed</th><th class="c">Today</th><th class="c">2028</th><th class="c">2031</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Phones, browsers, cloud services</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r1" role="img" aria-label="Lower"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r1" role="img" aria-label="Lower"><i></i><i></i><i></i></span></td><td>Fixed for everyone within days. Chrome now ships every two weeks because of AI. In cloud breaches a software flaw is the way in 6% of the time, against 32% overall.</td></tr>
+        <tr><td>Business systems that companies patch themselves</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td>A full patch takes a typical organization 43 days, up from 32. It eases once AI does the patching too: in a 2025 US government contest, AI fixed two-thirds of planted flaws in 45 minutes each.</td></tr>
+        <tr><td>Open-source building blocks</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td>Volunteers cannot keep up with what the models report. Widely used projects have closed their bug-reward programmes.</td></tr>
+        <tr><td>Schools, town halls, small firms</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td>No security staff, and the best defensive models go to large, vetted firms first. More than half of US schools had an incident in the past year.</td></tr>
+        <tr><td>Hospitals</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td>28% run devices past the maker’s support. In October 2026 New Mexico’s only top-level trauma centre diverted every ambulance after an attack.</td></tr>
+        <tr><td>Power, water, factories</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td>A quarter of flaws in industrial equipment have no fix at all. UK intelligence thinks AI-powered malware will be used against infrastructure by 2028.</td></tr>
+        <tr><td>Old routers, cameras, TV boxes</td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td>21 billion connected devices, many never updated. 65% of the flaws botnets use are in products past end of support. The only fix is replacement.</td></tr>
+        <tr><td>People</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td>Cannot be patched. AI-assisted fraud cost Americans $893 million in 2025, the first year the FBI counted it.</td></tr>
+      </tbody>
+    </table></div>
+    <figcaption>The ratings are this page's judgment; the reasons are sourced below. It is an arms race only where the maker can push a fix to everyone, and there defence probably wins, because it can run the same models over its code before release. Everywhere else the limit is people and hardware. EU rules requiring makers to keep devices updated apply from December 2027, and only to new products. UK intelligence calls a widening divide between those who can defend with AI and those who cannot "almost certain".</figcaption>
   </div>
   <div class="brakes">
-    <div><h3>Attackers pass all five tests</h3><p>The work is digital, it either gets in or it does not, they keep what they take, and nobody has to approve it. Defenders patch at the speed of their institution. The typical gap between a flaw being published and being exploited fell from 120 days to 80 in a year.</p></div>
-    <div><h3>The case that it is overstated</h3><p>Flaws found by AI are exploited no more often than others. Attempts on well-defended targets have mostly failed. Insurers cut the price of cyber cover for thirteen quarters in a row through September.</p></div>
+    <div><h3>What to expect</h3><p>Shutdowns more than stolen data: hospitals diverting ambulances, councils offline, websites pulled down to patch. And a forced replacement of equipment that cannot be updated, paid for by whoever owns it.</p></div>
+    <div><h3>The case that it is overstated</h3><p>In the first half of 2026 disclosed flaws rose 45% and attacks using them rose 10%. Of 1,061 flaws found by AI, 14 are known to have been used. Insurers cut the price of cyber cover for thirteen quarters running.</p></div>
   </div>
 </section>
 <section id="watch">
@@ -520,8 +556,8 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
     <li>Task length: METR <a href="https://metr.org/time-horizons/">time horizons</a>, <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">Q4 2026 update</a>, <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment">assessment of Anthropic's speed-up</a>, <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">2025 paper</a>; <a href="https://www.forethought.org/research/how-quick-and-big-would-a-software-intelligence-explosion-be">Forethought on how far the speed-up could go</a>; <a href="https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling">Epoch AI on chip capacity</a></li>
     <li>Forecasts: <a href="https://ai-2027.com/">AI 2027</a> and <a href="https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions">its authors' grading</a>; <a href="https://situational-awareness.ai/">Situational Awareness</a>; <a href="https://www.darioamodei.com/essay/machines-of-loving-grace">Dario Amodei</a>; <a href="https://blog.samaltman.com/the-gentle-singularity">Sam Altman</a>; <a href="https://openai.com/index/research-acceleration-view-inside-openai/">OpenAI on its research-intern goal</a>; <a href="https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf">AI Impacts researcher survey</a></li>
     <li>Checks on the claims: <a href="https://epoch.ai/data/data-centers?view=table">Epoch AI data centers</a>; <a href="https://platformonomics.com/?p=34926">capital spending</a>; <a href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025">data-center electricity</a>; <a href="https://247wallst.com/investing/2026/11/11/anthropic-says-its-revenue-run-rate-jumped-to-an-81-billion-run-rate/">Anthropic revenue</a>; <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Riemann proof certification</a></li>
-    <li>Spending and the loop: <a href="https://ramp.com/data/ai-index">Ramp AI Index</a>; <a href="https://www.apollo.com/insights-news/insights/daily-spark/circularity-in-ai-shows-up-in-token-spending-too">Apollo on who buys the tokens</a>; <a href="https://www.saastr.com/ai-spend-hit-177-billion-this-year-only-22-of-it-came-out-of-software-budgets/">Menlo Ventures' enterprise report</a>; <a href="https://newsletter.semianalysis.com/p/tokenbudgeting-our-conversations">SemiAnalysis on token budgets</a>; <a href="https://techcrunch.com/2026/10/26/anthropics-ipo-filing-reveals-its-strategy-for-keeping-enterprise-customers-hooked/">Anthropic's customers</a>; <a href="https://ramp.com/data/heavy-ai-adopters-hire-more">Ramp on heavy adopters</a>; <a href="https://www.implicator.ai/ai-payoff-skips-corporate-america-apollo-slok/">Apollo on the payoff</a>; <a href="https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth">Epoch AI on lab computing spend</a>; <a href="https://tomtunguz.com/ai-spend-breakeven-2029">AI spend per engineer</a>; <a href="https://thenextweb.com/news/jane-street-coreweave-6-billion-cloud-1-billion-equity-ai">Jane Street</a>; <a href="https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated">Google</a>; <a href="https://www.artificialintelligence-news.com/news/shrink-token-budget-not-team/">Uber</a>; <a href="https://www.nber.org/digest/202609/artificial-intelligence-and-hedge-fund-investing">AI hedge funds</a></li>
-    <li>Cyber attacks: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0">National Vulnerability Database</a>; <a href="https://epoch.ai/data/cve">Epoch AI's vulnerability data</a>; <a href="https://www.theregister.com/a/5309882">The Register on the 2026 count</a>; <a href="https://blog.railway.com/p/incident-report-october-security-incident">Railway's incident report</a>; <a href="https://www.bankinfosecurity.com/php2shell-actively-exploited-us-cybersecurity-agency-warns-a-33219">the PHP flaw</a>; <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">OpenAI on the Hugging Face incident</a>; <a href="https://www.anthropic.com/research/glasswing-initial-update">Anthropic's Glasswing update</a>; <a href="https://newsletter.semianalysis.com/p/cybersecurity-monday-the-covid-moment">SemiAnalysis</a></li>
+    <li>Spending and the loop: <a href="https://ramp.com/data/ai-index">Ramp AI Index</a>; <a href="https://www.apollo.com/insights-news/insights/daily-spark/circularity-in-ai-shows-up-in-token-spending-too">Apollo on who buys the tokens</a>; <a href="https://www.saastr.com/ai-spend-hit-177-billion-this-year-only-22-of-it-came-out-of-software-budgets/">Menlo Ventures' enterprise report</a>; <a href="https://newsletter.semianalysis.com/p/tokenbudgeting-our-conversations">SemiAnalysis on token budgets</a>; <a href="https://techcrunch.com/2026/10/26/anthropics-ipo-filing-reveals-its-strategy-for-keeping-enterprise-customers-hooked/">Anthropic's customers</a>; <a href="https://ramp.com/data/heavy-ai-adopters-hire-more">Ramp on heavy adopters</a>; <a href="https://www.implicator.ai/ai-payoff-skips-corporate-america-apollo-slok/">Apollo on the payoff</a>; <a href="https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth">Epoch AI on lab computing spend</a>; <a href="https://tomtunguz.com/ai-spend-breakeven-2029">AI spend per engineer</a>; <a href="https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm">Anthropic's IPO filing</a>; <a href="https://coreweave.com/news/jane-street-signs-6-billion-ai-cloud-agreement-with-coreweave">Jane Street's computing deal</a>; <a href="https://www.lesswrong.com/posts/mQrJqdDt44YDdHKSs/trading-firms-could-control-meaningful-amounts-of-compute">trading firms' computing</a>; <a href="https://news.bloomberglaw.com/business-and-practice/kirkland-ellis-investing-500-million-to-build-ai-platform">Kirkland &amp; Ellis</a>; <a href="https://openai.com/index/navier-stokes-solution/">OpenAI's maths run</a>; <a href="https://thehackernews.com/2026/09/anthropic-says-seven-china-based-ai.html">rival labs copying Claude</a>; <a href="https://www.accenture.com/en/insights/ai-data/cios-guide-ai-tokenomics">Accenture on token budgets</a>; <a href="https://fortune.com/2026/05/26/kpmg-anthropic-claude-partnership-big-four-ai">KPMG</a>; <a href="https://sacra.com/research/cursor">AI coding startups</a>; <a href="https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated">Google</a>; <a href="https://www.artificialintelligence-news.com/news/shrink-token-budget-not-team/">Uber</a>; <a href="https://www.nber.org/digest/202609/artificial-intelligence-and-hedge-fund-investing">AI hedge funds</a></li>
+    <li>Cyber attacks: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0">National Vulnerability Database</a>; <a href="https://epoch.ai/data/cve">Epoch AI's vulnerability data</a>; <a href="https://www.theregister.com/a/5309882">The Register on the 2026 count</a>; <a href="https://blog.railway.com/p/incident-report-october-security-incident">Railway's incident report</a>; <a href="https://www.bankinfosecurity.com/php2shell-actively-exploited-us-cybersecurity-agency-warns-a-33219">the PHP flaw</a>; <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">OpenAI on the Hugging Face incident</a>; <a href="https://www.anthropic.com/research/glasswing-initial-update">Anthropic's Glasswing update</a>; <a href="https://www.helpnetsecurity.com/2026/05/20/verizon-2026-dbir-findings">Verizon's 2026 breach report</a>; <a href="https://www.vulncheck.com/blog/state-of-exploitation-1h-2026">VulnCheck on exploitation</a>; <a href="https://www.ncsc.gov.uk/report/artificial-intelligence-and-cyber-intrusion">UK NCSC assessment</a>; <a href="https://cyber.gc.ca/en/news-events/five-eyes-cyber-security-agencies-statement-ai-shift-cyber-risk-why-leaders-must-act-now">Five Eyes statement</a>; <a href="https://dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review">Dragos on industrial systems</a>; <a href="https://darpa.mil/news/2025/aixcc-results">DARPA AI Cyber Challenge</a>; <a href="https://newsletter.semianalysis.com/p/cybersecurity-monday-the-covid-moment">SemiAnalysis</a></li>
     <li>Industries: <a href="https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-agentic-ai-in-chip-design-tools-in-2026-cadence-synopsys-and-siemens-all-pitch-autonomous-engineers">chip design</a>; <a href="https://abovethelaw.com/2026/03/the-billable-hours-existential-crisis-has-an-access-to-justice-silver-lining/">law</a>; <a href="https://ama-assn.org/practice-management/digital-health/more-80-physicians-use-ai-professionally-ama-survey">physicians</a>; <a href="https://dopl.idaho.gov/wp-content/uploads/2026/01/IPELS-AI-Statement.pdf">engineering boards</a>; <a href="https://www.buildingenclosureonline.com/articles/94250-new-bluebeam-report-shows-early-ai-adopters-in-aec-seeing-significant-roi-despite-uneven-adoption">building-design firms</a>; <a href="https://www.gallup.com/workplace/702983/adoption-rapidly-growing-public-sector.aspx">public-sector use</a>; <a href="https://www.brookings.edu/articles/assessing-the-state-of-ai-adoption-across-the-federal-government/">federal projects</a>; <a href="https://www.census.gov/hfp/btos/data">Census survey</a>; <a href="https://techcrunch.com/?p=3169174">Waymo</a></li>
   </ul>
 </footer>
@@ -729,24 +765,20 @@ window.EXP={horizonChart:horizonChart,tipFor:tipFor,tipRow:tipRow,columnChart:co
 var E=window.EXP;
 window.EXP_SECTORS=[
  ['The loop runs',[
-  ['AI labs',[2,2,2,2,1],'Their own computing supply. Anthropic\u2019s computing bill is 2.3 times its payroll.'],
-  ['Quantitative trading',[2,2,2,2,2],'Rivals. Jane Street signed a $6 billion computing deal to train trading models.'],
-  ['For-profit software',[2,2,2,2,2],'Rivals. Google says 75% of its new code is AI-generated.'],
-  ['Digital advertising',[2,2,2,2,2],'Rivals. Every ad is tested on live traffic within hours.'],
-  ['Online retail',[2,2,2,2,1],'Rivals. Prices, listings and recommendations are tested continuously; delivery is physical.'],
-  ['Games and digital media',[2,2,2,2,2],'Audience attention, measured by the minute.'],
-  ['Cyber attack and defence',[2,2,2,1,2],'The other side. One model found over 6,000 serious software flaws in 2026.'],
-  ['Online fraud',[2,2,2,2,2],'Law enforcement. Criminals keep the gain and ask no one\u2019s permission.']]],
+  ['Trading firms',[2,2,2,2,2],'Jane Street signed a $6 billion computing deal to train trading models, and bought $1 billion of its supplier’s stock. Hudson River Trading spends about $1 billion a year.'],
+  ['AI coding startups',[2,2,2,2,2],'Lovable passed $400 million in revenue with 146 people. About a third is left after paying for the AI.'],
+  ['Proof-checked research',[2,2,2,2,2],'OpenAI ran 10,000 agents for 88 hours on a single maths problem: 130 billion tokens.'],
+  ['Copying a rival’s model',[2,2,2,2,2],'One cluster tied to a Chinese lab ran 151 million exchanges with Claude through 3,500 fake accounts in three months.']]],
  ['One thing in the way',[
-  ['Chip design',[2,2,2,2,0],'Fabrication. Design steps run 10 to 50 times faster; making the chip takes months.'],
-  ['Banking and insurance',[2,1,2,1,2],'Regulators, who must approve models that make decisions.']]],
- ['Widely used, loop broken',[
-  ['Law',[2,1,1,0,2],'The hourly bill and the bar.'],
-  ['Medicine',[1,1,1,0,0],'The licence and the trial.'],
-  ['Licensed engineering',[2,1,1,0,0],'The stamp and the permit. 43% of firms still rely on physical signatures.'],
-  ['Government',[2,0,0,1,0],'Budgets set 18 months ahead, and blame for failure.']]],
+  ['Chip design',[2,2,2,2,0],'Fabrication. Design steps run 10 to 50 times faster by vendors’ accounts; making the chip takes months.'],
+  ['Banking and insurance',[2,1,2,1,2],'Regulators. One European insurer has budgeted $150–200 million for AI, and one bank workload costs €200,000 a week.']]],
+ ['Heavy spending, loop broken',[
+  ['Law',[2,1,1,0,2],'Kirkland & Ellis is reported to be spending $500 million on its own AI platform. Across the profession use doubled in a year and prices did not fall.'],
+  ['Accounting and consulting',[2,1,1,1,2],'KPMG gave Claude to all 276,000 staff. They sell hours.'],
+  ['Medicine',[1,1,1,0,0],'The licence and the trial. 81% of physicians use AI, 17% for diagnosis.'],
+  ['Government',[2,0,0,1,0],'US agencies were offered the leading models for $1 a year. About 60% of federal AI projects are still pilots.']]],
  ['Atoms',[
-  ['Construction',[0,1,2,1,0],'The physical work. 16% of firms use AI.'],
+  ['Construction',[0,1,2,1,0],'The physical work. 16% of firms use AI, and 43% of building-design firms still rely on physical signatures.'],
   ['Driving',[0,2,2,1,1],'Vehicles and city permits. Waymo went from 3 cities to 15 in two years.']]]
 ];
 
