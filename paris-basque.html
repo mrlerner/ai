@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paris &amp; the Basque Coast, June 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500&family=Libre+Caslon+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --quiet: #757570;
+    --hairline: #111111;
+    --hairline-soft: #d9d9d4;
+    --accent: #b9ecd1;
+    --accent-ink: #0d4a2c;
+    --warn: #fbe3c4;
+    --warn-ink: #6b3d00;
+    --ghost: #9a9a94;
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --serif-text: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+    --sans: "Helvetica Neue", -apple-system, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #101010; --ink: #e9e7e1; --quiet: #93938d;
+      --hairline: #e9e7e1; --hairline-soft: #33332f; --ghost: #62625c;
+      --accent: #1f4a35; --accent-ink: #b9ecd1;
+      --warn: #4a3412; --warn-ink: #fbe3c4;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #101010; --ink: #e9e7e1; --quiet: #93938d;
+    --hairline: #e9e7e1; --hairline-soft: #33332f; --ghost: #62625c;
+    --accent: #1f4a35; --accent-ink: #b9ecd1;
+    --warn: #4a3412; --warn-ink: #fbe3c4;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: var(--serif-text);
+    font-feature-settings: "onum" 1;
+    line-height: 1.6; margin: 0;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding-block: 4rem 5rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .sans { font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  a { color: inherit; text-decoration-color: var(--ghost); text-underline-offset: 2px; }
+
+  header.masthead { text-align: center; margin-bottom: 3.5rem; }
+  .masthead h1 {
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(1.8rem, 6vw, 2.7rem);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    margin: 0 0 0.9rem; line-height: 1.1;
+  }
+  .masthead .folio { color: var(--quiet); margin: 0; }
+  .masthead .dek { font-style: italic; color: var(--quiet); margin: 1rem auto 0; max-width: 36rem; }
+
+  section { margin-bottom: 3.5rem; }
+  h2 {
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(1.5rem, 4.5vw, 2rem); letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ghost);
+    line-height: 1; margin: 0 0 1.2rem;
+    padding-bottom: 0.6rem; border-bottom: 1px solid var(--hairline);
+  }
+
+  /* Why */
+  .why { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 1.6rem; }
+  .why h3 { font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: 0.04em; margin: 0 0 0.3rem; }
+  .why p { margin: 0; font-size: 0.92rem; }
+
+  /* Route strip */
+  .route { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--hairline-soft); }
+  .stop { padding: 0.9rem 1rem 1rem; border-right: 1px solid var(--hairline-soft); }
+  .stop:last-child { border-right: 0; }
+  .stop .n { font-family: var(--display); font-weight: 500; font-size: 1.7rem; line-height: 1; }
+  .stop .n small { font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--quiet); margin-left: 0.3rem; }
+  .stop h3 { font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: 0.04em; margin: 0.45rem 0 0.15rem; }
+  .stop p { margin: 0; font-size: 0.82rem; color: var(--quiet); }
+  .stop.end { background: var(--accent); color: var(--accent-ink); }
+  .stop.end p, .stop.end .n small { color: var(--accent-ink); }
+  .legs { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0.5rem 0 0; padding: 0 12.5%; list-style: none; }
+  .legs li { font-family: var(--sans); font-size: 0.72rem; color: var(--quiet); text-align: center; }
+  @media (max-width: 640px) {
+    .route { grid-template-columns: 1fr 1fr; }
+    .stop:nth-child(2) { border-right: 0; }
+    .stop:nth-child(-n+2) { border-bottom: 1px solid var(--hairline-soft); }
+    .legs { grid-template-columns: 1fr; padding: 0; }
+    .legs li { text-align: left; }
+  }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .card { border: 1px solid var(--hairline-soft); padding: 1rem 1.1rem 1.1rem; }
+  .card .kind { color: var(--quiet); margin-bottom: 0.4rem; display: flex; justify-content: space-between; gap: 0.5rem; }
+  .card h3 { font-family: var(--display); font-weight: 500; font-size: 1.05rem; letter-spacing: 0.04em; margin: 0 0 0.5rem; }
+  .card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.8rem; font-size: 0.9rem; }
+  .card dt { font-family: var(--sans); font-size: 0.72rem; color: var(--quiet); padding-top: 0.2rem; }
+  .card dd { margin: 0; }
+  .card p { margin: 0.6rem 0 0; font-size: 0.88rem; }
+  .pill { font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.15rem 0.45rem; white-space: nowrap; }
+  .pill.ok { background: var(--accent); color: var(--accent-ink); }
+  .pill.todo { background: var(--warn); color: var(--warn-ink); }
+  .card.todo { border-style: dashed; }
+
+  /* Day by day */
+  .day { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 1.2rem; padding: 1rem 0; border-bottom: 1px solid var(--hairline-soft); }
+  .day:last-child { border-bottom: 0; }
+  .day .date { font-family: var(--display); font-weight: 500; letter-spacing: 0.05em; line-height: 1.2; }
+  .day .date small { display: block; font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--quiet); text-transform: uppercase; margin-top: 0.2rem; }
+  .day h3 { font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: 0.04em; margin: 0 0 0.4rem; }
+  .day ul { margin: 0; padding: 0; list-style: none; }
+  .day li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.6rem; font-size: 0.92rem; padding: 0.1rem 0; }
+  .day li .t { font-family: var(--sans); font-size: 0.75rem; color: var(--quiet); padding-top: 0.18rem; white-space: nowrap; }
+  .day p { margin: 0.3rem 0 0; font-size: 0.92rem; }
+  .day.travel .date { color: var(--accent-ink); }
+  .day.flex { background: linear-gradient(to right, var(--warn) 0, var(--warn) 3px, transparent 3px); padding-left: 0.9rem; }
+  .day.party .date { color: var(--accent-ink); }
+  .note { font-style: italic; color: var(--quiet); }
+  .small { font-size: 0.85rem; }
+
+  /* Plan B list */
+  .alts { list-style: none; margin: 0; padding: 0; }
+  .alts li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.2rem; padding: 0.8rem 0; border-bottom: 1px solid var(--hairline-soft); font-size: 0.93rem; }
+  .alts li:last-child { border-bottom: 0; }
+  .alts .how { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--quiet); padding-top: 0.2rem; }
+  .alts .how.car { color: var(--warn-ink); font-weight: 600; }
+  .alts strong { font-family: var(--display); font-weight: 500; letter-spacing: 0.03em; }
+
+  /* Checklist */
+  .todo-list { list-style: none; margin: 0; padding: 0; }
+  .todo-list li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.2rem; padding: 0.55rem 0; border-bottom: 1px solid var(--hairline-soft); font-size: 0.95rem; }
+  .todo-list li:last-child { border-bottom: 0; }
+  .todo-list .when { font-family: var(--sans); font-size: 0.75rem; color: var(--quiet); padding-top: 0.2rem; }
+  .todo-list .when.hot { color: var(--warn-ink); font-weight: 600; }
+
+  .cost { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .cost th { font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--quiet); font-weight: 400; text-align: right; padding: 0 0 0.4rem; border-bottom: 1px solid var(--hairline); }
+  .cost th:first-child { text-align: left; }
+  .cost td { padding: 0.45rem 0; border-bottom: 1px solid var(--hairline-soft); vertical-align: top; }
+  .cost td + td { text-align: right; font-family: var(--sans); font-size: 0.85rem; padding-left: 0.8rem; }
+  .cost tr:last-child td { border-bottom: 0; }
+
+  footer { color: var(--quiet); text-align: center; margin-top: 3rem; }
+
+  @media (max-width: 560px) {
+    .day { grid-template-columns: 1fr; }
+    .day .date { margin-bottom: 0.4rem; }
+    .day .date small { display: inline; margin-left: 0.5rem; }
+    .todo-list li, .alts li { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+</style>
+<div class="wrap">
+
+<header class="masthead">
+  <h1>Paris &amp; the Basque Coast</h1>
+  <p class="folio sans">Paris · Biarritz · San Sebastián · Wed Jun 23 – Thu Jul 1, 2027 · 7 nights</p>
+  <p class="dek">Fly Seattle to Paris Jun 23. Train to Biarritz, bus to San Sebastián, fly to England Jul 1 for the party Jul 3–4.</p>
+</header>
+
+<section>
+  <h2>Why this trip</h2>
+  <div class="why">
+    <div>
+      <h3>Paris for the boys</h3>
+      <p>Their first time. Three nights gives two full days after the arrival day.</p>
+    </div>
+    <div>
+      <h3>France and Spain</h3>
+      <p>Biarritz and San Sebastián are 50&nbsp;km apart.</p>
+    </div>
+    <div>
+      <h3>Surf, with a plan B</h3>
+      <p>Côte des Basques is a mellow longboard wave with board rentals on the beach. If it's flat: coast walks, La Rhune, the Pyrenees.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The route</h2>
+  <div class="route">
+    <div class="stop"><div class="n">3<small>nights</small></div><h3>Paris</h3><p>Jun 24–26</p></div>
+    <div class="stop"><div class="n">3<small>nights</small></div><h3>Biarritz</h3><p>Jun 27–29</p></div>
+    <div class="stop"><div class="n">1<small>night</small></div><h3>San Sebastián</h3><p>Jun 30</p></div>
+    <div class="stop end"><div class="n">Jul 1</div><h3>England</h3><p>Party Jul 3–4</p></div>
+  </div>
+  <ul class="legs">
+    <li>→ TGV, ~4 hrs direct</li>
+    <li>→ Bus, ~1 hr</li>
+    <li>→ Flight, ~2 hrs</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Day by day</h2>
+
+  <div class="day travel">
+    <div class="date">Wed Jun 23<small>Travel</small></div>
+    <div>
+      <h3>Seattle → Paris</h3>
+      <p>Overnight flight.</p>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date">Thu Jun 24<small>Paris · night 1</small></div>
+    <div>
+      <h3>Arrive, go easy</h3>
+      <p>Drop bags, walk the Seine and the Marais, early dinner. Stay up until dark (around 10&nbsp;PM) to reset for jet lag.</p>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date">Fri Jun 25<small>Paris · night 2</small></div>
+    <div>
+      <h3>The big sights</h3>
+      <p>The Louvre or the Musée d'Orsay, Notre-Dame, Sainte-Chapelle, the Eiffel Tower at night. If it's hot, do museums in the afternoon.</p>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date">Sat Jun 26<small>Paris · night 3</small></div>
+    <div>
+      <h3>Neighborhoods</h3>
+      <p>Montmartre, a market, the Luxembourg Gardens.</p>
+    </div>
+  </div>
+
+  <div class="day travel">
+    <div class="date">Sun Jun 27<small>Travel · Biarritz 1</small></div>
+    <div>
+      <h3>Paris → Biarritz by TGV</h3>
+      <ul>
+        <li><span class="t">Morning</span><span>Direct TGV from Paris Montparnasse, about 4 hours</span></li>
+        <li><span class="t">Afternoon</span><span>Biarritz station is about 10 min by taxi from town. Check in, then the beach.</span></li>
+        <li><span class="t">Evening</span><span>Optional first surf at Côte des Basques. Sunset is around 10&nbsp;PM.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date">Mon Jun 28<small>Biarritz 2</small></div>
+    <div>
+      <h3>Surf, beach</h3>
+      <p>Surf early, before the wind and the surf schools. Then the Grande Plage, the Rocher de la Vierge, the old port.</p>
+    </div>
+  </div>
+
+  <div class="day flex">
+    <div class="date">Tue Jun 29<small>Biarritz 3 · flex</small></div>
+    <div>
+      <h3>Surf day or Pyrenees day</h3>
+      <p>Decide Monday night from the forecast. Good waves: surf. Small or messy: a hike or the one-day car (see <a href="#planb">If the surf is flat</a>).</p>
+    </div>
+  </div>
+
+  <div class="day travel">
+    <div class="date">Wed Jun 30<small>Travel · San Sebastián</small></div>
+    <div>
+      <h3>Biarritz → San Sebastián</h3>
+      <ul>
+        <li><span class="t">Morning</span><span>Last surf</span></li>
+        <li><span class="t">Midday</span><span>Bus to San Sebastián, about 1 hour</span></li>
+        <li><span class="t">Afternoon</span><span>La Concha beach, Monte Urgull</span></li>
+        <li><span class="t">8–11 PM</span><span>Pintxos crawl in the old town (Parte Vieja)</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day travel">
+    <div class="date">Thu Jul 1<small>Travel</small></div>
+    <div>
+      <h3>San Sebastián → England</h3>
+      <p>Morning free, fly in the afternoon. Flight options below.</p>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="date">Fri Jul 2<small>England</small></div>
+    <div>
+      <h3>Buffer day</h3>
+    </div>
+  </div>
+
+  <div class="day party">
+    <div class="date">Sat–Sun Jul 3–4<small>England</small></div>
+    <div>
+      <h3>The 80th birthday party</h3>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Getting to England</h2>
+  <p class="note small" style="margin:0 0 1rem">Two options until we know where the party is. Fares from Google Flights on Dec 2, 2026: one-way, per person, bags extra. Schedules can still change.</p>
+  <div class="cards">
+
+    <div class="card todo">
+      <div class="kind sans"><span>Option A · London</span><span class="pill todo">To book</span></div>
+      <h3>San Sebastián → London City</h3>
+      <dl>
+        <dt>Airline</dt><dd>British Airways (BA Cityflyer), nonstop</dd>
+        <dt>Thu Jul 1</dt><dd>4:20 PM → 5:15 PM · ~$149</dd>
+        <dt>Backup</dt><dd>Fri Jul 2, 3:25 PM → 4:20 PM · ~$197</dd>
+        <dt>To airport</dt><dd>~25 min taxi; the airport is in Hondarribia, at the border</dd>
+      </dl>
+      <p><strong>Best if the party is in or near London.</strong> Lands in East London, on the DLR. Not daily; no nonstop on Wed Jun 30.</p>
+    </div>
+
+    <div class="card todo">
+      <div class="kind sans"><span>Option B · West of London</span><span class="pill todo">To book</span></div>
+      <h3>Bilbao → London Heathrow</h3>
+      <dl>
+        <dt>Airline</dt><dd>Vueling, nonstop</dd>
+        <dt>Thu Jul 1</dt><dd>1:45 PM → 2:45 PM, or 6:00 PM → 7:00 PM · ~$64</dd>
+        <dt>To airport</dt><dd>~1¼ hrs by direct bus or taxi from San Sebastián</dd>
+      </dl>
+      <p><strong>Best if the party is west of London</strong> (Oxford, the Cotswolds, Bath), or if we rent a car in England.</p>
+    </div>
+
+  </div>
+  <p class="note small" style="margin:0.9rem 0 0">Budget fallback: Biarritz → Gatwick (easyJet, 8:45 PM) or Stansted (Ryanair, 4:00 PM), about $75, 45 min from San Sebastián. Several flights a day, Jun 30 – Jul 2.</p>
+</section>
+
+<section>
+  <h2>Surf in Biarritz</h2>
+  <table class="cost">
+    <tr><td><strong>Typical morning</strong><br><span class="note">Small, soft summer swell</span></td><td>~3 ft faces<br>7–8 s period</td></tr>
+    <tr><td><strong>Wind</strong><br><span class="note">Sheltered from Portugal's summer north wind</span></td><td>~4 kn at 8 AM<br>mostly glassy</td></tr>
+    <tr><td><strong>Odds</strong></td><td>~1 in 4 mornings too small<br>~1 in 5 really fun</td></tr>
+    <tr><td><strong>Water</strong></td><td>~68–72°F<br>springsuit or thin full suit</td></tr>
+  </table>
+  <div class="cards" style="margin-top:1.4rem">
+    <div class="card">
+      <div class="kind sans"><span>Main wave</span></div>
+      <h3>Côte des Basques</h3>
+      <p style="margin-top:0">Long, mellow longboard wave. Boards for rent on the beach. Best low to mid tide; the beach mostly disappears at high tide.</p>
+    </div>
+    <div class="card">
+      <div class="kind sans"><span>Other tides</span></div>
+      <h3>Grande Plage</h3>
+      <p style="margin-top:0">Main beach in the center of town, with lifeguards. Surfable when Côte des Basques is covered at high tide.</p>
+    </div>
+    <div class="card">
+      <div class="kind sans"><span>If it's crowded</span></div>
+      <h3>Anglet</h3>
+      <p style="margin-top:0">About 4&nbsp;km of beaches split by jetties. 10–15 min by taxi or bus, with rentals. Or hire a local surf guide for a morning.</p>
+    </div>
+  </div>
+  <p class="note small" style="margin-top:0.9rem">Crowds: surf at sunrise (~6:30); schools start around 9–10. Surf days are Mon–Wed, and French school holidays start about Jul 3. Numbers are from Open-Meteo model history for June 10–30, 2022–25, at 8 AM. Portugal (Ericeira, Peniche) runs bigger, but it's mostly choppy wind swell from a 9–12 kn north wind, with water around 64°F.</p>
+</section>
+
+<section id="planb">
+  <h2>If the surf is flat</h2>
+  <ul class="alts">
+    <li><span class="how">Train · no car</span><span><strong>Coast path, Guéthary → Saint-Jean-de-Luz.</strong> About 8–9&nbsp;km along the cliffs. Local train out, lunch in Saint-Jean-de-Luz, train back.</span></li>
+    <li><span class="how">Taxi · ~30 min</span><span><strong>La Rhune (905&nbsp;m).</strong> Hike up (about 2½–3 hrs, ~850&nbsp;m of climbing), or take the cog railway up and hike down.</span></li>
+    <li><span class="how car">One-day car</span><span><strong>The inland Pyrenees.</strong> Espelette and Ainhoa, Pas de Roland near Itxassou, or part of the Camino from Saint-Jean-Pied-de-Port. 30–60 min from Biarritz.</span></li>
+    <li><span class="how">Walk · in town</span><span><strong>Bayonne and Biarritz.</strong> Bayonne's old town, 15 min away. In Biarritz: the Cité de l'Océan, the cliff walk, the market hall.</span></li>
+  </ul>
+  <p class="note small" style="margin-top:0.9rem">Car plan: reserve a refundable automatic in Biarritz for Tue Jun 29 (automatics are scarce in late June). Decide Monday night from the forecast; if the waves look good, cancel and surf. Pick up and return in France, since dropping a French car in Spain costs a big one-way fee.</p>
+</section>
+
+<section>
+  <h2>Where to stay</h2>
+  <div class="cards">
+    <div class="card todo">
+      <div class="kind sans"><span>Nights 1–3</span><span class="pill todo">Book early</span></div>
+      <h3>Paris · hotel, 2 rooms</h3>
+      <dl>
+        <dt>Rooms</dt><dd>Connecting rooms, or the same floor</dd>
+        <dt>Must have</dt><dd>Air conditioning; about 1 in 7 late-June days hit 86°F+</dd>
+        <dt>Where</dt><dd>Saint-Germain, the Latin Quarter, or the Marais. The Left Bank is close to Montparnasse for Sunday's train.</dd>
+      </dl>
+      <p>Or an aparthotel with a 2-bedroom unit and AC. Check for two real bedrooms, not a sofa bed.</p>
+    </div>
+    <div class="card todo">
+      <div class="kind sans"><span>Nights 4–6</span><span class="pill todo">To book</span></div>
+      <h3>Biarritz · hotel or apartment</h3>
+      <dl>
+        <dt>Where</dt><dd>Central, between Côte des Basques, the Port Vieux and Les Halles. Everything is a 10–15 min walk.</dd>
+        <dt>Season</dt><dd>Shoulder season before the French holidays, so less urgent</dd>
+      </dl>
+      <p>Apartments often want a full week in summer, so a hotel is simpler for 3 nights.</p>
+    </div>
+    <div class="card todo">
+      <div class="kind sans"><span>Night 7</span><span class="pill todo">Book early</span></div>
+      <h3>San Sebastián · hotel</h3>
+      <dl>
+        <dt>Where</dt><dd>The old town (Parte Vieja) for pintxos, or near La Concha</dd>
+        <dt>Season</dt><dd>Spanish schools are out by about Jun 20; small city, fills early</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Weather</h2>
+  <table class="cost">
+    <tr><th>Late June</th><th>Typical high</th><th>Cool / hot day</th><th>Night</th></tr>
+    <tr><td><strong>Paris</strong></td><td>75°F</td><td>67° / 89°F</td><td>58°F</td></tr>
+    <tr><td><strong>Biarritz</strong></td><td>73°F</td><td>66° / 86°F</td><td>61°F</td></tr>
+    <tr><td><strong>San Sebastián</strong></td><td>72°F</td><td>65° / 84°F</td><td>60°F</td></tr>
+  </table>
+  <p class="note small" style="margin-top:0.9rem">Some rain on about 4 in 10 days, mostly showers; about 1 in 6 is a soaker. Bring a rain jacket. Paris had heat waves in late June 2019 and 2025. Sunset is around 10 PM. Open-Meteo history for June 15 – July 3, 2016–25.</p>
+</section>
+
+<section>
+  <h2>To do</h2>
+  <ul class="todo-list">
+    <li><span class="when hot">Now</span><span>Book Paris (2 rooms with AC) and San Sebastián hotels with free cancellation</span></li>
+    <li><span class="when hot">Now</span><span>Seattle → Paris flights for Wed Jun 23</span></li>
+    <li><span class="when">Once we know</span><span>Find out where the party is, then book Option A or B to England</span></li>
+    <li><span class="when">When sales open</span><span>TGV tickets, Paris Montparnasse → Biarritz, Sun Jun 27 (SNCF Connect)</span></li>
+    <li><span class="when">Spring</span><span>Biarritz hotel or apartment; reserve a refundable automatic for Tue Jun 29</span></li>
+    <li><span class="when">Before we go</span><span>UK ETA for all four of us (required for US citizens visiting the UK); check whether the EU's ETIAS has started</span></li>
+    <li><span class="when">Mon Jun 28</span><span>Check the surf forecast: surf day or Pyrenees day</span></li>
+  </ul>
+</section>
+
+<footer class="sans">Drafted Dec 2, 2026 · fares from Google Flights · weather and surf from Open-Meteo history</footer>
+
+</div>
+
+</html>
