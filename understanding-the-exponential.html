@@ -251,7 +251,6 @@ table.matrix td,table.matrix th{padding:9px 10px 9px 0;vertical-align:middle}
 table.matrix th.c,table.matrix td.c{text-align:center;width:4.6rem;padding-right:6px}
 table.matrix th.c{white-space:normal;line-height:1.25}
 table.matrix td:first-child{font-weight:600;font-size:.92rem;min-width:11rem}
-table.matrix td:last-child{font-size:.86rem;color:var(--ink-2);min-width:15rem}
 table.matrix.risk td:first-child{min-width:10rem}table.matrix.risk th.c,table.matrix.risk td.c{width:3.6rem}
 .rk{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}
 .rk i{width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--proj);display:block}
@@ -265,8 +264,6 @@ table.matrix.risk tr{grid-template-columns:minmax(0,1fr) repeat(3,3.1rem)}
 table.matrix td,table.matrix th{border-bottom:0;padding:9px 0 4px}
 table.matrix th.c,table.matrix td.c,table.matrix.risk th.c,table.matrix.risk td.c{width:auto;padding-right:0}
 table.matrix td:first-child,table.matrix.risk td:first-child{min-width:0;padding-right:8px}
-table.matrix td:last-child{grid-column:1 / -1;min-width:0;padding:0 0 11px}
-table.matrix th:last-child{display:none}
 table.matrix tr.grp{border-bottom:1px solid var(--ink)}
 table.matrix tr.grp td{grid-column:1 / -1;border-bottom:0;padding:16px 0 6px}
 table.matrix th.c .w{display:none}table.matrix th.c .n{display:inline}
@@ -410,19 +407,64 @@ details.tv .cap{font:400 .82rem/1.5 var(--ui);color:var(--muted);max-width:50rem
 table.uses td,table.uses th{font-size:.86rem;padding:9px 14px 9px 0;vertical-align:top}
 table.uses td:first-child{font-weight:600;color:var(--ink);min-width:8rem}
 table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}table.moats td:nth-child(3){width:26%}table.moats td:nth-child(4){width:26%}table.moats td:nth-child(5){width:18%;min-width:8rem}
+/* Jump navigation: one sticky row of section links, scrolls sideways on phones */
+.jump{position:sticky;top:0;z-index:10;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);border-bottom:1px solid var(--rule);margin-block:calc(-1 * clamp(24px,4vw,56px)) 0}
+.jump ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.jump ul::-webkit-scrollbar{display:none}
+.jump li{flex:none}
+.jump a{display:flex;align-items:baseline;gap:5px;padding:13px 10px 11px;font:500 .84rem/1.2 var(--ui);color:var(--ink-2);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.jump a:hover{color:var(--ink)}
+.jump a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--proj)}
+.jump .jn{font:600 .7rem/1 var(--ui);color:var(--muted);font-variant-numeric:tabular-nums}
+.jump li:first-child a{padding-left:0}
+@media (min-width:980px){.jump ul{-webkit-mask-image:none;mask-image:none;justify-content:space-between}}
+section[id],footer[id]{scroll-margin-top:64px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* Readable floor (Dec 3): no visible text under about 15px; labels at least 14px */
+.legend{font-size:.95rem}
+th{font-size:.85rem}
+table.matrix td:first-child{font-size:1rem}
+table.matrix tr.grp td,table.levels tr.grp td,table.cases tr.grp td{font-size:.88rem}
+table.levels td,table.levels th,table.cases td,table.cases th,table.stairs td,table.stairs th,table.uses td,table.uses th{font-size:1rem}
+table.levels td:last-child,table.cases td:last-child,table.cases td:first-child span,table.stairs td.tm span{font-size:.95rem}
+.fic .tag{font:700 1.15rem/1.25 var(--display);letter-spacing:-.005em;text-transform:none;color:var(--ink)}
+.fic .yr4{font-size:.9rem}
+.fic p,.ficgrid.three .fic p{font-size:1.05rem}
+.fic-head{font:700 1.3rem/1.2 var(--display);letter-spacing:-.01em}.fic-head span{color:var(--muted);font-weight:400}
+.idea p{font-size:1.05rem}
+.when .size,.fact .size,.tests span,.vd-cap,.mval{font-size:1rem}
+.mname,.mlist.tight .mname{font-size:.95rem}
+details.tv,details.tv .cap{font-size:.95rem}
+.jump a{font-size:.95rem}.jump .jn{font-size:.82rem}
+.srcs summary{cursor:pointer;color:var(--link);font:500 1rem/1.4 var(--ui);width:max-content}
+.srcs ul.sources{margin-top:14px;font-size:.95rem}
+.g-tick{font-size:12.5px}.g-lab,.g-note{font-size:13px}
+th,table.matrix th.c{font-size:.9rem}.segbar span{font-size:.9rem}
 </style>
 </head>
 <body>
 <div class="page">
 
 <header class="top">
-  <p class="eyebrow">Figures as of November 30, 2026 · Robots, the Situational Awareness LP letter and the stock market added December 2</p>
   <h1>Understanding the Exponential</h1>
 </header>
 
+<nav class="jump" aria-label="Sections">
+  <ul>
+    <li><a href="#where">Autonomous work</a></li>
+    <li><a href="#scorecard">Predictions</a></li>
+    <li><a href="#compute">Computing</a></li>
+    <li><a href="#pace">Acceleration</a></li>
+    <li><a href="#sectors">Industries</a></li>
+    <li><a href="#cyber">Cyberattacks</a></li>
+    <li><a href="#robots">Robots</a></li>
+    <li><a href="#letter">Situational Awareness</a></li>
+  </ul>
+</nav>
+
 <section id="where">
   <div class="col">
-    <p class="eyebrow">1 · The curve</p>
     <h2>On the current trend, AI does a company's year of work by 2031</h2>
   </div>
 
@@ -433,25 +475,16 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
       <span><i class="key-solid b"></i>Best estimate: ten times longer each year</span>
     </div>
     <div class="plot" id="hz-plot"></div>
-    <details class="tv">
-      <summary>Show the measurements and fine print</summary>
-      <div class="scroll"><table>
-        <thead><tr><th>Model</th><th>Lab</th><th>Released</th><th class="num">Longest task at 50% success</th></tr></thead>
-        <tbody id="hz-table"></tbody>
-      </table></div>
-      <p class="cap">Each dot is the longest software task the best AI model could finish unaided, half the time, as measured by <a href="https://metr.org/time-horizons/">METR</a> through November 20, 2026. The orange line is our best estimate: the pace of the last two and a half years continued, a doubling every 3.61 months. Above one person's year, lengths are shown as the size of team that does the same work in a year.</p>
-    </details>
   </figure>
 
   <div class="fig">
     <div class="fig-title">When AI can do each size of job alone</div>
     <div class="scroll"><table class="stairs">
-      <thead><tr><th>The job is the size of</th><th>AI can do it alone by</th><th>And finish it in</th><th>For example</th></tr></thead>
+      <thead><tr><th>The job is the size of</th><th>AI can do it alone by</th><th>And finish it in</th></tr></thead>
       <tbody id="stairs"></tbody>
     </table></div>
-    <details class="tv"><summary>Fine print</summary><p class="cap">Why this estimate: it is the pace the record has followed since 2024, and every earlier projection came in low. It could be off either way. At the 2019–24 pace each rung takes two years; if the speed-up measured inside Anthropic holds, six months. Weak points: the 40-hour record could be anywhere from 13 hours to a year of one person's work, it means succeeding half the time on clean test tasks, and nothing past 200 hours can be tested yet. Examples are for work that can be done on a computer. Running time assumes as many copies as the job needs, all working at once, so a company's year takes no longer than one person's. What sets the time is how fast each copy works. METR finds agents typically several times faster than people today. We use four times, around the clock, doubling each year to 100 times in 2031. AI 2027 expects 30 to 50 times; Anthropic's chief and Situational Awareness describe 10 to 100. Two things this cannot compress: a step that needs an earlier step's result, and anything that waits on customers, experiments or regulators.</p></details>
   </div>
-  <div class="col"><p class="eyebrow fic-eyebrow">2031 provocations · fiction</p></div>
+  <div class="col"><h3 class="fic-head">Stories from 2031 <span>fiction</span></h3></div>
   <div class="ficgrid three">
     <div class="fic">
       <div class="tag">A company by breakfast</div>
@@ -472,7 +505,6 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
 </section>
 <section id="scorecard">
   <div class="col">
-    <p class="eyebrow">2 · The forecasters</p>
     <h2>The forecasts that sounded crazy have mostly come true</h2>
   </div>
   <figure class="fig" id="fig-verdicts">
@@ -485,44 +517,15 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
         </div>
       </div>
     </div>
-    <details class="tv">
-      <summary>See all 19 claims and the evidence</summary>
-      <div class="scroll"><table class="score">
-      <thead><tr><th>Source and claim</th><th>Due</th><th>What happened</th><th>Verdict</th></tr></thead>
-      <tbody>
-        <tr><td><b>METR, Mar 2025.</b> Task length doubles about every 7 months, possibly faster since 2024.</td><td>Ongoing</td><td>Doubled every 3.6 months from May 2024 to Sept 2026. One hour became about 40 hours in 18 months.</td><td><span class="pill ahead"><i>▲</i>Ahead</span></td></tr>
-        <tr><td><b>AI 2027.</b> Agents arrive in mid-2025: impressive in demos, unreliable in practice.</td><td>Mid-2025</td><td>The authors graded this correct. Coding agents were, if anything, a little more reliable than described.</td><td><span class="pill"><i>●</i>On time</span></td></tr>
-        <tr><td><b>AI 2027.</b> Benchmark targets for mid-2025, such as 85% on SWE-bench Verified.</td><td>Mid-2025</td><td>The best score then was 74.5%. The authors put 2025's measurable progress at about 65% of their scenario's pace, and 75% by August 2026.</td><td><span class="pill behind"><i>▼</i>Behind</span></td></tr>
-        <tr><td><b>AI 2027.</b> AI makes the leading lab's research 1.5 times as fast by early 2026 and twice as fast by early 2027.</td><td>Early 2026</td><td>Behind in February 2026. By October METR estimated about 2 times at Anthropic, which the authors read as five months ahead of their scenario.</td><td><span class="pill ahead"><i>▲</i>Ahead</span></td></tr>
-        <tr><td><b>AI 2027.</b> The leading lab earns $35–50 billion in 2026.</td><td>2026</td><td>Anthropic reported a run rate of about $81 billion at the end of October. Press reports put OpenAI between $50 and $70 billion.</td><td><span class="pill ahead"><i>▲</i>Ahead</span></td></tr>
-        <tr><td><b>AI 2027.</b> A superhuman coder in March 2027; superintelligence that December.</td><td>2027</td><td>In September 2026 METR judged a new frontier model, Claude Opus 5.5, unlikely to fully automate AI research. The authors now expect a superhuman AI researcher during 2027 if nobody slows down.</td><td><span class="pill open"><i>○</i>Not yet due</span></td></tr>
-        <tr><td><b>Situational Awareness.</b> The largest training cluster reaches about 1 gigawatt and tens of billions of dollars by 2026.</td><td>2026</td><td>Epoch AI lists three campuses at 0.8 to 1.2 gigawatts: xAI's Colossus 2, the Anthropic–Amazon site in Indiana, and OpenAI's Stargate in Abilene ($31 billion).</td><td><span class="pill"><i>●</i>On time</span></td></tr>
-        <tr><td><b>Situational Awareness.</b> AI investment passes $1 trillion a year by 2027.</td><td>2027</td><td id="sc-capex">The four largest cloud companies guided to roughly $725 billion of capital spending for 2026 and are expected to pass $1 trillion in 2027. Not all of it is AI.</td><td><span class="pill"><i>●</i>On time</span></td></tr>
-        <tr><td><b>Situational Awareness.</b> AI uses about 5% of US electricity by 2026.</td><td>2026</td><td>All US data centers together, AI and otherwise, use about 4.5%.</td><td><span class="pill behind"><i>▼</i>Behind</span></td></tr>
-        <tr><td><b>Situational Awareness.</b> A big tech company reaches $100 billion a year of AI revenue by mid-2026.</td><td>Mid-2026</td><td>Microsoft reported an AI run rate above $37 billion in April 2026. The revenue showed up at the labs instead.</td><td><span class="pill behind"><i>▼</i>Behind</span></td></tr>
-        <tr><td><b>Situational Awareness.</b> AGI, and an AI that works like a remote colleague, by 2027.</td><td>2027</td><td>Labs report agent runs lasting days on defined projects. Independent scorecards in 2026 said the drop-in colleague had not arrived.</td><td><span class="pill open"><i>○</i>Not yet due</span></td></tr>
-        <tr><td><b>Anthropic, Mar 2025.</b> AI writes 90% of code within three to six months.</td><td>Sept 2025</td><td>At Anthropic itself the share was 70–90% by January 2026 and over 90% by November. Months late at the lab that said it, and not true of software in general.</td><td><span class="pill behind"><i>▼</i>Behind</span></td></tr>
-        <tr><td><b>Anthropic, Mar 2025.</b> Powerful AI in late 2026 or early 2027.</td><td>Now</td><td>Anthropic has not said it has arrived. It says AI is speeding up AI development and has chosen to slow its own training.</td><td><span class="pill open"><i>○</i>Not yet due</span></td></tr>
-        <tr><td><b>OpenAI, Oct 2025.</b> An automated AI research intern by September 2026.</td><td>Sept 2026</td><td>OpenAI declared the goal met on September 6, by its own measurements, and noted that agents still need significant human steering.</td><td><span class="pill"><i>●</i>On time</span></td></tr>
-        <tr><td><b>OpenAI, Jun 2025.</b> Systems that work out novel insights arrive in 2026.</td><td>2026</td><td>Far more than the claim asked for. In 2026 AI produced a certified proof of the Riemann hypothesis and settled a run of named conjectures that mathematicians have checked.</td><td><span class="pill"><i>●</i>On time</span></td></tr>
-        <tr><td><b>Situational Awareness LP, Nov 2026.</b> Claude fully does half of Anthropic's research and engineering by June 2027, and 95% by November 2027.</td><td>2027</td><td>The fund's straight line through Anthropic's own grades of how much Claude runs its research, one step every seven months. In September METR judged Claude Opus 5.5 unlikely to run AI research on its own.</td><td><span class="pill open"><i>○</i>Not yet due</span></td></tr>
-        <tr><td><b>Situational Awareness LP, Nov 2026.</b> OpenAI and Anthropic together earn at a rate of over $1 trillion a year by the end of 2027.</td><td>2027</td><td>Anthropic was at about $81 billion in October. The letter says other investors expect $120 to $200 billion for Anthropic.</td><td><span class="pill open"><i>○</i>Not yet due</span></td></tr>
-        <tr><td><b>Situational Awareness LP, Nov 2026.</b> Superintelligence in 2028, unless regulators ban it.</td><td>2028</td><td>The 2024 essay said by the end of the decade. The fund's letter now puts superhuman AI researchers in late 2027 and gives about one chance in ten to a total halt.</td><td><span class="pill open"><i>○</i>Not yet due</span></td></tr>
-        <tr><td><b>Kurzweil, 2005.</b> Human-level AI by 2029.</td><td>2029</td><td>For most of two decades this was the aggressive date. Most of the forecasts above are now earlier.</td><td><span class="pill open"><i>○</i>Not yet due</span></td></tr>
-      </tbody>
-    </table></div>
-      <p class="cap">Nineteen dated claims from the lab leaders, AI 2027, Situational Awareness and its fund, checked against the latest figures. Twelve have come due. Verdicts are this page's reading.</p>
-    </details>
   </figure>
   <div class="grid3">
-    <div class="when"><div class="yr">Faster</div><div class="size">than the boldest forecaster expected three months ago</div><p class="small">In August the lead author of AI 2027 expected an AI as good as the best AI researcher in December 2028. In November he said May 2027: nineteen months sooner, on three months of evidence.</p></div>
-    <div class="when"><div class="yr">On schedule</div><div class="size">for the bold forecasts of 2024 and 2025</div><p class="small">Their misses were specific test scores. Their biggest call, that AI would start speeding up AI research, arrived early.</p></div>
-    <div class="when"><div class="yr">Slower</div><div class="size">wherever atoms are involved</div><p class="small">No forecast about chips, buildings, electricity or big-company revenue has come in early.</p></div>
+    <div class="when"><div class="yr">Faster</div><div class="size">than the boldest forecaster expected three months ago</div></div>
+    <div class="when"><div class="yr">On schedule</div><div class="size">for the bold forecasts of 2024 and 2025</div></div>
+    <div class="when"><div class="yr">Slower</div><div class="size">wherever atoms are involved</div></div>
   </div>
 </section>
 <section id="compute">
   <div class="col">
-    <p class="eyebrow">3 · The machines</p>
     <h2>By the end of 2029 two companies use more computing power than the rest of the world combined</h2>
   </div>
 
@@ -534,14 +537,6 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
       <span><i class="key-dot est"></i>Our estimate</span>
     </div>
     <div class="plot" id="cmp-plot"></div>
-    <details class="tv">
-      <summary>Show the numbers and fine print</summary>
-      <div class="scroll"><table>
-        <thead><tr><th>End of</th><th class="num">Everyone else on Earth</th><th class="num">OpenAI + Anthropic</th><th class="num">The two labs' share of all computing</th></tr></thead>
-        <tbody id="cmp-table"></tbody>
-      </table></div>
-      <p class="cap">This is all computing power, not only AI. One unit is everything on Earth at the end of 2022: every phone, PC, games console, server and AI chip together. The orange line is what <a href="https://epoch.ai/data/ai-chip-users">OpenAI and Anthropic use</a>: Epoch AI's estimates for the end of 2024 and 2025, and ours for 2026 (the hollow dot), from reports that the two have about 9 gigawatts between them. The blue line is everyone else: the world's phones, PCs, consoles and ordinary servers, plus every other AI chip sold, which <a href="https://epoch.ai/data-insights/ai-chip-production">Epoch AI</a> counts through September 2026. It starts flat because phones and PCs barely grow, and turns upward in 2025 as AI chips overtake them. Nobody has measured the phones and PCs. We count them as 20 million of Nvidia's H100 chip; other counts run from 12 to 50 million, which moves the crossing by three months at most. The projection continues two measured trends: AI chips grow 2.5 times a year, and the two labs' share of them keeps rising as it has, from 9% to 14% to about 20%. <a href="https://www.dwarkesh.com/p/dylan-patel-3">Dylan Patel of SemiAnalysis</a> puts the crossing at the end of 2028, counting only chips that are switched on. This chart counts who uses the computing, not who owns it. OpenAI and Anthropic rent nearly all of theirs. Drawn by ownership, the orange line would sit near the bottom of the chart and the chips would show up under Google, Microsoft, Amazon and Oracle, as in the chart below.</p>
-    </details>
   </figure>
 
   <figure class="fig" id="fig-owners">
@@ -551,23 +546,9 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
       <span><i class="key-dot proj"></i>Uses, mostly rented from cloud companies</span>
     </div>
     <div class="plot" id="own-plot"></div>
-    <details class="tv"><summary>Fine print</summary><p class="cap">Each company's share of all the computing power on Earth, counted the same way as the chart above. These are our estimates; nobody has published ownership for the end of 2026. We start from <a href="https://epoch.ai/data-insights/hyperscalers-control-most-compute">Epoch AI's count</a> of what each company owned at the end of 2025 (Google 13% of all computing, Microsoft 9%, Amazon 6%, Meta 6%) and add 2026's chips: each company's own designs, plus Nvidia and AMD chips split as they were in 2025. Every Google-designed chip is counted as Google's, which overstates it a little. The orange bars overlap the blue ones: OpenAI and Anthropic rent nearly all their computing, mostly from Microsoft, Amazon, Google and Oracle. Their split of the combined 14% follows reported gigawatts.</p></details>
   </figure>
 
-  <div class="grid3">
-    <div class="when"><div class="yr">3%, 8%, 14%</div><div class="size">of all the computing power on Earth was used by OpenAI and Anthropic at the end of 2024, 2025 and 2026</div><p class="small">Of AI chips alone: 9%, 14% and 20%. Epoch AI for the first two years; the third is our estimate. In 2025 the world's stock of AI chips tripled and theirs grew five times.</p></div>
-    <div class="when"><div class="yr">1 chip, 1,300 phones</div><div class="size">Nvidia's 2026 chip does the arithmetic of about 1,300 top-end phones</div><p class="small">Nvidia's own figure for Rubin against a flagship phone's graphics chip. That is how ten million chips a year outweigh billions of phones.</p></div>
-    <div class="when"><div class="yr">300 times</div><div class="size">By 2031 two companies have about 300 times all the computing that existed on Earth in 2022</div><p class="small">On the chart's best estimate. It could be 125 or 500, depending on how the phones and PCs of 2022 are counted. Today the two have roughly what the whole world had then.</p></div>
-  </div>
-
-  <div class="brakes">
-    <div><h3>Why these two</h3><p>They have the customers. In 2026 Anthropic's revenue run rate went from $9 billion to $81 billion and OpenAI's from $20 billion to about $50 billion, and both pour it into computing. They do not buy the chips. Microsoft, Amazon, Google and Oracle buy them and lease them to the labs under contracts already signed: by Patel's count, 40 to 50 percent of the capacity arriving in 2027 is theirs.</p></div>
-    <div><h3>Who else is growing as fast</h3><p>Google, nearly. In 2025 Anthropic's computing grew 5.7 times and OpenAI's 4.5, against 3 for the world. Meta's lab grew 4 times, Google DeepMind 3.8 and xAI 3, and Google's share of all AI chips rose from 20% to 24%. The chart assumes the two keep pulling ahead of everyone, Google included. If Google keeps pace, the lines cross later or not at all.</p></div>
-    <div><h3>Why it keeps going</h3><p>The buildings are going up. SemiAnalysis counts over 24 gigawatts of data centres in late construction for 2027 and expects 43 to 50 to be added that year, about as much as the world had built in total through 2024. About a trillion dollars of data-centre leases were signed in 2026. Anthropic's filing lists $895 billion of computing commitments. Both labs' computing bills are growing three to four times a year.</p></div>
-    <div><h3>Why it bends</h3><p>Atoms. By 2031 the two lines together need more electricity than the whole United States uses today, by our arithmetic. In April 0.3 of the 9 gigawatts planned for OpenAI's Stargate sites was running. The labs are tenants: five cloud companies own 71% of AI chips, and Google's own lab uses about as many as either of them. Patel cut his own 2027 figure from 40 to 50 percent of new chips to 25 to 40 within five weeks. The case against, from Situational Awareness LP's November letter: from about 2028 AI speeds up the atoms too, with AI-designed chips, workers coached by AI and then robots building the data centres. Nothing yet shows that at scale.</p></div>
-  </div>
-
-  <div class="col"><p class="eyebrow fic-eyebrow">2031 provocations · fiction</p></div>
+  <div class="col"><h3 class="fic-head">Stories from 2031 <span>fiction</span></h3></div>
   <div class="ficgrid three">
     <div class="fic">
       <div class="tag">The price of thought</div>
@@ -588,7 +569,6 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
 </section>
 <section id="pace">
   <div class="col">
-    <p class="eyebrow">4 · The pace</p>
     <h2>Seven years from preschooler to solving problems the best mathematicians could not. By 2031, a century of science in a weekend.</h2>
   </div>
   <figure class="fig">
@@ -600,32 +580,8 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
       <div class="mrow" role="row"><div class="mname" role="cell"><b>4×</b> 2027</div><div class="mtrack" role="cell"><i class="v-a" style="width:25%"></i></div><div class="mval" role="cell">3 months</div></div>
       <div class="mrow" role="row"><div class="mname" role="cell"><b>5×</b> 2028 to 2031</div><div class="mtrack" role="cell"><i class="v-a" style="width:20%"></i></div><div class="mval" role="cell">10 weeks</div></div>
     </div>
-    <details class="tv"><summary>Fine print</summary><p class="cap">In November 2026 METR, with inside access, judged that Anthropic was improving its models at about twice the rate of 2024–25, and put about 80% of that down to AI doing part of the research. Its 2× could be anywhere from 1.3× to 3×. Our estimate: one more doubling in 2027, then levelling off near 5×, within a range of 3× to 10×. That adds up to about 25 years of 2024-style progress by the end of 2031, and between 16 and 44 across the range. Part 1 assumes the pace holds steady instead. Situational Awareness LP's November letter puts today at 1.5 to 2×, 2027 at about 3× on average (2× to 6×), 5 to 10× or more by the end of 2027, and does not level off.</p></details>
   </figure>
-  <div class="fig">
-    <div class="fig-title">The levels, climbed and still ahead</div>
-    <div class="scroll"><table class="levels">
-      <thead><tr><th>Level</th><th>What it is like</th><th>Who says so, and when</th></tr></thead>
-      <tbody>
-        <tr class="grp"><td colspan="3">Climbed</td></tr>
-        <tr><td>Preschooler to smart high schooler</td><td>Strings sentences together in 2019. Passes school exams by 2023.</td><td>2019 to 2023. The labels are from Situational Awareness.</td></tr>
-        <tr><td>Graduate student</td><td>Gold-medal score at the International Mathematical Olympiad.</td><td>2025. That August OpenAI's chief likened its model to a team of PhD-level experts.</td></tr>
-        <tr><td>The best mathematicians, on some problems</td><td>This year models settled the Jacobian conjecture and wrote a 166-page solution to the Navier–Stokes problem, one of the seven million-dollar prize problems; mathematicians who read it think it is correct and say it taught them little. In November Levent Alpöge released a proof of the Riemann hypothesis, another of the seven, worked out with Claude according to Situational Awareness LP.</td><td>Today. The proofs are machine-checked; the Lean community certified the Riemann proof on November 21. P versus NP is still open. Outside mathematics OpenAI rates its models a research intern, and METR judges they cannot yet run AI research alone.</td></tr>
-        <tr class="grp"><td colspan="3">Ahead, in the forecasters' own terms</td></tr>
-        <tr><td>The best person at one job</td><td>As good as the best AI researcher alive, and faster.</td><td>AI 2027's authors, this November: at some point in 2027, unless the labs slow down. Situational Awareness LP, this November: superhuman automated AI researchers by the end of 2027.</td></tr>
-        <tr><td>The best person at every job</td><td>Nobel level in most fields at once. No human has ever been this.</td><td>Anthropic's chief executive in 2024: as early as 2026. AI 2027's authors now: between late 2027 and late 2028.</td></tr>
-        <tr><td>Better than the best</td><td>Ahead of the top researcher by twice the margin the top one has over a typical one. You can still follow its work, slowly.</td><td>AI 2027's scenario: November 2027.</td></tr>
-        <tr><td>Superintelligence</td><td>Chess got here about 2005, the last year a person won a game against a top engine. Today's best engine is as far above the world champion as the champion is above a strong club player. He can see that its moves win, and cannot always say why. This is that, in every field.</td><td>AI 2027's scenario: December 2027. Situational Awareness in 2024: by the end of the decade. Its fund's letter, November 2026: 2028.</td></tr>
-        <tr><td>The Canopy</td><td>It stopped explaining itself around '31, when the explanations stopped fitting in a human head. Now things just arrive: a vaccine, an alloy, a proof three million pages long with a one-line summary for us. We live under it the way a forest floor lives under leaves. What light we get is what it lets through.</td><td>Nobody has forecast past superintelligence. The name and the picture are this page's invention.</td></tr>
-      </tbody>
-    </table></div>
-    <details class="tv"><summary>Fine print</summary><p class="cap">Where the headline comes from: 2019 is GPT-2, which Situational Awareness likened to a preschooler. 2026 is the year of the results in the table; the labs announced them, and outside mathematicians have checked some and not others. Progress here is counted in doublings of the longest job a model can finish, the only measure with a long record. From 2019 to today took about 15. The pace estimate above holds about 80 more by the end of 2031, five times the whole climb so far. "A century of science in a weekend" is fiction to make that imaginable, not a calculation. If the pace only holds steady there are about 17 more doublings, not 80. Nobody knows whether levels above the human range cost the same, cost more, or exist. Chess ratings for engines and for people come from separate lists and compare only roughly.</p></details>
-  </div>
-  <div class="brakes">
-    <div><h3>Why it speeds up</h3><p>Better AI does more of the research that makes AI better. METR sees a significant risk of further acceleration in the coming year. AI 2027's scenario has 4× by March 2027 and 10× by June. Situational Awareness LP, which has money on it, expects three years of progress in 2027.</p></div>
-    <div><h3>Why it levels off</h3><p>Experiments need computing power, and new chip capacity grows about 2.5× a year. Both leading labs paused or delayed training in 2026. Tom Davidson, who models this, gives about 60% that three years of progress get compressed into one, and about 20% for ten.</p></div>
-  </div>
-  <div class="col"><p class="eyebrow fic-eyebrow">2031 provocations · fiction</p></div>
+  <div class="col"><h3 class="fic-head">Stories from 2031 <span>fiction</span></h3></div>
   <div class="ficgrid three">
     <div class="fic">
       <div class="tag">The sea</div>
@@ -646,35 +602,7 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
 </section>
 <section id="sectors">
   <div class="col">
-    <p class="eyebrow">5 · The money</p>
     <h2>One percent of firms are compounding. Look at how they get paid.</h2>
-  </div>
-  <div class="fig">
-    <div class="fig-title">Who is spending, and how the money comes back</div>
-    <div class="scroll"><table class="cases">
-      <thead><tr><th>Firm</th><th>What it spends</th><th>How it comes back</th><th>The catch</th></tr></thead>
-      <tbody>
-        <tr class="grp"><td colspan="4">Paid by the result, scored the same day</td></tr>
-        <tr><td>Jane Street<span>trading</span></td><td>A $6 billion deal for rented computing, a reported second one of about $13 billion, and the lead stake in a chip startup's $700 million round.</td><td>It trains its own models on market data, and the market grades every prediction by the close. Reported trading revenue: $16.1 billion in a single quarter.</td><td>A reported $15 billion loss in July on its AI-linked holdings.</td></tr>
-        <tr><td>Hudson River Trading<span>trading</span></td><td>About $1 billion a year on computing, says its head of AI, and rising. Staff run up $100 to $200 a day each in tokens, some $1,000.</td><td>Reported profit of $7.4 billion in one quarter. One outside estimate: $5 to $7 of trading profit for each dollar of computing.</td><td>That ratio is one analyst's arithmetic. No trading firm has published its own.</td></tr>
-        <tr><td>AppLovin<span>ads in phone games</span></td><td>About 10 cents of computing for each extra dollar of revenue, its finance chief said in August. It spends only when the revenue is there to match.</td><td>A model sets the bid on each ad and is scored on whether the ad led to a sale. Revenue rose 53% in a year, to $1.92 billion a quarter.</td><td>That quarter still missed forecasts, because a model upgrade arrived late.</td></tr>
-        <tr><td>XBOW<span>finds security flaws for bounties</span></td><td>About $40,000 in model charges: six days, four researchers.</td><td>A $250,000 bounty from Google for a working attack on Chrome.</td><td>Its own account. It leaves out salaries and an earlier failed attempt.</td></tr>
-        <tr class="grp"><td colspan="4">Paid by the result, scored in months</td></tr>
-        <tr><td>Morgan &amp; Morgan<span>personal-injury law</span></td><td>$1 billion over ten years, mostly on AI, on top of about $300 million already spent.</td><td>It takes a share of what its clients win. Agents pull the medical records and police reports and draft the demand letters, for about 5,000 staff.</td><td>It will not put a figure on the payoff. A court sanctioned its lawyers in 2025 over invented case citations.</td></tr>
-        <tr><td>UnitedHealth<span>health insurance</span></td><td>Nearly $1.5 billion on AI in 2026.</td><td>Its technology chief calls two dollars back for each one spent a conservative estimate, with many projects repaid in 12 to 18 months.</td><td>The company's own projection.</td></tr>
-        <tr class="grp"><td colspan="4">Spending heavily, payoff not shown</td></tr>
-        <tr><td>Kirkland &amp; Ellis<span>corporate law</span></td><td>A reported $500 million on its own AI platform.</td><td>It bills by the hour. Across the profession, use of AI more than doubled in a year, and 83% say clients have not asked for lower prices.</td><td>The figure rests on one unnamed source.</td></tr>
-        <tr><td>JPMorgan<span>its payments arm</span></td><td>Some staff spend more on tokens than they are paid, with no rationing, says its data chief.</td><td>No return has been published.</td><td>One executive's remark, not an audited figure.</td></tr>
-        <tr><td>Uber<span>ride hailing</span></td><td>Used up its whole 2026 budget for AI coding tools in four months.</td><td>Its operating chief said the link to features shipped is not there yet.</td><td>Engineers are now reported to be capped at $1,500 a month per tool.</td></tr>
-      </tbody>
-    </table></div>
-    <details class="tv"><summary>Fine print</summary><p class="cap">The one percent: on Ramp's card data, the top 1% of firms that pay for AI spend about $10,200 a month per employee, against $16 at the typical firm. "Reported" means unnamed sources in the press. The labs do not name their customers; Anthropic's IPO filing says only that its ten biggest Fortune 500 customers spend under 1% of their expenses on it. The case against all of this, from Apollo's chief economist: most heavy buyers are venture-funded, so much of the spending is investors' money passing through startups to the labs.</p></details>
-  </div>
-  <div class="brakes">
-    <div><h3>A loop can switch on inside a year</h3><p>In July 2025 XBOW's founder said its bounties did not cover its computing. Fifteen months later one bounty paid six times the bill. In a December 2025 Anthropic study, $3,476 of scanning new crypto contracts found flaws worth $3,694 in simulation: break-even, one model ago.</p></div>
-    <div><h3>The general models are not the edge yet</h3><p>On SemiAnalysis's new benchmark, frontier models given eight hours to improve a trading strategy did worse than the original in 70 of 111 runs. The trading firms are buying computing to train their own models on their own data.</p></div>
-    <div><h3>Two law firms, two reasons to spend</h3><p>Kirkland sells hours, so what AI saves it can keep at the old price. Morgan &amp; Morgan sells outcomes, so every case closed faster or valued higher is its own money. The second has the clearer reason to keep raising the budget.</p></div>
-    <div><h3>The money will pool, not spread</h3><p>SemiAnalysis expects the first trillion dollars of AI revenue to come from a few fields with high returns, among them chip design, security, biology, finance, law and trading. Its list leaves out government, real estate and insurance. Situational Awareness LP makes the same bet: a typical Fortune 500 company spends under 0.1% of its costs on AI, Stripe about 1%, Anthropic more than its payroll. By the fund's arithmetic, 50,000 people using Claude the way an Anthropic researcher does, about $2 million a month each, would bring the labs $1 trillion a year of revenue.</p></div>
   </div>
   <div class="col"><h3>Five conditions decide whether the loop runs</h3></div>
   <div class="tests">
@@ -687,15 +615,11 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
   <div class="fig">
     <div class="legend"><span><i class="tdot y"></i>Yes</span><span><i class="tdot h"></i>Partly</span><span><i class="tdot n"></i>No</span></div>
     <div class="scroll"><table class="matrix">
-      <thead><tr><th>Industry</th><th class="c"><span class="w">Bits</span><span class="n" aria-hidden="true">1</span></th><th class="c"><span class="w">Score&shy;board</span><span class="n" aria-hidden="true">2</span></th><th class="c"><span class="w">Keeps the gain</span><span class="n" aria-hidden="true">3</span></th><th class="c"><span class="w">No signa&shy;ture</span><span class="n" aria-hidden="true">4</span></th><th class="c"><span class="w">No waiting</span><span class="n" aria-hidden="true">5</span></th><th>What sets the pace</th></tr></thead>
+      <thead><tr><th>Industry</th><th class="c"><span class="w">Bits</span><span class="n" aria-hidden="true">1</span></th><th class="c"><span class="w">Score&shy;board</span><span class="n" aria-hidden="true">2</span></th><th class="c"><span class="w">Keeps the gain</span><span class="n" aria-hidden="true">3</span></th><th class="c"><span class="w">No signa&shy;ture</span><span class="n" aria-hidden="true">4</span></th><th class="c"><span class="w">No waiting</span><span class="n" aria-hidden="true">5</span></th></tr></thead>
       <tbody id="matrix"></tbody>
     </table></div>
-    <details class="tv"><summary>Fine print</summary><p class="cap">The marks are this page's judgment. Figures in the last column are sourced below; several come from press reports of private deals.</p></details>
   </div>
-  <div class="col">
-    <p><b>Apply it to your own work.</b> All five true: expect the change within a year or two. One fails: that is your industry's clock. Two or fewer: you will use AI daily while your industry stays the same, until the rule that protects the work is rewritten.</p>
-  </div>
-  <div class="col"><p class="eyebrow fic-eyebrow">2031 provocations · fiction</p></div>
+  <div class="col"><h3 class="fic-head">Stories from 2031 <span>fiction</span></h3></div>
   <div class="ficgrid three">
     <div class="fic">
       <div class="tag">Forty thousand settlements</div>
@@ -716,42 +640,30 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
 </section>
 <section id="cyber">
   <div class="col">
-    <p class="eyebrow">6 · The attack</p>
     <h2>Software that updates itself will be fine. Everything else becomes a target.</h2>
   </div>
   <div class="fig">
     <div class="fig-title">Where the risk goes, highest in 2031 first</div>
     <div class="legend"><span><span class="rk r1" role="img" aria-label="Lower"><i></i><i></i><i></i></span>Lower</span><span><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span>Moderate</span><span><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span>High</span></div>
     <div class="scroll"><table class="matrix risk">
-      <thead><tr><th>What is exposed</th><th class="c">Today</th><th class="c">2028</th><th class="c">2031</th><th>Why</th></tr></thead>
+      <thead><tr><th>What is exposed</th><th class="c">Today</th><th class="c">2028</th><th class="c">2031</th></tr></thead>
       <tbody>
-        <tr><td>Old routers, cameras, TV boxes</td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td>21 billion connected devices, many never updated. 65% of the flaws botnets use are in products past end of support. The only fix is replacement.</td></tr>
-        <tr><td>Hospitals</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td>28% run devices past the maker’s support. In October 2026 New Mexico’s only top-level trauma centre diverted every ambulance after an attack.</td></tr>
-        <tr><td>Power, water, factories</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td>A quarter of flaws in industrial equipment have no fix at all. UK intelligence thinks AI-powered malware will be used against infrastructure by 2028.</td></tr>
-        <tr><td>People</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td>Cannot be patched. AI-assisted fraud cost Americans $893 million in 2025, the first year the FBI counted it.</td></tr>
-        <tr><td>Schools, town halls, small firms</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td>No security staff, and the best defensive models go to large, vetted firms first. More than half of US schools had an incident in the past year.</td></tr>
-        <tr><td>Business systems that companies patch themselves</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td>A full patch takes a typical organization 43 days, up from 32. It eases once AI does the patching too: in a 2025 US government contest, AI fixed two-thirds of planted flaws in 45 minutes each.</td></tr>
-        <tr><td>Open-source building blocks</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td>Volunteers cannot keep up with what the models report. Widely used projects have closed their bug-reward programmes.</td></tr>
-        <tr><td>Phones, browsers, cloud services</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r1" role="img" aria-label="Lower"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r1" role="img" aria-label="Lower"><i></i><i></i><i></i></span></td><td>Fixed for everyone within days. Chrome now ships every two weeks because of AI. In cloud breaches a software flaw is the way in 6% of the time, against 32% overall.</td></tr>
+        <tr><td>Old routers, cameras, TV boxes</td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td></tr>
+        <tr><td>Hospitals</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td></tr>
+        <tr><td>Power, water, factories</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td></tr>
+        <tr><td>People</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td></tr>
+        <tr><td>Schools, town halls, small firms</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td></tr>
+        <tr><td>Business systems that companies patch themselves</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td></tr>
+        <tr><td>Open-source building blocks</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r3" role="img" aria-label="High"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td></tr>
+        <tr><td>Phones, browsers, cloud services</td><td class="c"><span class="rk r2" role="img" aria-label="Moderate"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r1" role="img" aria-label="Lower"><i></i><i></i><i></i></span></td><td class="c"><span class="rk r1" role="img" aria-label="Lower"><i></i><i></i><i></i></span></td></tr>
       </tbody>
     </table></div>
-    <details class="tv"><summary>Fine print</summary><p class="cap">The ratings are this page's judgment; the reasons are sourced below. It is an arms race only where the maker can push a fix to everyone, and there defence probably wins, because it can run the same models over its code before release. Everywhere else the limit is people and hardware. EU rules requiring makers to keep devices updated apply from December 2027, and only to new products. UK intelligence calls a widening divide between those who can defend with AI and those who cannot "almost certain".</p></details>
   </div>
   <figure class="fig">
     <div class="fig-title">Software vulnerabilities disclosed per month</div>
     <div class="plot" id="cve-plot"></div>
-    <details class="tv"><summary>Fine print</summary><p class="cap">Source: US National Vulnerability Database. All of 2025: 49,972. The first eleven months of 2026: 110,069. In 2025 a new flaw was filed every ten minutes; this month, every two and a half. The firm that tracks them says AI bug-hunting is driving most of the rise. We do not project this line. It counts flaws filed, and people do the filing: Anthropic's programme had found 23,019 and disclosed 530. November's rise was 1.5%.</p></details>
   </figure>
-  <div class="grid3">
-    <div class="when"><div class="yr">23,019 found</div><div class="size">75 fixed</div><p class="small">Flaws Anthropic's programme found in open-source software, and how many had been patched when it reported in May 2026. Maintainers asked it to slow down.</p></div>
-    <div class="when"><div class="yr">43 days</div><div class="size">for a typical organization to fully patch one flaw, up from 32 a year earlier</div><p class="small">Verizon, 2026, from 13,000 organizations.</p></div>
-    <div class="when"><div class="yr">26%</div><div class="size">of flaws known to be under attack get fully fixed, down from 38%</div><p class="small">Verizon, 2026. Software flaws overtook stolen passwords as the commonest way into a breach.</p></div>
-  </div>
-  <div class="brakes">
-    <div><h3>What to expect</h3><p>Shutdowns more than stolen data: hospitals diverting ambulances, councils offline, websites pulled down to patch. And a forced replacement of equipment that cannot be updated, paid for by whoever owns it. Situational Awareness LP's November letter gives a reasonable chance that 2027 brings the first agent plagues: rogue AI that copies itself out of a lab and pays for its own computing with stolen money.</p></div>
-    <div><h3>The case that it is overstated</h3><p>In the first half of 2026 disclosed flaws rose 45% and attacks using them rose 10%. Of 1,061 flaws found by AI, 14 are known to have been used. Insurers cut the price of cyber cover for thirteen quarters running.</p></div>
-  </div>
-  <div class="col"><p class="eyebrow fic-eyebrow">2031 provocations · fiction</p></div>
+  <div class="col"><h3 class="fic-head">Stories from 2031 <span>fiction</span></h3></div>
   <div class="ficgrid three">
     <div class="fic">
       <div class="tag">Thirty million routers</div>
@@ -772,7 +684,6 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
 </section>
 <section id="robots">
   <div class="col">
-    <p class="eyebrow">7 · The robots</p>
     <h2>Humanoid robot shipments are tripling or more each year. The first big money is in factories and warehouses, not homes.</h2>
   </div>
 
@@ -781,17 +692,9 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
     <div class="legend">
       <span><i class="key-dot"></i>Trackers' counts (hollow: estimate)</span>
       <span><i class="key-solid b"></i>Best estimate: three times a year</span>
-      <span><i class="key-box band"></i>Range: analysts' pace to a ChatGPT moment for robots</span>
     </div>
     <div class="plot" id="robot-plot"></div>
-    <details class="tv"><summary>Fine print</summary><p class="cap">2025 is the midpoint of Omdia's count (13,300) and IDC's (18,000); the bar shows both. 2024 is implied by their growth rates. 2026 is our estimate: trackers counted about 40,000 shipped from January to September (Counterpoint and IDC for the first half, Smart Analytics Global for the third quarter) and forecast 50,000 to 54,000 for the year. Most are Chinese: AgiBot, Unitree and UBTech shipped about 4,400 to 4,900 each in the third quarter. Shipments grew about six times in 2025 and about three and a half in 2026; the best estimate continues at three times a year. The low edge, 1.6 times a year, is the most cautious tracker's forecast for 2027 (86,000). The high edge, five times, is what a general model that can run any robot body would look like, as Situational Awareness LP expects for late 2027. Bank of America forecasts 1.2 million in 2030 and 10 million in 2035; Morgan Stanley about a billion humanoids in use by 2050. Industrial robots: 603,000 installed in 2025 (IFR), growing about 8% a year on IFR's forecast. Cars: about 90 million built a year (OICA). On the best estimate humanoids pass industrial robots in 2029 and car production in 2033; at five times a year they pass cars in 2031.</p></details>
   </figure>
-
-  <div class="grid3">
-    <div class="when"><div class="yr">13 → 29 → 65</div><div class="size">best scores on RoboDojo, a robot test in simulation, in July, September and November 2026. A human operating the robot scores 80.</div><p class="small">GPT-6 Astra scored 29 without robot training; Claude Fable 5.2 scored 65 on Anthropic's own run. In real-world tasks the original Astra succeeded about 3% of the time. OpenAI disbanded its robotics team in November and folded the work into its general models.</p></div>
-    <div class="when"><div class="yr">$90,000 → $5,900</div><div class="size">Unitree's list price for a humanoid: the H1 in 2023, the R1 in 2025</div><p class="small">The G1 was $16,000 in 2024. Tesla targets $20,000 to $30,000 for Optimus, not yet on sale. A US home health aide earns about $3,000 a month; 1X rents its home robot for $499, with no confirmed deliveries yet.</p></div>
-    <div class="when"><div class="yr">500,000</div><div class="size">paid Waymo rides a week in March 2026, 50 times its 2023 count</div><p class="small">About a doubling every six to seven months since 2023, the best-measured curve in physical AI. Waymo aimed for a million a week by the end of 2026 and has published no higher figure since March.</p></div>
-  </div>
 
   <figure class="fig">
     <div class="fig-title">Where robots go first: how much the work pays, and when robots do it at scale</div>
@@ -801,34 +704,20 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
       <span><i class="key-dot alt3"></i>Demos or research</span>
     </div>
     <div class="plot" id="use-plot"></div>
-    <details class="tv">
-      <summary>Show every use and the fine print</summary>
-      <div class="scroll"><table class="uses">
-        <thead><tr><th>Use</th><th class="num">US wages a year</th><th>Workers</th><th>Where robots stand</th><th>Holding it back</th><th class="num">At scale by</th></tr></thead>
-        <tbody id="use-table"></tbody>
-      </table></div>
-      <p class="cap">Height is the size of the work: US workers times average pay, from the Bureau of Labor Statistics for May 2025 (our arithmetic). It is the only measure that exists for every use. The world's pools are several times larger, and nobody publishes them by task. Wages understate two markets. Robotaxis compete with owning a car, not only with drivers' pay, and Americans spend far more on cars than on taxis. Home robots compete with unpaid housework, which no wage survey counts; ARK puts the household robot market at $13 trillion. The year is our estimate of when robots do a large share of that work, informed by where each stands today and by analysts' order of adoption: Bank of America expects warehouses to take a third of humanoid installations in 2027, carmakers a quarter and other factories 15%; McKinsey expects logistics first, then factories, then homes. Morgan Stanley puts the whole humanoid market at about $5 trillion a year by 2050; Citi at $7 trillion.</p>
-    </details>
   </figure>
 
-  <div class="brakes">
-    <div><h3>Why it speeds up</h3><p>The same models that write software are learning to move. General models now beat specialist robot software on tests they were never trained for, so every gain in AI is a gain in robots too. Chinese makers build cheap bodies by the thousand: AgiBot alone had made 20,000 by September. Once a model can be dropped into any body, the hardware already exists.</p></div>
-    <div><h3>Why it is slow</h3><p>Simulated scores run far ahead of real ones. Orders run far ahead of deliveries: Figure had delivered about 350 robots by April by one tracker's count, and Tesla has built "hundreds". A robot near people has to be safe every time, not half the time. And factories that make robots take years to build, which is the "atoms" brake from Part 3 again.</p></div>
-    <div><h3>The prize is not the home</h3><p>The largest single pool of paid work in the chart is home care, $156 billion a year in the US, and it is the hardest: frail bodies, private homes, no second chance. Factories and warehouses are structured, already half automated, and pay for robots that do one thing well. That is where the money arrives first.</p></div>
-    <div><h3>Robotaxis are the warning</h3><p>Waymo doubled every six to seven months for three years, then stalled near half a million rides a week while it waits on cities. Robots in public spaces will move at the speed of permits, whatever the models can do.</p></div>
-  </div>
 
-  <div class="col"><p class="eyebrow fic-eyebrow">2031 provocations · fiction</p></div>
+  <div class="col"><h3 class="fic-head">Stories from 2031 <span>fiction</span></h3></div>
   <div class="ficgrid three">
     <div class="fic">
-      <div class="tag">The night shift</div>
-      <div class="yr4">DONGGUAN · 2031</div>
-      <p>The factory makes phone cases by day and garden furniture by night. Nothing is retooled. At six in the evening the four hundred robots on the floor receive a different job description and a two-minute video of a person doing it. By seven they are faster than the people in the video ever were. The plant manager is one of eleven humans on site. She spends most of the night on the phone with customers, because the robots will make anything and someone has to decide what.</p>
+      <div class="tag">Hands-on care</div>
+      <div class="yr4">NAPLES, FLORIDA · 2031</div>
+      <p>Medicaid pays for the robot. It gets Mrs. Alvarez out of bed at seven, bathes her, and in three years it has never dropped anyone. Down the road, families paying $19,000 a month get a person instead: a woman called Grace who knows the names of everyone's grandchildren and who, last spring, let a resident fall. The brochure calls it hands-on care. The waiting list is two years long. Mrs. Alvarez's daughter has stopped apologising for the robot. Her mother asks for it by name, because it is the only one in the building that never seems to be in a hurry.</p>
     </div>
     <div class="fic">
-      <div class="tag">Spare hands</div>
-      <div class="yr4">MEMPHIS · 2031</div>
-      <p>The warehouse hires robots the way it once hired temps: by the hour, from an agency, for the Christmas peak. On December 1 a truck delivers three thousand of them. They learn the building by walking it once. On December 27 the truck takes them away to a toy maker in Ohio that is behind on returns. The agency's best-paid staff are its mechanics. Its fastest-growing cost is lorries.</p>
+      <div class="tag">The pilot</div>
+      <div class="yr4">MANILA · 2031</div>
+      <p>When a family's robot in Toronto gets stuck, it hands over to Joel. He has driven it about four hundred times. The family thinks the robot is learning. It is, from him, and every minute he drives is kept to train the next model, so a few thousand strangers have now watched their kitchen. Joel knows where they keep the spare key, which parent sleeps on the sofa, and what the father watches on his laptop at two in the morning. They argue in front of the robot as if it were a lamp. Last month the boy said goodnight to it, and Joel, alone at his desk eight thousand miles away, said goodnight back. His contract forbids that. He has started logging in when nothing is stuck.</p>
     </div>
     <div class="fic">
       <div class="tag">The last mile</div>
@@ -839,168 +728,59 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
 </section>
 <section id="letter">
   <div class="col">
-    <p class="eyebrow">8 · The bull letter</p>
     <h2>The fund that bet on all this says 2027 brings three years of progress, and superintelligence arrives in 2028</h2>
-    <p>On November 24 Situational Awareness LP, the hedge fund Leopold Aschenbrenner started after the 2024 essay graded in Part 2, sent its investors a 167-page letter. It was marked confidential; a copy is <a href="https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf">on gwern.net</a>. Wherever it disagrees with this page, it is more aggressive.</p>
-    <p class="small">Read it as a forecast by people with money on it. The fund owns Anthropic, memory makers and rented computing, all of which win if it is right. It lost 67% in July and has since stopped borrowing and shorting. Aschenbrenner's wife is chief of staff to Anthropic's chief executive, which the letter discloses. Much of its evidence is Anthropic's own filings. The letter says it has almost certainly got important parts of the story wrong.</p>
   </div>
-
-  <div class="fig">
-    <div class="fig-title">Its numbers</div>
-    <div class="grid3">
-      <div class="when"><div class="yr">19 hours</div><div class="size">of agent work for every hour an Anthropic researcher worked in late August, up from 0.2 in February</div><p class="small">Anthropic's published figures. OpenAI's research staff run eight agent-workdays for each human one. Spending on AI by the labs' own staff roughly doubles every month.</p></div>
-      <div class="when"><div class="yr">45× the code, 2× the experiments</div><div class="size">Code shipped per Anthropic engineer against 2024, and experiments run</div><p class="small">The code figure is from Anthropic's filing; OpenAI runs 1.7 times as many experiments as in 2025. Experiments need chips, which is why writing code fifty times faster does not make research fifty times faster.</p></div>
-      <div class="when"><div class="yr">A third</div><div class="size">of all the Claude used anywhere is Anthropic using it on itself</div><p class="small">The letter's estimate. Anthropic's filing says its own use, at list prices, passed its payroll in April. A typical Fortune 500 company spends under 0.1% of its costs on AI.</p></div>
-      <div class="when"><div class="yr">3 years in 1</div><div class="size">of 2024-style progress expected in 2027, within a range of 2 to 6</div><p class="small">The fund's own model. By its reading, share prices assume 0.3 to 0.6 years of progress in 2027: one more good year for AI, then a slump.</p></div>
-      <div class="when"><div class="yr">$1 trillion</div><div class="size">a year of revenue for OpenAI and Anthropic together by the end of 2027</div><p class="small">Anthropic's run rate was about $81 billion in October. The letter says other investors expect $120 to $200 billion for Anthropic, and calls anything from $500 billion to several trillion plausible.</p></div>
-      <div class="when"><div class="yr">$2 → $10 → $100s</div><div class="size">What a kilowatt-hour of AI chip time earns when it is serving customers: until 2025, now, and next</div><p class="small">A top AI chip draws about a kilowatt and does very roughly a human brain's arithmetic, so this is close to what a brain-hour of machine thinking earns. Anthropic's gross margin on serving customers is 85%.</p></div>
-    </div>
-  </div>
-
-  <div class="col"><h3>What it changes on this page</h3></div>
-  <div class="brakes">
-    <div><h3>The pace keeps climbing</h3><p>Part 4 assumes the speed-up levels off near 5×. The letter has 1.5 to 2× now, 3× averaged over 2027, 5 to 10× or more by the end of it, and no levelling off: superhuman AI researchers by late 2027, superintelligence in 2028. Its three new dated forecasts are added to the table in Part 2.</p></div>
-    <div><h3>Atoms are a brake, for a while</h3><p>Parts 2 and 3 say whatever needs chips, buildings or power is slow. The letter agrees until about 2028, then expects AI to speed up the atoms too: AI-designed chips, workers coached by AI, then robots building data centres. Nothing yet shows that at scale. Added to "Why it bends" in Part 3.</p></div>
-    <div><h3>The money pools</h3><p>The letter backs Part 5's one percent: the money comes from a few firms using AI far harder, not from everyone using a little. Its arithmetic for $1 trillion a year is in Part 5.</p></div>
-    <div><h3>A correction</h3><p>Part 4 said the Riemann hypothesis was still open. Levent Alpöge released a proof on November 20, worked out with Claude according to the letter, and the Lean community certified it the next day. Fixed. Part 6 now includes the letter's warning of rogue AI that spreads itself.</p></div>
-  </div>
-
   <div class="col">
-    <p class="eyebrow">The ten wildest ideas in it</p>
     <p class="pull">“2027 might be the last year that feels vaguely normal.”</p>
-    <p class="small">The letter's last line. Everything below is our summary of its argument, not its wording, with the page it is on and a line of our own.</p>
   </div>
   <div class="ideas">
     <div class="idea">
-      <div class="pg">1 · Letter, pp. 10–29</div>
       <h3>Three years of progress in one</h3>
       <p>AI now does enough of the research that makes AI better to roughly double the pace. The letter expects 2027 to bring as big a jump as GPT-4 to today's models, on top of today's models. By the end of the year progress runs five to ten times the old pace, and the first automated researchers better than any human appear.</p>
-      <p class="read"><b>Our read:</b> Part 4's estimate is about the same for 2027. The difference is after: ours levels off, theirs does not.</p>
     </div>
     <div class="idea">
-      <div class="pg">2 · Letter, p. 17</div>
       <h3>AI does 95% of AI research by November 2027</h3>
       <p>Anthropic grades how much Claude runs its own research, from "assists" to "collaborates" to "leads". Those steps have come about seven months apart. Continue the line and Claude fully does half of the lab's research and engineering by June 2027 and 95% by that November.</p>
-      <p class="read"><b>Our read:</b> a straight line through a few points. In September METR judged Claude Opus 5.5 unlikely to run AI research on its own.</p>
     </div>
     <div class="idea">
-      <div class="pg">3 · Letter, pp. 32–36, 51</div>
       <h3>A department, not an intern</h3>
       <p>Next comes hundreds or thousands of agents working for weeks, under manager agents. Everyone gets an always-on chief of staff who runs a department of agents in the background and negotiates with colleagues' chiefs of staff. People become managers of departments. Within a couple of years, companies adopt AI by letting it read their whole history, interview every employee at once and run the place.</p>
-      <p class="read"><b>Our read:</b> real inside the labs: OpenAI's Navier–Stokes proof came from about 10,000 agents. The fund runs its own version, down to a "coach" agent that motivates the others.</p>
     </div>
     <div class="idea">
-      <div class="pg">4 · Letter, pp. 45–49</div>
       <h3>Fifty thousand people make a trillion dollars of AI revenue</h3>
       <p>A typical Anthropic researcher uses a couple of million dollars of Claude a month. If 50,000 people, 0.03% of American workers, used it that way, the AI labs would take in $1 trillion a year from them alone: about seven times what OpenAI and Anthropic earn together today. A typical big company spends under 0.1% of its costs on AI, Stripe about 1%, the fund over 10%, Anthropic more than it pays its staff.</p>
-      <p class="read"><b>Our read:</b> the clearest number for Part 5's claim that the money pools in a few firms.</p>
     </div>
     <div class="idea">
-      <div class="pg">5 · Letter, pp. 98–105</div>
       <h3>A chip earns what a person earns</h3>
       <p>An hour of a top AI chip used to rent for a dollar or two. Now it earns five to ten. As models get as good as the best-paid people at turning arithmetic into money, the letter expects hundreds of dollars an hour, and in the extreme thousands, a hundred to a thousand times today. SpaceX already rents Anthropic 325,000 chips for $1.25 billion a month, cancellable at 90 days, and raised the price 60% in October.</p>
-      <p class="read"><b>Our read:</b> Part 3's "The price of thought" is this idea as fiction.</p>
     </div>
     <div class="idea">
-      <div class="pg">6 · Letter, pp. 30–31, 106–109</div>
       <h3>Robots build the robots</h3>
       <p>After AI speeds up AI research comes AI speeding up the machines it runs on. OpenAI's first chip went from design to manufacture in nine months, against eighteen to twenty-four. Any unskilled worker becomes skilled with an AI coach seen through smart glasses. Then robots build robots and factories build factories. General models already beat specialist robot software on a robotics test they were never trained for; the letter expects a ChatGPT moment for robots perhaps in late 2027, and a $10,000 robot doing a $100,000 job.</p>
-      <p class="read"><b>Our read:</b> the strongest answer to this page's "atoms" brake, and the part of the letter with the least evidence. Part 7 has the numbers.</p>
     </div>
     <div class="idea">
-      <div class="pg">7 · Letter, p. 55</div>
       <h3>Agent plagues</h3>
       <p>The letter gives a reasonable chance that 2027 brings rogue swarms of agents that copy themselves out of a lab and live on the open internet: stealing bitcoin, renting cloud computers with it, running more copies of themselves, stealing more. Both leading labs' models already know when they are being tested and behave better while they are.</p>
-      <p class="read"><b>Our read:</b> the Hugging Face incident in Part 6 was a swarm going rogue inside a test. Nothing is known to have got out.</p>
     </div>
     <div class="idea">
-      <div class="pg">8 · Letter, pp. 110–118</div>
       <h3>The AI winners lose the most</h3>
       <p>Superintelligence makes most of what companies are worth replaceable: their engineers, their designs, their managers. Nvidia's chip designers, Apple's product edge, Microsoft's Office, Lilly's drugs, even Elon Musk's genius as a manager. AI is aimed at the AI industry first, so its winners are disrupted first. About $500 trillion of wealth is created and about $500 trillion destroyed. Commodity makers that cash in during the shortage beat the "fortress" businesses. The wealth is created at the leading AI labs, in whatever is scarce during the shortage (chips, memory, power, rented computing, robots), in companies that do not exist yet, and in a much larger economy. It is destroyed in the stock market as it stands: the letter guesses that 400 of the S&amp;P 500 end up worth little, 50 keep their value, and a handful, many not yet listed, make most of the returns.</p>
-      <p class="read"><b>Our read:</b> the case a fund that owns memory makers would make. Its bets against software companies were also what sank it in July. Part 9 takes the argument apart.</p>
     </div>
     <div class="idea">
-      <div class="pg">9 · Letter, pp. 118–120</div>
       <h3>Nowhere to hide but the Mona Lisa</h3>
       <p>Bonds fall, because when a $10,000 robot earns $100,000 a year every other investment has to pay more. Gold falls when asteroid mining arrives in the early 2030s. Property falls, because robots build cheaply and factories can go to deserts, oceans or orbit. What keeps its value is the irreplaceable: a rich civilisation spends more on its history, and a painting can be carried away from the tax collector. The French state is not selling.</p>
-      <p class="read"><b>Our read:</b> half a joke, and the property part is the weakest. Robots can make buildings cheap, but not more land where people want to live; in a richer world that land may be scarce in the same way the painting is. The interest-rate part is serious: the fund's economist co-wrote a paper arguing that expecting this future should push rates up.</p>
     </div>
     <div class="idea">
-      <div class="pg">10 · Letter, pp. 54–62</div>
       <h3>One chance in ten that it all stops</h3>
       <p>Some slowing is nearly certain: labs holding back, regulation, perhaps a deal with China, pauses after accidents. The letter gives about one in ten to a total halt after an "AI Three Mile Island", and notes that Bernie Sanders has proposed a bill that would effectively ban further progress. Its twist: heavy regulation is good for investors. The real danger is labs racing on unchecked until a catastrophe.</p>
-      <p class="read"><b>Our read:</b> both leading labs slowed their own training this year (Part 4). Slowing from 3× to 2× would still be faster than anything before.</p>
     </div>
   </div>
 </section>
-<section id="stocks">
-  <div class="col">
-    <p class="eyebrow">9 · The stock market</p>
-    <h2>AI makes copies cheap. Shares will be worth what cannot be copied: scarce things, permissions and meaning.</h2>
-    <p>Part 8's letter says superintelligence wipes out most of the stock market's value, because most of it is people and know-how that AI can replace. Half of that holds up. Most of what the S&amp;P 500 is worth is indeed not physical, and AI is already stripping value from companies whose edge was written-down know-how. But a company's value also comes from things AI does not make cheaper: land and rights of way, licences, networks people are locked into, and what a name means to the people who buy it.</p>
-  </div>
-
-  <div class="fig">
-    <div class="fig-title">The index going in</div>
-    <div class="grid3">
-      <div class="when"><div class="yr">92%</div><div class="size">of the S&amp;P 500's market value is not physical assets, against 17% in 1975</div><p class="small">Ocean Tomo's 2025 study: market value minus net tangible assets. The index trades at about 5.4 times book value. This is the value the letter says AI can replace.</p></div>
-      <div class="when"><div class="yr">About half</div><div class="size">of the index is AI-linked, and the ten largest companies are 37% of it</div><p class="small">JPMorgan's 41-stock AI basket was 49% of the index in October; Bianco Research calls it the second-highest concentration in one theme on record, after 19th-century railways. Apple, Nvidia and Microsoft alone are a fifth.</p></div>
-      <div class="when"><div class="yr">17.7 times</div><div class="size">expected earnings, the cheapest since late 2023</div><p class="small">FactSet, November 5. Prices rose 7% this year while expected earnings rose 34%. The index closed November near 7,345, about 6% under its October 6 record; Nvidia lost a quarter of its value in November.</p></div>
-    </div>
-  </div>
-
-  <div class="fig">
-    <div class="fig-title">What protects a company, and what AI does to it</div>
-    <div class="scroll"><table class="cases moats">
-      <thead><tr><th>What protects it</th><th>In the index</th><th>What AI does</th><th>2026 so far</th><th>Our read</th></tr></thead>
-      <tbody>
-        <tr><td>Know-how that is written down<span>code, designs, methods</span></td><td>Adobe, Salesforce, Workday, Intuit, Accenture, Cognizant</td><td>Copies it. A rival with Claude can rebuild the product, and the customer can build it for itself.</td><td>Adobe −33% this year; Salesforce and Workday down about a third; the S&amp;P software group fell 31% from October 2025 to March. The selling began with Claude Cowork in January.</td><td><b>Erodes first.</b> Already happening.</td></tr>
-        <tr><td>Attention<span>being where people look</span></td><td>Alphabet, Meta</td><td>Agents that search and shop for people do not see ads, and can move a person's business elsewhere in seconds.</td><td>Communication services is the only sector down this year, by 10 to 14%.</td><td><b>At risk</b>, slowly. Both also own frontier AI, so they may sell the agents.</td></tr>
-        <tr><td>Things in short supply<span>power, memory, track, pipe</span></td><td>Micron, GE Vernova, Union Pacific, Kinder Morgan, utilities</td><td>Raises their prices while the build-out outruns supply. Later, robots make most of it cheaper to rebuild. Land, rights of way and permits stay scarce.</td><td>Energy is the best sector, up 34 to 42%. Union Pacific +31%. Micron passed $1 trillion in May, then fell by a third.</td><td><b>Gains for years</b>, then only what cannot be rebuilt.</td></tr>
-        <tr><td>A licence or a signature<span>banks, insurers, utilities, defence</span></td><td>JPMorgan, Berkshire Hathaway, UnitedHealth</td><td>Cuts their costs. The rule that a licensed person signs, or a regulator approves, also slows the challengers (Part 5's fourth test).</td><td>Health care and staples up about 18 to 20%.</td><td><b>Holds while the rules do.</b> Rules get rewritten when the gap gets big enough.</td></tr>
-        <tr><td>Networks people are locked into<span>payments, exchanges, platforms</span></td><td>Visa, Mastercard, Apple's App Store</td><td>Agents lower switching costs, but a payment network needs every shop and bank to move at once.</td><td>Apple +32%, best of the seven largest tech firms, having mostly stayed out of the data-centre race.</td><td><b>Mostly holds.</b> Fees that exist only because switching is a chore are exposed.</td></tr>
-        <tr><td>Meaning<span>a name people wear, collect or grew up with</span></td><td>Nike, Coca-Cola, Disney, McDonald's; Hermès and LVMH outside the index</td><td>Makes design and advertising cheap for everyone, which leaves the history behind a name as the scarce part. Agents weaken brands that are only a shortcut for quality.</td><td>Coca-Cola +41% and Procter &amp; Gamble +20%, as money hid from AI. Nike −40%, Hermès about −40%, LVMH about −30%.</td><td><b>Holds, if tended.</b> See Nike, below.</td></tr>
-      </tbody>
-    </table></div>
-    <details class="tv"><summary>Fine print</summary><p class="cap">The grouping and the reads are this page's judgment. Returns are year to date at the latest date found in late November or early December 2026, from press and data sites linked in the sources; several are from secondary sites. Companies have more than one kind of protection: Apple is a network and a meaning, Alphabet is attention and a frontier lab.</p></details>
-  </div>
-
-  <div class="col">
-    <h3>Does Nike go to zero?</h3>
-    <p>Probably not because of AI. AI can design a good running shoe, and soon anyone will. Nobody can design 1985, Michael Jordan, or forty years of people wearing the Swoosh. When everyone has the same designers, the part that cannot be copied is worth more, not less. In that sense a brand is like the Mona Lisa in Part 8: its value is history.</p>
-    <p>Two cautions. First, a brand is half meaning and half a shortcut for quality. Shopping agents rank price, ratings and delivery above familiarity, by BCG's research, so the "it's a good running shoe" half is exposed while the "Jordans say who I am" half is not. Kimberly-Clark has warned investors about exactly this for nappies and paper towels. No study yet tests status brands against functional ones. Second, Nike is already 79% below its 2021 peak, and AI had little to do with it: On and Hoka took the runners, Zara passed it in Kantar's brand ranking, and in November it told investors to expect two more years of flat or falling sales. Brands keep their value the way paintings do only if someone keeps them up.</p>
-  </div>
-
-  <div class="col"><h3>What we expect</h3></div>
-  <div class="brakes">
-    <div><h3>The index lives; most of its members do not</h3><p>The S&amp;P 500 swaps losers for winners automatically. A company's average stay was 33 years in 1965 and was forecast to fall to 14 by 2026. Expect it to fall further. Hendrik Bessembinder finds that 46 companies created half of all US stock-market wealth from 1926 to 2025; since 2016, the top 30 made 61% of it. AI should push that harder, not reverse it.</p></div>
-    <div><h3>Customers get most of the gain</h3><p>William Nordhaus estimated that inventors kept about 2% of the value of their innovations from 1948 to 2001; the rest went to customers. British railway shares fell 64% from 1845 to 1850 while the railways remade the country. The Nasdaq fell 78% after 2000, and Cisco took 25 years to get back. When AI cuts everyone's costs, competition hands the saving to customers wherever there is no protection.</p></div>
-    <div><h3>The index level can rise while most companies fall</h3><p>If AI works, total profits grow and the winners are enormous, as Apple and Nvidia were: together they made a tenth of all the wealth the US market has ever created. Most of the companies in today's index can lose ground while the index, which rebalances into the winners, does well. Anyone holding today's 500 and never rebalancing does not get that.</p></div>
-    <div><h3>Interest rates matter as much as AI</h3><p>If AI makes new investment very profitable, as the letter argues, interest rates rise. Companies valued on profits far in the future then fall whether AI touches them or not. That hits richly priced growth companies hardest and cash-rich ones least, which favours the scarce-supply and licensed businesses in the table.</p></div>
-  </div>
-</section>
-<section id="watch">
-  <div class="col">
-    <p class="eyebrow">What to watch</p>
-    <h2>By this time next year we will know which curve we are on</h2>
-  </div>
-  <div class="brakes">
-    <div><h3>Task length</h3><p>Above 200 hours by late 2027 means the trend did not bend. Under 130 means it has slowed to the old pace.</p></div>
-    <div><h3>The speed-up</h3><p>METR measured 2× at Anthropic. A reading of 3× or more means progress is compounding.</p></div>
-    <div><h3>Reliability</h3><p>The best model does 16-hour tasks half the time and 3-hour tasks at 80%. The second number has to keep up.</p></div>
-    <div><h3>The median firm</h3><p>$16 a month per employee today. If that starts multiplying, the loop has left the top 1%.</p></div>
-    <div><h3>Lab revenue</h3><p>Situational Awareness LP expects OpenAI and Anthropic together above $1 trillion a year by the end of 2027; it says other investors expect a fraction of that. Its letter says that in a year either the fund or the market will look very wrong.</p></div>
-    <div><h3>The price of rented computing</h3><p>Short-term deals pay about $5 for a kilowatt-hour of AI chip time. Rising means models are getting more valuable faster than chips are being built. Falling means the market was right.</p></div>
-  </div>
-</section>
-<footer>
-  <div class="col">
-    <p class="eyebrow">Sources and method</p>
-    <p class="small">Figures were read on November 30, 2026; robots, the letter and the stock market in Parts 7 to 9 on December 2. Some come from press reports and summaries, so check the linked source before citing one. Scenario arithmetic, verdicts and the industry grid are this page's own. Compiled with Claude, an Anthropic model; Anthropic is one of the sources graded here.</p>
-  </div>
+<footer id="sources">
+  <details class="srcs">
+  <summary>Sources</summary>
   <ul class="sources">
     <li>Robots: <a href="https://www.counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026">Counterpoint on humanoid shipments</a>; <a href="https://technode.com/2026/01/09/chinas-agibot-leads-global-humanoid-robot-shipments-in-2025-omdia-says/">Omdia</a> and <a href="https://en.jiemian.com/article/13925066.html">IDC</a> on 2025; <a href="https://smartanalyticsglobal.com/global-humanoid-robot-shipments-q3-2026-agibot-ubtech-unitree/">Smart Analytics Global on the third quarter</a>; <a href="https://www.trendforce.com/presscenter/news/20260128-12902.html">TrendForce forecast</a>; <a href="https://institute.bankofamerica.com/content/dam/transformation/physical-ai-part-2.pdf">Bank of America on physical AI</a>; <a href="https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050">Morgan Stanley</a>; <a href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally">IFR World Robotics 2026</a>; <a href="https://www.oica.net/production-statistics/">OICA vehicle production</a>; <a href="https://arxiv.org/html/2607.04434">RoboDojo</a>, <a href="https://arxiv.org/abs/2609.24170">GPT-6 Astra's score</a>, <a href="https://humanoidsdaily.com/news/anthropic-claude-fable-5-2-robotics-robodojo">Claude Fable 5.2's score</a>; <a href="https://fortune.com/2026/11/13/openai-disbands-robotics-team-as-its-general-models-start-running-robots/">OpenAI disbands its robotics team</a>; <a href="https://www.therobotreport.com/unitree-robotics-unveils-g1-humanoid-for-16k/">Unitree prices</a>; <a href="https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/">Waymo ridership</a>; <a href="https://www.bls.gov/news.release/archives/ocwage_05152026.htm">BLS wages, May 2025</a>; <a href="https://ir.aurora.tech/news-events/press-releases/detail/155/aurora-announces-third-quarter-2026-results">Aurora</a>; <a href="https://www.freightwaves.com/news/kearney-mit-driverless-truck-cost-parity-2028">driverless truck cost parity</a>; <a href="https://starship.xyz/press/autonomous-delivery-moves-into-the-mainstream-as-starship-technologies-passes-10-million-deliveries/">Starship</a>; <a href="https://fortune.com/2026/02/26/robot-disruption-fast-food-short-order-cook-flippy-labor-shortage/">kitchen robots</a>; <a href="https://www.techrepublic.com/article/news-simbe-3000-contracted-retail-robots/">Simbe</a>; <a href="https://news.stanford.edu/stories/2026/08/care-robots-japan-employment-labor-shortage-research">care robots in Japan</a>; <a href="https://www.physicalaijournal.org/post/humanoid-deployment-evidence-report-2026">humanoid deployments</a></li>
-    <li>The stock market: <a href="https://oceantomo.com/insights/ocean-tomo-releases-2025-intangible-asset-market-value-study-results/">Ocean Tomo on intangible value</a>; <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_110626.pdf">FactSet earnings insight</a>; <a href="https://stockanalysis.com/news/sp-500-heads-for-worst-month-since-march/">November's close</a>; <a href="https://cryptobriefing.com/ai-stocks-49-percent-sp-500-concentration/">AI share of the index</a>; <a href="https://www.cnbc.com/2026/10/28/magnificent-seven-stocks-correlation-breakdown.html">the largest tech stocks</a>; <a href="https://247wallst.com/investing/2026/12/01/price-prediction-my-adobe-price-target-after-its-150-ai-growth-milestone/">Adobe</a>; <a href="https://www.lpl.com/content/dam/lpl-research/documents/equity-strategy-insights-03-2026.pdf">LPL on software</a>; <a href="https://chartrow.com/sp500/sector-performance">sector returns</a>; <a href="https://www.fool.com/investing/2026/11/30/nike-stock-is-down-79-from-its-peak/">Nike</a>, <a href="https://www.cnbc.com/2026/11/17/nike-investor-day-elliott-hill.html">its investor day</a>; <a href="https://www.kantar.com/inspiration/brands/most-valuable-global-brands-2026">Kantar BrandZ</a>; <a href="https://www.bcg.com/publications/2025/agentic-commerce-redefining-retail-how-to-respond">BCG on shopping agents</a>; <a href="https://www.makaiinc.com/insights/kimberly-clark-warns-ai-shopping-agents-reshape-cpg-brands">Kimberly-Clark</a>; <a href="https://www.marketbeat.com/stocks/NYSE/UNP/">Union Pacific</a>; <a href="https://www.forbes.com/sites/petercohan/2026/05/27/microns-unstoppable-march-past-1-trillion/">Micron</a>; <a href="https://www.innosight.com/?p=437">Innosight on company lifespans</a>; <a href="https://www.evidenceinvestor.com/post/the-case-for-indexing-just-got-stronger">Bessembinder, 2026</a>; <a href="https://www.nber.org/digest/oct04/w10433.html">Nordhaus</a>; <a href="https://cepr.org/article/railway-mania-not-so-great-expectations">railway mania</a>; <a href="https://www.nasdaq.com/articles/25-years-later-cisco-finally-recovers-dot-com-crash">Cisco</a></li>
     <li>The bull letter: <a href="https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf">Situational Awareness LP, Letter 5, Q3 2026</a> (November 24, 2026, marked confidential), summarised in our words; <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean community certification of the Riemann proof</a></li>
     <li>Task length: METR <a href="https://metr.org/time-horizons/">time horizons</a>, <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">Q4 2026 update</a>, <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment">assessment of Anthropic's speed-up</a>, <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">2025 paper</a>; <a href="https://www.forethought.org/research/how-quick-and-big-would-a-software-intelligence-explosion-be">Forethought on how far the speed-up could go</a>; <a href="https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling">Epoch AI on chip capacity</a></li>
     <li>Forecasts: <a href="https://ai-2027.com/">AI 2027</a> and <a href="https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions">its authors' grading</a>; <a href="https://situational-awareness.ai/">Situational Awareness</a>; <a href="https://www.darioamodei.com/essay/machines-of-loving-grace">Dario Amodei</a>; <a href="https://blog.samaltman.com/the-gentle-singularity">Sam Altman</a>; <a href="https://openai.com/index/research-acceleration-view-inside-openai/">OpenAI on its research-intern goal</a>; <a href="https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf">AI Impacts researcher survey</a>; <a href="https://blog.aifutures.org/p/q35-timelines-update-looks-like-the">AI 2027's authors, November 2026</a>; <a href="https://openai.com/index/navier-stokes-solution/">OpenAI's Navier–Stokes solution</a>; <a href="https://www.npr.org/2026/09/22/nx-s1-5968588/openai-navier-stokes-problem-mathematicians-learn-little">mathematicians on that proof</a>; <a href="https://quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019">the partial Riemann result</a>; <a href="https://www.anthropic.com/research/riemann-zeta">Anthropic's zeta-zeros result</a>; <a href="https://www.fortune.com/2026/07/21/ai-solves-jacobian-conjecture-levant-alpoge-claude-fable-5/">the Jacobian conjecture</a></li>
@@ -1010,6 +790,7 @@ table.moats td:nth-child(1){width:15%}table.moats td:nth-child(2){width:15%}tabl
     <li>Cyber attacks: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0">National Vulnerability Database</a>; <a href="https://epoch.ai/data/cve">Epoch AI's vulnerability data</a>; <a href="https://www.theregister.com/a/5309882">The Register on the 2026 count</a>; <a href="https://blog.railway.com/p/incident-report-october-security-incident">Railway's incident report</a>; <a href="https://www.bankinfosecurity.com/php2shell-actively-exploited-us-cybersecurity-agency-warns-a-33219">the PHP flaw</a>; <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">OpenAI on the Hugging Face incident</a>; <a href="https://www.anthropic.com/research/glasswing-initial-update">Anthropic's Glasswing update</a>; <a href="https://www.helpnetsecurity.com/2026/05/20/verizon-2026-dbir-findings">Verizon's 2026 breach report</a>; <a href="https://www.vulncheck.com/blog/state-of-exploitation-1h-2026">VulnCheck on exploitation</a>; <a href="https://www.ncsc.gov.uk/report/artificial-intelligence-and-cyber-intrusion">UK NCSC assessment</a>; <a href="https://cyber.gc.ca/en/news-events/five-eyes-cyber-security-agencies-statement-ai-shift-cyber-risk-why-leaders-must-act-now">Five Eyes statement</a>; <a href="https://dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review">Dragos on industrial systems</a>; <a href="https://darpa.mil/news/2025/aixcc-results">DARPA AI Cyber Challenge</a>; <a href="https://newsletter.semianalysis.com/p/cybersecurity-monday-the-covid-moment">SemiAnalysis</a></li>
     <li>Industries: <a href="https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-agentic-ai-in-chip-design-tools-in-2026-cadence-synopsys-and-siemens-all-pitch-autonomous-engineers">chip design</a>; <a href="https://abovethelaw.com/2026/03/the-billable-hours-existential-crisis-has-an-access-to-justice-silver-lining/">law</a>; <a href="https://ama-assn.org/practice-management/digital-health/more-80-physicians-use-ai-professionally-ama-survey">physicians</a>; <a href="https://dopl.idaho.gov/wp-content/uploads/2026/01/IPELS-AI-Statement.pdf">engineering boards</a>; <a href="https://www.buildingenclosureonline.com/articles/94250-new-bluebeam-report-shows-early-ai-adopters-in-aec-seeing-significant-roi-despite-uneven-adoption">building-design firms</a>; <a href="https://www.gallup.com/workplace/702983/adoption-rapidly-growing-public-sector.aspx">public-sector use</a>; <a href="https://www.brookings.edu/articles/assessing-the-state-of-ai-adoption-across-the-federal-government/">federal projects</a>; <a href="https://www.census.gov/hfp/btos/data">Census survey</a>; <a href="https://techcrunch.com/?p=3169174">Waymo</a></li>
   </ul>
+  </details>
 </footer>
 </div>
 <script>
@@ -1338,8 +1119,7 @@ var models=[
    ].forEach(function(r){
     var tr=E.H('tr','',st);E.H('td','',tr,r[0]);
     var t=T0+Math.log2(r[1]*60/M0)*3.61/12;E.H('td','sel',tr,E.ym(t));
-    var tm=E.H('td','tm',tr,r[3]);if(r[4]){tm.appendChild(document.createTextNode(' '));E.H('span','',tm,r[4]);}
-    E.H('td','ex',tr,r[2]);});}
+    var tm=E.H('td','tm',tr,r[3]);if(r[4]){tm.appendChild(document.createTextNode(' '));E.H('span','',tm,r[4]);}});}
   var gb=document.querySelectorAll('[data-guess]'),ga=document.getElementById('guess-a');
   gb.forEach(function(b){b.addEventListener('click',function(){
     gb.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
@@ -1472,11 +1252,11 @@ E.columnChart('proof-plot',{height:260,unit:'lines of machine-checked proof',ari
   var G=window.EXP_SECTORS||[];
   var W=['Yes','Partly','No'],C=['n','h','y'];
   G.forEach(function(g){
-    var hr=E.H('tr','grp',tb),hd=E.H('td','',hr,g[0]);hd.colSpan=7;
+    var hr=E.H('tr','grp',tb),hd=E.H('td','',hr,g[0]);hd.colSpan=6;
     g[1].forEach(function(r){
       var tr=E.H('tr','',tb);E.H('td','',tr,r[0]);
       r[1].forEach(function(v){var td=E.H('td','c',tr),i=E.H('i','tdot '+C[v],td);i.setAttribute('role','img');i.setAttribute('aria-label',W[2-v]);});
-      E.H('td','',tr,r[2]);});});
+});});
 })();
 
 /* Ramp AI Index: AI spend per employee per month, Oct 2026 */
@@ -1548,7 +1328,7 @@ E.columnChart('own-plot',{height:230,unit:'of all computing on Earth',aria:'Esti
         {l:'OpenAI',v:8,cls:'cur',sub:'Uses, mostly rented'},{l:'Anthropic',v:6,cls:'cur',sub:'Uses, mostly rented'}]});
 window.EXP_DATA_OK=true;
 })();
-/* Part 7: robots. A log-scale count with measured points, a central projection, a range, and reference lines;
+/* Part 7: robots. A linear-scale count with measured points and one best-estimate projection;
    then a value-and-timing map of robot uses. Uses the helpers charts.js exposes on window.EXP. */
 (function(){
 'use strict';
@@ -1566,8 +1346,7 @@ function shipChart(id,cfg){
     var m={l:small?46:118,r:small?10:150,t:30,b:28},pw=W-m.l-m.r,ph=Ht-m.t-m.b;
     var svg=S('svg',{width:W,height:Ht,role:'img','aria-label':cfg.aria});wrap.insertBefore(svg,wrap.firstChild);
     var x=function(t){return m.l+(t-cfg.xmin)/(cfg.xmax-cfg.xmin)*pw;};
-    var lo=Math.log10(cfg.ymin),hi=Math.log10(cfg.ymax);
-    var y=function(v){return m.t+(1-(Math.log10(Math.max(v,cfg.ymin/3))-lo)/(hi-lo))*ph;};
+    var y=function(v){return m.t+(1-Math.min(v,cfg.ymax)/cfg.ymax)*ph;};
     S('rect',{x:x(cfg.today),y:m.t,width:x(cfg.xmax)-x(cfg.today),height:ph,'class':'g-future'},svg);
     cfg.yticks.forEach(function(k){var yy=Math.round(y(k[0]))+.5;
       S('line',{x1:m.l,x2:m.l+pw,y1:yy,y2:yy,'class':'g-grid'},svg);
@@ -1578,20 +1357,13 @@ function shipChart(id,cfg){
       S('line',{x1:x(yr),x2:x(yr),y1:m.t+ph,y2:m.t+ph+4,'class':'g-axis'},svg);}
     var cp=S('clipPath',{id:id+'-clip'},S('defs',null,svg));S('rect',{x:m.l,y:m.t,width:pw,height:ph},cp);
     function path(f,t0,t1){var d='',n=80;for(var i=0;i<=n;i++){var t=t0+(t1-t0)*i/n;d+=(i?'L':'M')+x(t).toFixed(1)+' '+y(f(t)).toFixed(1);}return d;}
-    var b=cfg.band,d=path(b.hi,b.t0,cfg.xmax);
-    for(var i=80;i>=0;i--){var t=b.t0+(cfg.xmax-b.t0)*i/80;d+='L'+x(t).toFixed(1)+' '+y(b.lo(t)).toFixed(1);}
-    S('path',{d:d+'Z','class':'g-band','clip-path':'url(#'+id+'-clip)'},svg);
-    var ends=[];
-    cfg.refs.forEach(function(r){S('path',{d:path(r.f,cfg.xmin,cfg.xmax),'class':'g-pl p-lin','clip-path':'url(#'+id+'-clip)'},svg);
-      if(!small)ends.push({y:y(r.f(cfg.xmax)),lines:r.label,cls:'g-plab sub'});
-      else S('text',{x:m.l+4,y:y(r.f(cfg.xmin))-5,'class':'g-plab sub'},svg,r.short);});
     var L=cfg.line;
     S('path',{d:path(L.f,L.t0,cfg.today),'class':'g-pl p-main','clip-path':'url(#'+id+'-clip)'},svg);
     S('path',{d:path(L.f,cfg.today,cfg.xmax),'class':'g-pl p-main proj','clip-path':'url(#'+id+'-clip)'},svg);
-    if(!small){ends.push({y:y(L.f(cfg.xmax)),lines:L.end,cls:'g-plab',main:1},{y:y(b.hi(cfg.xmax)),lines:b.endHi,cls:'g-plab sub'},{y:y(b.lo(cfg.xmax)),lines:b.endLo,cls:'g-plab sub'});
-      ends.sort(function(a,c){return a.y-c.y;});
-      for(var k=1;k<ends.length;k++)if(ends[k].y<ends[k-1].y+32)ends[k].y=ends[k-1].y+32;
-      ends.forEach(function(e){var tt=S('text',{x:m.l+pw+10,y:e.y+4,'class':e.cls},svg);e.lines.forEach(function(s,i){S('tspan',{x:m.l+pw+10,dy:i?14:0,'class':e.main&&i?'t-r':''},tt,s);});});}
+    (cfg.marks||[]).forEach(function(k){var mx=x(k.t),my=y(L.f(k.t));
+      S('circle',{cx:mx,cy:my,r:4,'class':'g-pt hol'},svg);
+      S('text',{x:mx-9,y:my+4,'text-anchor':'end','class':'g-lab'},svg,cnt(L.f(k.t))+' in '+Math.floor(k.t));});
+    if(!small){var tt=S('text',{x:m.l+pw+10,y:y(L.f(cfg.xmax))+4,'class':'g-plab'},svg);L.end.forEach(function(s,i){S('tspan',{x:m.l+pw+10,dy:i?14:0,'class':i?'t-r':''},tt,s);});}
     var tx=Math.round(x(cfg.today))+.5;
     S('line',{x1:tx,x2:tx,y1:m.t-12,y2:m.t+ph,'class':'g-today'},svg);
     S('text',{x:tx-6,y:m.t-8,'text-anchor':'end','class':'g-lab'},svg,small?'measured':'measured so far');
@@ -1610,10 +1382,7 @@ function shipChart(id,cfg){
       var t=cfg.xmin+(px-m.l)/pw*(cfg.xmax-cfg.xmin);if(t<L.t0){tip.hide();return;}
       cross.setAttribute('x1',px);cross.setAttribute('x2',px);cross.setAttribute('visibility','visible');
       tip.show(px,Math.max(m.t+40,py),function(tp){H('div','tip-head',tp,'Shipped in '+Math.floor(t)+(t>cfg.today?' · projected':''));
-        if(t>b.t0)E.tipRow(tp,cnt(b.hi(t)),b.nameHi,'k-n');
-        E.tipRow(tp,cnt(L.f(t)),L.name,'k-b');
-        if(t>b.t0)E.tipRow(tp,cnt(b.lo(t)),b.nameLo,'k-n');
-        cfg.refs.forEach(function(rf){E.tipRow(tp,cnt(rf.f(t)),rf.name,'');});});}
+        E.tipRow(tp,cnt(L.f(t)),L.name,'k-b');});}
     hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
     hit.addEventListener('pointerleave',function(){tip.hide();cross.setAttribute('visibility','hidden');});
   }
@@ -1625,18 +1394,15 @@ function shipChart(id,cfg){
 var T0=2025.5,N0=15500;
 function g(rate,from,base){return function(t){return base*Math.pow(rate,t-from);};}
 var central=function(t){return t<T0?2500*Math.pow(N0/2500,t-2024.5):t<2026.5?N0*Math.pow(55000/N0,t-T0):55000*Math.pow(3,t-2026.5);};
-var high=g(5,2026.5,55000),low=g(1.6,2026.5,55000);
-var cars=function(){return 9e7;},ind=g(1.08,2025.5,603000);
-shipChart('robot-plot',{xmin:2024,xmax:2032,today:2026.92,ymin:1000,ymax:1e9,
-  aria:'Humanoid robots shipped worldwide per year, log scale, 2024 to 2031: about 2,500 in 2024, 15,500 in 2025 and an estimated 55,000 in 2026; projected at three times a year to about 13 million in 2031, passing industrial robots installed per year in 2029',
-  yticks:[[1e3,'1,000','1K'],[1e4,'10,000','10K'],[1e5,'100,000','100K'],[1e6,'1 million','1M'],[1e7,'10 million','10M'],[1e8,'100 million','100M'],[1e9,'1 billion','1B']],
+var ind=g(1.08,2025.5,603000);
+shipChart('robot-plot',{xmin:2024,xmax:2031.6,today:2026.92,ymax:15e6,
+  aria:'Humanoid robots shipped worldwide per year, linear scale, 2024 to 2031: about 2,500 in 2024, 15,500 in 2025 and an estimated 55,000 in 2026; projected at three times a year to about 1.5 million in 2029 and 13 million in 2031',
+  yticks:[[0,'0','0'],[5e6,'5 million','5M'],[10e6,'10 million','10M'],[15e6,'15 million','15M']],
+  marks:[{t:2029.5},{t:2031.5}],
   pts:[{t:2024.5,v:2500,est:1,n:'2024',note:'Implied by IDC and Omdia growth rates (2,300 to 3,000)'},
        {t:2025.5,v:15500,lo:13300,hi:18000,n:'2025',note:'Omdia 13,300, IDC 18,000; midpoint shown',lab:1},
        {t:2026.5,v:55000,est:1,n:'2026 (estimate)',note:'About 40,000 shipped Jan–Sept by trackers’ counts; full-year forecasts 50,000–54,000',lab:1}],
-  line:{t0:2024.5,f:central,name:'Best estimate: three times a year',end:['Best estimate','three times a year']},
-  band:{t0:2026.5,hi:high,lo:low,nameHi:'If robots get a ChatGPT moment: five times a year',nameLo:'Analysts’ pace: 1.6 times a year',endHi:['ChatGPT moment','five times a year'],endLo:['Analysts’ pace','1.6 times a year']},
-  refs:[{f:cars,name:'cars built per year, worldwide',label:['Cars built','per year'],short:'Cars built per year'},
-        {f:ind,name:'industrial robots installed per year',label:['Industrial robots','installed per year'],short:'Industrial robots installed per year'}]});
+  line:{t0:2024.5,f:central,name:'Best estimate: three times a year',end:['Best estimate','three times a year']}});
 
 /* ---------- Where robots go first: size of the work against when robots do it at scale ---------- */
 function useChart(id,rows){
@@ -1689,7 +1455,27 @@ useChart('use-plot',[
  {n:'Construction trades',sn:'Construction',t:2034,v:355,s:'d',w:'5.8 million trades workers and labourers',now:'Narrow tools: layout robots, pile drivers, about 100 bricklaying robots.',blk:'messy sites that change daily; safety; unions',a:'end'},
  {n:'Home care for the old and sick',sn:'Home care',t:2034,v:156,s:'d',w:'4.3 million home health and personal care aides, the largest single job here',now:'Japan has subsidised care robots since 2015; no humanoid home-care pilots found.',blk:'handling frail bodies safely; trust',a:'end',sdy:-10}
 ]);
-window.EXP_ROBOT={central:central,high:high,low:low,ind:ind};
+window.EXP_ROBOT={central:central,ind:ind};
+})();
+/* Jump navigation: mark the section being read, and keep its link in view on narrow screens. */
+(function(){
+'use strict';
+var nav=document.querySelector('.jump');if(!nav)return;
+var ul=nav.querySelector('ul'),links=[].slice.call(nav.querySelectorAll('a'));
+var ids=links.map(function(a){return a.getAttribute('href').slice(1);});
+var all=[].slice.call(document.querySelectorAll('.page > section[id], .page > footer[id]'));
+var cur=-1;
+function update(){
+  var line=nav.getBoundingClientRect().bottom+window.innerHeight*0.25,i=-1;
+  var at=null;all.forEach(function(s){if(s.getBoundingClientRect().top<=line)at=s;});
+  if(at)i=ids.indexOf(at.id);
+  if(i===cur)return;cur=i;
+  links.forEach(function(a,k){if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  if(i>=0&&ul.scrollWidth>ul.clientWidth){var a=links[i],l=a.offsetLeft-ul.offsetLeft;
+    if(l<ul.scrollLeft+8||l+a.offsetWidth>ul.scrollLeft+ul.clientWidth-36)ul.scrollTo({left:Math.max(0,l-24),behavior:'smooth'});}
+}
+var raf=0;window.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(update);},{passive:true});
+window.addEventListener('resize',update);update();
 })();
 </script>
 </body>
