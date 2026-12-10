@@ -1,0 +1,318 @@
+<title>Wildcards &middot; Surf trip ideas</title>
+<style>
+  :root {
+    --ground: #eef1ef;
+    --card: #f7f9f8;
+    --ink: #17313f;
+    --ink-soft: #4a6373;
+    --line: #ccd7d4;
+    --swell: #2e7da6;
+    --swell-deep: #1c5a7c;
+    --wax: #e3b23c;
+    --wax-soft: rgba(227, 178, 60, 0.22);
+    --flag-ink: #f5f8f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0c1b26;
+      --card: #122938;
+      --ink: #dce7ec;
+      --ink-soft: #8fa8b5;
+      --line: #24404f;
+      --swell: #5aa7cc;
+      --swell-deep: #7fc0de;
+      --wax: #e3b23c;
+      --wax-soft: rgba(227, 178, 60, 0.16);
+      --flag-ink: #0c1b26;
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #eef1ef;
+    --card: #f7f9f8;
+    --ink: #17313f;
+    --ink-soft: #4a6373;
+    --line: #ccd7d4;
+    --swell: #2e7da6;
+    --swell-deep: #1c5a7c;
+    --wax: #e3b23c;
+    --wax-soft: rgba(227, 178, 60, 0.22);
+    --flag-ink: #f5f8f7;
+  }
+  :root[data-theme="dark"] {
+    --ground: #0c1b26;
+    --card: #122938;
+    --ink: #dce7ec;
+    --ink-soft: #8fa8b5;
+    --line: #24404f;
+    --swell: #5aa7cc;
+    --swell-deep: #7fc0de;
+    --wax: #e3b23c;
+    --wax-soft: rgba(227, 178, 60, 0.16);
+    --flag-ink: #0c1b26;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+
+  .mono {
+    font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  header.hero { margin-bottom: 3rem; }
+  .hero .eyebrow {
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.08;
+    margin: 0 0 1rem;
+    text-wrap: balance;
+  }
+  .hero p.dek {
+    max-width: 34em;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+  .band-legend {
+    display: flex; align-items: center; gap: 0.6rem;
+    color: var(--ink-soft);
+  }
+  .band-chip {
+    width: 2.2rem; height: 0.85rem;
+    background: var(--wax-soft);
+    border-top: 2px solid var(--wax);
+    border-bottom: 2px solid var(--wax);
+    flex: none;
+  }
+
+  .trip {
+    background: var(--card);
+    border: 1px solid var(--line);
+    margin-bottom: 1.75rem;
+    display: grid;
+    grid-template-columns: 3.4rem 1fr;
+  }
+  .flag {
+    background: var(--swell);
+    color: var(--flag-ink);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 1.4rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .trip-body { padding: 1.4rem 1.6rem 1.5rem; min-width: 0; }
+  .trip-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; }
+  .trip h2 { font-size: 1.55rem; font-weight: 600; margin: 0; }
+  .trip .codename { color: var(--swell-deep); }
+  .route { color: var(--ink-soft); margin: 0.35rem 0 0.9rem; font-size: 0.95rem; }
+
+  .swellsig { display: block; width: 100%; height: 74px; margin: 0.2rem 0 1rem; }
+
+  dl.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.9rem 1.4rem;
+    margin: 0 0 1rem;
+  }
+  dl.facts div { min-width: 0; }
+  dl.facts dt {
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 0.15rem;
+  }
+  dl.facts dd { margin: 0; font-size: 0.92rem; }
+
+  .moment {
+    border-left: 3px solid var(--wax);
+    padding: 0.15rem 0 0.15rem 0.9rem;
+    margin: 0;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  h3.section {
+    text-transform: uppercase;
+    font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    margin: 3rem 0 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  h3.section::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+
+  .wildcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+  .wild {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--wax);
+    padding: 1rem 1.1rem;
+  }
+  .wild h4 { margin: 0 0 0.3rem; font-size: 1.05rem; font-weight: 600; }
+  .wild p { margin: 0.3rem 0 0; font-size: 0.88rem; color: var(--ink-soft); }
+
+  .field-note {
+    margin-top: 3rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--wax);
+    padding: 1rem 1.1rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .field-note .mono { color: var(--swell-deep); }
+  .field-note p { margin: 0.4rem 0 0; }
+
+  footer.cadence {
+    margin-top: 3rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  footer.cadence .mono { color: var(--swell-deep); }
+
+  @media (max-width: 540px) {
+    .trip { grid-template-columns: 2.4rem 1fr; }
+    .trip-body { padding: 1.1rem 1rem 1.2rem; }
+  }
+  .log-intro { color: var(--ink-soft); font-style: italic; max-width: 36em; margin: 0 0 2rem; }
+  .log { display: flex; flex-direction: column; gap: 2.4rem; }
+  .entry { display: grid; grid-template-columns: 1fr 310px; gap: 1.8rem; align-items: center; }
+  .entry.flip .entry-text { order: 2; }
+  .entry-text p { margin: 0; max-width: 34em; }
+  .stamp { color: var(--swell-deep); margin-bottom: 0.45rem; }
+  .polaroid {
+    background: #fdfdfa;
+    padding: 10px 10px 12px;
+    margin: 0;
+    box-shadow: 0 8px 22px rgba(8, 22, 32, 0.28);
+    transform: rotate(-1.6deg);
+    position: relative;
+  }
+  .entry.flip .polaroid { transform: rotate(1.4deg); }
+  .polaroid::before {
+    content: "";
+    position: absolute;
+    top: -11px; left: 50%;
+    width: 92px; height: 22px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: var(--wax-soft);
+    border: 1px solid var(--wax);
+  }
+  .polaroid img { width: 100%; display: block; }
+  .polaroid figcaption { font-size: 0.8rem; color: #2c3e49; padding-top: 0.5rem; line-height: 1.35; }
+  .entry.wide { display: block; }
+  .entry.wide .entry-text { margin-bottom: 1.2rem; }
+  .entry.wide .polaroid { max-width: 620px; margin: 0 auto; transform: rotate(0.8deg); }
+  .credits { margin-top: 2rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .credits a { color: var(--swell-deep); }
+  @media (max-width: 640px) {
+    .entry, .entry.flip { grid-template-columns: 1fr; }
+    .entry.flip .entry-text { order: 0; }
+    .polaroid, .entry.flip .polaroid { max-width: 360px; margin: 0 auto; }
+  }
+
+</style>
+
+<div class="wrap">
+  <header class="hero" style="margin-bottom:1.6rem">
+    <div class="eyebrow mono"><a href="../dream-trips.html" style="color:inherit">&larr; DREAM TRIPS</a> &middot; SURF TRIP IDEAS</div>
+  </header>
+  <h3 class="section">Wildcards</h3>
+  <div class="wildcards">
+    <div class="wild">
+      <h4>West Africa</h4>
+      <p class="mono">NOV&ndash;MAR &middot; 2&ndash;3 WEEKS</p>
+      <p>Dakar &amp; Yoff &rarr; Busua, Ghana. Soft warm-water peaks, almost zero surf tourism &mdash;
+      the strongest crowd filter on the board and the far end of the Lost Track map.</p>
+    </div>
+    <div class="wild">
+      <h4>Fiji, the sandy corner</h4>
+      <p class="mono">NOV&ndash;MAR &middot; 1 WEEK</p>
+      <p>Natadola Beach + the Sigatoka rivermouth &mdash; the South Pacific without the reef risk. Drivable from Nadi.</p>
+    </div>
+    <div class="wild">
+      <h4>Nuqu&iacute;, Colombia</h4>
+      <p class="mono">MAR&ndash;SEP &middot; 1 WEEK</p>
+      <p>Boat-in jungle coast, empty peaks between rivermouths, humpbacks in the lineup Jul&ndash;Aug.</p>
+    </div>
+    <div class="wild">
+      <h4>Sri Lanka, the quiet side</h4>
+      <p class="mono">MAY&ndash;SEP &middot; EAST COAST ONLY</p>
+      <p>The south coast boomed into a beginner-surf boomtown &mdash; benched. The sleepier
+      Arugam Bay side stays on the long list.</p>
+    </div>
+    <div class="wild">
+      <h4>Tahiti's black-sand beachies</h4>
+      <p class="mono">NOV&ndash;APR &middot; ADD-ON WEEK</p>
+      <p>Papenoo and Papara &mdash; real, mellow, sand-bottom. Thin value as a flagship;
+      ride along on someone else's Tahiti trip.</p>
+    </div>
+  </div>
+</div>
+<script>
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function drawSignature(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const period = parseFloat(canvas.dataset.period);
+    const height = parseFloat(canvas.dataset.height);
+    const chop = parseFloat(canvas.dataset.chop);
+    const mid = h * 0.55;
+
+    // Comfort band: the 2-4 ft zone every wave on this board must live inside.
+    const bandTop = mid - h * 0.36, bandBot = mid - h * 0.10;
+    ctx.fillStyle = cssVar("--wax-soft");
+    ctx.fillRect(0, bandTop, w, bandBot - bandTop);
+    ctx.strokeStyle = cssVar("--wax");
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, bandTop); ctx.lineTo(w, bandTop);
+    ctx.moveTo(0, bandBot); ctx.lineTo(w, bandBot); ctx.stroke();
+
+    // Swell line: troughs rest on the band floor, crests rise toward the band
+    // ceiling scaled by data-height; exponent >1 flattens troughs, peaks crests.
+    const amp = (bandBot - bandTop) * height;
+    ctx.strokeStyle = cssVar("--swell");
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x++) {
+      const phase = (1 - Math.cos(2 * Math.PI * x / period)) / 2;
+      const y = bandBot - amp * Math.pow(phase, 1.5)
+        + Math.sin(x * 0.9) * chop * h * 0.3;
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  function drawAll() {
+    document.querySelectorAll(".swellsig").forEach(drawSignature);
+  }
+  drawAll();
+  window.addEventListener("load", drawAll);
+  window.addEventListener("resize", drawAll);
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+  new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>
