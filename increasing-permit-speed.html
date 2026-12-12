@@ -49,14 +49,13 @@
 
   .panel { border:1px solid var(--border); border-radius:8px; padding:20px 22px 16px; background:var(--card); }
 
-  /* section 1: one square per code problem */
-  .race { display:grid; grid-template-columns:200px 1fr; gap:22px 24px; align-items:center; }
+  /* section 1: two numbers */
+  .race { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .race > div { border-top:4px solid var(--dim-fill); padding-top:12px; }
+  .race > div.ai { border-top-color:var(--s1); }
   .who { font-size:15px; font-weight:600; }
-  .big { font-size:52px; font-weight:700; letter-spacing:-1.5px; line-height:1; }
-  .big small { font-size:15px; font-weight:500; letter-spacing:0; color:var(--muted); display:block; margin-top:4px; }
-  .sq { display:grid; grid-template-columns:repeat(24, 1fr); gap:4px; }
-  .sq i { aspect-ratio:1; border-radius:3px; background:var(--dim-fill); }
-  .sq i.y { background:var(--s1); } .sq i.p { background:var(--s1-soft); }
+  .big { font-size:84px; font-weight:700; letter-spacing:-2.5px; line-height:1; margin-top:6px; }
+  .big small { font-size:15px; font-weight:500; letter-spacing:0; color:var(--muted); display:block; margin-top:8px; line-height:1.4; }
   .legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13.5px; color:var(--muted); margin-top:16px; }
   .legend span { display:inline-flex; align-items:center; gap:6px; }
   .sw { width:13px; height:13px; border-radius:3px; display:inline-block; background:var(--dim-fill); }
@@ -121,16 +120,13 @@
   h3.sub { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:17px; font-weight:700; margin:0 0 10px; }
 
   @media (max-width:720px) {
-    .race { grid-template-columns:1fr; gap:8px; }
-    .race .sq { margin-bottom:14px; }
-    .sq { grid-template-columns:repeat(16, 1fr); }
     .flow, .method { grid-template-columns:1fr; gap:22px; }
     .step:not(:last-child)::after { content:none; }
   }
   @media (max-width:640px) {
     .container { padding-block:20px 48px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
     h1 { font-size:29px; } .headline { font-size:23px; } .lede { font-size:17.5px; }
-    .big { font-size:44px; } .tile .v { font-size:40px; }
+    .race { gap:16px; } .big { font-size:60px; letter-spacing:-1.5px; } .tile .v { font-size:40px; }
     .panel { padding:16px 14px 12px; }
   }
   @media (prefers-reduced-motion: reduce) { .tooltip { transition:none; } }
@@ -152,9 +148,8 @@
   <h2 class="headline">The city's reviewers caught <span data-f="p:k.cityShare"></span> of the code problems in six permits. An AI caught <span data-f="p:k.aiShare"></span>.</h2>
   <div class="panel">
     <div class="race" id="race"></div>
-    <div class="legend"><span><i class="sw y"></i>Caught</span><span><i class="sw p"></i>Caught in part</span><span><i class="sw"></i>Missed</span></div>
   </div>
-  <p class="note">Each square is one place where the drawings broke the building or zoning code, found by one reviewer or both: <span data-f="n0:k.V"></span> in all. Both sides read the same first drawings for six home permits. The AI saw only the drawings and the code. Mistakes were rare on both sides: <span data-f="p:k.aiWrongShare"></span> of the AI's comments and <span data-f="p:k.cityWrongShare"></span> of the city's. <b>An AI judge scored the contest. People have not checked it yet</b> (see section 3).<sup data-c="contest"></sup></p>
+  <p class="note">A code problem is a place where the drawings broke the building or zoning code, found by one reviewer or both: <span data-f="n0:k.V"></span> in all. Both sides read the same first drawings for six home permits. The AI saw only the drawings and the code. Mistakes were rare on both sides: <span data-f="p:k.aiWrongShare"></span> of the AI's comments and <span data-f="p:k.cityWrongShare"></span> of the city's. <b>An AI judge scored the contest. People have not checked it yet</b> (see section 3).<sup data-c="contest"></sup></p>
   <details class="tbl"><summary>Details</summary><div class="in">
     <p>The permits were two backyard cottages, a basement apartment, a house split into two homes, and two new houses, all held back from the start so the AI had never seen them or the city's comments. The AI reviewer was Claude Opus 5.5 with Seattle's codes as text and checklists drawn from 11,287 city comments on 369 other permits.<sup data-c="contest,plancomments"></sup></p>
     <p><b>Counting requests for missing information too</b> (a missing form, label or calculation), the AI caught <span data-f="p:k.aiShareAll"></span> of <span data-f="n0:k.A"></span> corrections and the city <span data-f="p:k.cityShareAll"></span>. The AI's weakness is length: it wrote <span data-f="n0:k.aiTot"></span> comments to the city's <span data-f="n0:k.claims"></span>, and the judge rated <span data-f="n0:k.noise"></span> of them minor or could not confirm them. Problems neither side found are not counted, so both scores are high.</p>
@@ -347,11 +342,10 @@ function cite(keys){ return '<sup>'+keys.filter(k=>SRCNUM[k]).map(k=>'<a href="#
   const col = (x,y0,w,h,r) => { r=Math.min(r,h,w/2); return `M${x},${y0} v${-(h-r)} a${r},${r} 0 0 1 ${r},${-r} h${w-2*r} a${r},${r} 0 0 1 ${r},${r} v${h-r} z`; };
   const bar = (x0,y,w,h,r) => { r=Math.min(r,w,h/2); return `M${x0},${y} h${w-r} a${r},${r} 0 0 1 ${r},${r} v${h-2*r} a${r},${r} 0 0 1 ${-r},${r} h${-(w-r)} z`; };
 
-  /* ---------- 1: squares, one per code problem ---------- */
-  const squares = (y,p) => Array.from({length:K.V},(_,i)=>`<i class="${i<y?'y':i<y+p?'p':''}"></i>`).join('');
+  /* ---------- 1: two numbers ---------- */
   document.getElementById('race').innerHTML =
-    `<div><div class="who">AI reviewer</div><div class="big">${fmt.p(K.aiShare)}<small>${K.aiFull} of ${K.V} caught, ${K.aiPart} more in part</small></div></div><div class="sq">${squares(K.aiFull,K.aiPart)}</div>` +
-    `<div><div class="who">City reviewers</div><div class="big">${fmt.p(K.cityShare)}<small>${K.subst} of ${K.V} caught</small></div></div><div class="sq">${squares(K.subst,0)}</div>`;
+    `<div><div class="who">City reviewers</div><div class="big">${fmt.p(K.cityShare)}<small>${K.subst} of ${K.V} code problems caught</small></div></div>` +
+    `<div class="ai"><div class="who">AI reviewer</div><div class="big">${fmt.p(K.aiShare)}<small>${K.aiFull} of ${K.V} caught, ${K.aiPart} more in part</small></div></div>`;
   document.getElementById('t1').innerHTML = '<tr><th>Permit</th><th class="n">Code problems found</th><th class="n">AI caught</th><th class="n">City caught</th><th class="n">AI comments</th><th class="n">AI wrong</th><th class="n">City comments</th><th class="n">City wrong</th></tr>' +
     CONTEST.map(r=>`<tr><td>${r.k} <span class="why">${r.p}</span></td><td class="n">${r.subst+r.aiDesign}</td><td class="n"><b>${r.substFull+r.aiDesign}</b>${r.substHit>r.substFull?` <span class="why">+${r.substHit-r.substFull} in part</span>`:''}</td><td class="n"><b>${r.subst}</b></td><td class="n">${r.aiTot}</td><td class="n">${r.aiWrong}</td><td class="n">${r.claims}</td><td class="n">${r.cityWrong}</td></tr>`).join('') +
     `<tr><td><b>Total</b></td><td class="n"><b>${K.V}</b></td><td class="n"><b>${K.aiFull}</b> <span class="why">+${K.aiPart} in part</span></td><td class="n"><b>${K.subst}</b></td><td class="n">${K.aiTot}</td><td class="n">${K.aiWrong}</td><td class="n">${K.claims}</td><td class="n">${K.cityWrong}</td></tr>` +
