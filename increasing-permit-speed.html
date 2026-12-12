@@ -61,7 +61,7 @@
   .sw { width:13px; height:13px; border-radius:3px; display:inline-block; background:var(--dim-fill); }
   .sw.y { background:var(--s1); } .sw.p { background:var(--s1-soft); } .sw.h { background:var(--s2); }
 
-  /* section 3: three steps and ten squares */
+  /* proposal: projection chart and three steps */
   .flow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
   .step { position:relative; border-top:4px solid var(--s1); padding-top:10px; }
   .step.h { border-top-color:var(--s2); }
@@ -69,10 +69,8 @@
   .step .t { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:19px; font-weight:700; line-height:1.25; margin:2px 0 6px; }
   .step p { font-size:16px; color:var(--muted); line-height:1.5; }
   .step:not(:last-child)::after { content:'→'; position:absolute; right:-24px; top:34px; font-family:-apple-system,sans-serif; font-size:20px; color:var(--light); }
-  .ten { display:grid; grid-template-columns:repeat(10, 1fr); gap:6px; max-width:520px; margin-top:6px; }
-  .ten i { aspect-ratio:1; border-radius:4px; background:var(--s1); }
-  .ten i.h { background:var(--s2); }
   .split { margin-top:26px; padding-top:18px; border-top:1px solid var(--border); }
+  .panel > .lab { font-size:15px; font-weight:600; margin-bottom:6px; }
   .split .lab { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:15px; font-weight:600; margin-bottom:6px; }
 
   /* section 4: four-step method strip */
@@ -97,7 +95,7 @@
   svg.chart .lbl { fill:var(--text); font-size:14px; }
   svg.chart .grid { stroke:var(--grid); stroke-width:1; }
   svg.chart .base { stroke:var(--border); stroke-width:1; }
-  svg.chart .c-hi { fill:var(--s1); } svg.chart .c-dim { fill:var(--dim); } svg.chart .c-soft { fill:var(--s1-soft); }
+  svg.chart .c-proj { fill:var(--s1-soft); stroke:var(--s1); stroke-width:1.5; stroke-dasharray:5 4; } svg.chart .c-hi { fill:var(--s1); } svg.chart .c-dim { fill:var(--dim); } svg.chart .c-soft { fill:var(--s1-soft); }
   svg.chart .brk { stroke:var(--muted); stroke-width:1.2; fill:none; }
   svg.chart .hit { fill:transparent; }
 
@@ -192,30 +190,28 @@
 
 <!-- ============ 4 ============ -->
 <div class="section">
-  <h2 class="headline">Let AI do the first read on both sides of the counter, and let people make the judgment calls.</h2>
+  <h2 class="headline">With AI on both sides of the counter, Seattle's two-year permit wait could fall to <span data-f="mo:r.r2"></span> to <span data-f="mo:r.r3"></span> months.</h2>
   <div class="panel">
-    <div class="flow">
-      <div class="step"><div class="stepn">Builder</div><div class="t">Checks plans with AI before filing</div><p>Uses the same AI and checklists as the city and fixes problems first.</p></div>
-      <div class="step"><div class="stepn">City</div><div class="t">AI writes the first review</div><p>One complete list of corrections, each tied to the code, so nothing new turns up in round three.</p></div>
-      <div class="step h"><div class="stepn">City reviewer</div><div class="t">A person decides and signs</div><p>Rules on every flagged item and signs every permit. The AI never issues a permit.</p></div>
-    </div>
-    <div class="split">
-      <div class="lab">About 1 in 10 items would go to a person for a decision <span class="tag">Estimate</span></div>
-      <div class="ten" aria-label="Nine blue squares and one orange square"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="h"></i></div>
-      <div class="legend"><span><i class="sw y"></i>AI drafts it; the reviewer checks and signs</span><span><i class="sw h"></i>A person decides</span></div>
+    <div class="lab sans">Median days to a construction permit, big Seattle apartment buildings permitted 2023–25 <span class="tag">Projection</span></div>
+    <div class="chart-wrap"><svg class="chart" id="ai" viewBox="0 0 860 260" role="img" aria-label="Columns: today's median wait and the projected wait with two or three review rounds"></svg></div>
+    <div class="flow split">
+      <div class="step"><div class="stepn">1 · Builder</div><div class="t">Checks plans with AI before filing</div><p>Finds and fixes problems before the city sees the plans.</p></div>
+      <div class="step"><div class="stepn">2 · City's AI</div><div class="t">Writes one complete review</div><p>Every correction at once, each tied to the code, with judgment calls flagged for a person.</p></div>
+      <div class="step"><div class="stepn">3 · City reviewer</div><div class="t">Decides and signs</div><p>Rules on the flagged items and signs every permit. The AI never issues one.</p></div>
     </div>
   </div>
-  <p class="note">In the test, the AI marked <span data-f="p:k.lowShare"></span> of its own comments as low confidence, and the judge could not settle <span data-f="p:k.unverShare"></span>. Judgment calls the code leaves to the city, engineered structures and anything the builder disputes would also go to a person. <b>The aim: one round of corrections instead of five.</b> Big Seattle projects permitted in 2026 went through a median of <span data-f="n0:sea.cycles"></span>; the mayor's goal is two.<sup data-c="eo2025,sdcidata"></sup></p>
+  <p class="note"><span data-f="p:r.laterShare"></span> of today's wait comes after the first review, in rounds of corrections: a median of <span data-f="n0:r.rounds"></span> rounds, against the mayor's goal of two. Since 2023, <span data-f="n0:sea.goalMet"></span> of <span data-f="n0:sea.goalOf"></span> big projects met that goal.<sup data-c="sdcidata,eo2025"></sup> AI on both sides is how to reach it: builders file cleaner plans, and the city's first letter is complete, so nothing new turns up in round four. The projection assumes only fewer rounds. Everything else stays as slow as it is today.</p>
+  <p class="note"><b>No special AI product to buy.</b> The test in the first section used an off-the-shelf AI model, given Seattle's published codes and checklists built from the city's own public review comments. The mayor's 2025 order already calls for an AI pre-screening pilot. This could start now.<sup data-c="contest,eo2025"></sup></p>
   <details class="tbl"><summary>Details</summary><div class="in">
-    <p>What goes to a person: anything the AI cannot confirm from the drawings and code; decisions the code leaves to the city (design departures, environmentally critical areas, tree exceptions, alternate methods); engineered structural design; anything the applicant disputes; and a random sample of the rest, to keep measuring accuracy.</p>
-    <p>Why fewer rounds matter: since 2022, Seattle applicants spent a median of about 220 days answering corrections on big projects.<sup data-c="sdcidata"></sup> A 2020 city audit of correction letters found only 29% of correction items were "necessary."<sup data-c="auditor"></sup> In the test, the city raised <span data-f="n0:k.later"></span> problems only in a later round that the AI raised in the first.</p>
-    <p>What does not change: the code, the city's authority, and a person's signature on every permit.</p>
+    <p><b>How the projection works.</b> For each of the <span data-f="n0:r.n"></span> big projects permitted in 2023–25 with a full review record, the city's data gives the days to the first review, the days through all later rounds (city and builder time together), and the days from the end of review to the permit. The projection keeps the first review and the end time as they were and cuts the later rounds in proportion to the number of rounds: a project that took six rounds keeps one-fifth of its later-round time under a two-round permit, two-fifths under three. Today's median for these projects is <span data-f="n0:r.now"></span> days (slightly below the <span data-f="n0:sea.d2325"></span> above, which averages each year's median and includes <span data-f="n0:r.dropped"></span> projects with no review record). A decade ago the wait was <span data-f="n0:sea.d1216"></span> days, so two rounds would bring Seattle back to about where it was.<sup data-c="sdcidata"></sup></p>
+    <p><b>Why it is plausible.</b> In the test, the AI caught <span data-f="p:k.aiShare"></span> of code problems on the first read, and raised <span data-f="n0:k.later"></span> problems in round one that the city raised only in a later round. A 2020 city audit found only 29% of correction items were "necessary."<sup data-c="contest,auditor"></sup></p>
+    <p><b>What is not shown yet.</b> The AI was tested on houses and backyard cottages, not apartment buildings, and no one has measured how many rounds AI review saves. Rounds may not all take equal time. This is a projection of what reaching the city's own goal would be worth, not a measured result.</p>
   </div></details>
 </div>
 
 <!-- ============ 5 ============ -->
 <div class="section">
-  <h2 class="headline">Before the city relies on these numbers, independent plan examiners should check them blind.</h2>
+  <h2 class="headline">Before we publish, independent plan examiners should re-check the AI&rsquo;s results blind.</h2>
   <div class="panel">
     <div class="method">
       <div><b>Pick permits at random</b>About 30 the AI has never seen, apartment buildings included. The list is published first.</div>
@@ -281,7 +277,10 @@ const VERIFY_PERMITS = 30;   /* proposed sample for the human check; planning fi
 const SEA_DAYS = [[2012,47,6125,209],[2013,51,6015,235],[2014,64,6214,241],[2015,77,9304,259],[2016,77,8173,250],
   [2017,83,8437,313],[2018,51,5875,384],[2019,66,8298,418],[2020,52,6115,397],[2021,75,10164,422],[2022,47,6175,605],
   [2023,30,3388,750],[2024,41,3941,707],[2025,26,3527,737],[2026,17,1836,693]];
-const SEA_CYCLES_2026 = 5;                                  /* median review cycles, large projects issued 2026 (research/10) */
+const SEA_GOAL = { met:1, of:93 };                         /* big projects issued 2023-26 with a review record (cycles > 0) that took two or fewer review cycles (research/10, 1g) */
+/* SEA_ROUNDS: one row per big project (20+ homes) permitted 2023-25 with a full review record, from the city's open data (research/10, 1g):
+   [year issued, review cycles, days to first review done, days to all reviews done, days to permit] */
+const SEA_ROUNDS = [[2023,5,68,228,273],[2023,5,79,304,306],[2023,7,76,316,317],[2023,6,134,338,341],[2023,4,55,357,367],[2023,4,78,393,498],[2023,7,122,514,530],[2023,4,58,570,573],[2023,6,99,577,579],[2023,5,121,578,591],[2023,4,96,482,641],[2023,6,91,689,720],[2023,6,158,715,721],[2023,6,115,718,723],[2023,5,117,496,777],[2023,6,172,776,793],[2023,4,98,650,811],[2023,8,88,817,820],[2023,6,186,842,845],[2023,7,130,879,880],[2023,6,136,724,897],[2023,7,50,975,979],[2023,5,90,977,999],[2023,8,49,1001,1059],[2023,9,141,1267,1388],[2024,5,61,182,212],[2024,5,46,220,223],[2024,5,50,225,268],[2024,5,40,249,308],[2024,6,61,321,349],[2024,9,65,371,373],[2024,6,71,391,392],[2024,11,36,257,405],[2024,6,95,390,405],[2024,7,65,420,422],[2024,7,65,434,448],[2024,8,70,477,477],[2024,6,70,479,479],[2024,7,67,501,502],[2024,7,75,530,530],[2024,5,82,532,595],[2024,5,59,616,618],[2024,4,121,631,633],[2024,4,98,685,705],[2024,6,104,698,707],[2024,5,82,686,721],[2024,5,139,777,786],[2024,4,86,747,859],[2024,11,110,904,905],[2024,7,65,917,917],[2024,7,83,916,924],[2024,7,110,1042,1062],[2024,5,173,1118,1119],[2024,6,214,1161,1167],[2024,5,163,1253,1255],[2024,5,147,1280,1286],[2024,6,66,1357,1403],[2024,6,137,1392,1405],[2024,7,132,1778,1778],[2024,9,43,840,2080],[2024,6,94,621,2298],[2025,5,48,236,238],[2025,5,88,328,341],[2025,5,56,314,383],[2025,6,60,393,398],[2025,6,82,428,430],[2025,5,65,565,566],[2025,9,77,687,694],[2025,8,46,812,814],[2025,5,118,997,998],[2025,11,161,1140,1142],[2025,8,158,1478,1489],[2025,11,134,1478,1489],[2025,11,161,711,1684],[2025,5,160,1634,1693],[2025,5,83,513,1718],[2025,9,159,1770,1784],[2025,5,105,2303,2304]];
 const SEA_BPS = [[2023,3806],[2024,4538],[2025,3033]];      /* Census BPS, Seattle homes in 5+ unit buildings */
 const LA = { faster25:12.7, faster25new:23.7 };            /* Gabriel & Kung 2026, p. 11 */
 const TERNER = { approvals:9.8, fees:2.3 };                /* Casey et al. 2022, Fig. 1 */
@@ -322,12 +321,17 @@ function cite(keys){ return '<sup>'+keys.filter(k=>SRCNUM[k]).map(k=>'<a href="#
   K.perPermit = K.sub / CONTEST.length; K.n30 = K.perPermit * VERIFY_PERMITS;
   const d1216 = avg([2012,2013,2014,2015,2016].map(y=>yr(y)[3])), d2325 = avg([2023,2024,2025].map(y=>yr(y)[3]));
   const bpsAvg = avg(SEA_BPS.map(r=>r[1])), extraMonths = (d2325-d1216)/30.44;
+  const med = a => { const b=[...a].sort((x,y)=>x-y), m=b.length>>1; return b.length%2 ? b[m] : (b[m-1]+b[m])/2; };
+  const proj = t => med(SEA_ROUNDS.map(([y,c,f,a,d])=>f + (a-f)*Math.min(1,(t-1)/(c-1)) + (d-a)));
+  const R = { n:SEA_ROUNDS.length, now:med(SEA_ROUNDS.map(r=>r[4])), r2:proj(2), r3:proj(3), rounds:med(SEA_ROUNDS.map(r=>r[1])),
+    laterShare: SEA_ROUNDS.reduce((s,r)=>s+r[3]-r[2],0) / SEA_ROUNDS.reduce((s,r)=>s+r[4],0),
+    dropped: SEA_DAYS.filter(r=>r[0]>=2023&&r[0]<=2025).reduce((s,r)=>s+r[1],0) - SEA_ROUNDS.length };
   const r2325 = SEA_DAYS.filter(r=>r[0]>=2023&&r[0]<=2025), aptsPerBldg = Math.round(r2325.reduce((a,r)=>a+r[2],0)/r2325.reduce((a,r)=>a+r[1],0));
-  const V = { k:K, terner:{ ratio:TERNER.approvals/TERNER.fees },
-    sea:{ d1216, d2325, cycles:SEA_CYCLES_2026, bpsAvg, extraMonths, extraPerApt:extraMonths*MONTH_COST, aptsPerBldg, extraPerBldg:extraMonths*MONTH_COST*aptsPerBldg,
+  const V = { k:K, r:R, terner:{ ratio:TERNER.approvals/TERNER.fees },
+    sea:{ d1216, d2325, goalMet:SEA_GOAL.met, goalOf:SEA_GOAL.of, bpsAvg, extraMonths, extraPerApt:extraMonths*MONTH_COST, aptsPerBldg, extraPerBldg:extraMonths*MONTH_COST*aptsPerBldg,
       homesLo:bpsAvg*LA.faster25/100, homesHi:bpsAvg*LA.faster25new/100 } };
   const get = p => p.split('.').reduce((o,k)=>o[k], V);
-  const fmt = { n0:v=>comma(v), p:v=>Math.round(v*100)+'%', k:v=>'$'+comma(Math.round(v/100)*100), m:v=>'$'+(v/1e6).toFixed(1)+' million', c:v=>comma(Math.round(v/10)*10), h:v=>comma(Math.round(v/10)*10) };
+  const fmt = { n0:v=>comma(v), p:v=>Math.round(v*100)+'%', k:v=>'$'+comma(Math.round(v/100)*100), m:v=>'$'+(v/1e6).toFixed(1)+' million', mo:v=>String(Math.round(v/30.44)), c:v=>comma(Math.round(v/10)*10), h:v=>comma(Math.round(v/10)*10) };
   document.querySelectorAll('[data-f]').forEach(e=>{ const [f,p]=e.getAttribute('data-f').split(':'); e.textContent=fmt[f](get(p)); });
   document.querySelectorAll('sup[data-c]').forEach(e=>{ e.outerHTML = cite(e.getAttribute('data-c').split(',')); });
 
@@ -387,8 +391,24 @@ function cite(keys){ return '<sup>'+keys.filter(k=>SRCNUM[k]).map(k=>'<a href="#
     tx(svg,x(0)+8,rows[1].y+bh/2+5,`${comma(Math.round(lo/10)*10)}–${comma(Math.round(hi/10)*10)}`,{class:'val',style:'fill:#fff'});
     bind(el('rect',{x:L,y:rows[1].y,width:W-L-R,height:bh,class:'hit'},svg),`<b>With approvals a quarter faster</b><br>+${comma(V.sea.homesLo)} (same projects sooner) to +${comma(V.sea.homesHi)} (counting new projects) homes a year`);
   }
+  /* ---------- 4: today vs projected with AI ---------- */
+  function drawAI(){
+    const svg=document.getElementById('ai'); svg.innerHTML=''; const W=fitW(svg), narrow=W<560, H=narrow?240:260, L=44, Rm=6, T=34, B=44, ymax=800;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const y=v=>T+(ymax-v)/ymax*(H-T-B);
+    [0,200,400,600,800].forEach(v=>{ el('line',{x1:L,x2:W-Rm,y1:y(v),y2:y(v),class:v?'grid':'base'},svg); tx(svg,L-8,y(v)+4,comma(v),{'text-anchor':'end',class:'ax'}); });
+    const cols=[{lab:'Today',sub:`${comma(Math.round(R.rounds))} rounds`,v:R.now,c:'c-hi'},{lab:'With AI',sub:'3 rounds',v:R.r3,c:'c-proj'},{lab:'With AI',sub:'2 rounds',v:R.r2,c:'c-proj'}];
+    const slot=(W-L-Rm)/cols.length, bw=Math.min(150,slot*0.55);
+    cols.forEach((k,i)=>{ const cx=L+slot*i+slot/2;
+      el('path',{d:col(cx-bw/2,y(0),bw,y(0)-y(k.v),5),class:k.c},svg);
+      tx(svg,cx,y(k.v)-10,`${comma(Math.round(k.v))} days`,{'text-anchor':'middle',class:'val'});
+      tx(svg,cx,y(0)+19,k.lab,{'text-anchor':'middle',class:'lbl'});
+      tx(svg,cx,y(0)+36,k.sub,{'text-anchor':'middle',class:'ax'});
+      bind(el('rect',{x:cx-slot/2,y:T-30,width:slot,height:H-T-B+30,class:'hit'},svg),`<b>${k.lab}, ${k.sub}</b><br>${comma(Math.round(k.v))} days (about ${Math.round(k.v/30.44)} months)${i?'<br>Projection':''}`);
+    });
+  }
   /* redraw whenever a chart's box changes width (window resize, rotation, zoom) */
-  [['days',drawDays],['homes',drawHomes]].forEach(([id,draw])=>{ let lastW=0;
+  [['days',drawDays],['homes',drawHomes],['ai',drawAI]].forEach(([id,draw])=>{ let lastW=0;
     new ResizeObserver(es=>{ const w=Math.round(es[0].contentRect.width); if (w && w!==lastW){ lastW=w; draw(); } }).observe(document.getElementById(id).parentNode); });
 
   /* ---------- sources ---------- */
