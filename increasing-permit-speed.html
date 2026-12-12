@@ -86,6 +86,8 @@
   .tile .lab { font-size:15px; font-weight:600; margin-bottom:8px; }
   .tile .v { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:48px; font-weight:700; letter-spacing:-1.5px; line-height:1; margin:6px 0 8px; }
   .tile p { font-size:15.5px; color:var(--muted); line-height:1.5; }
+  .pair { display:grid; gap:14px; margin-bottom:12px; } .pair > div { white-space:nowrap; } .pair .sub { white-space:normal; }
+  .pair .v { margin-bottom:6px; } .pair .sub { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:14px; color:var(--muted); line-height:1.35; }
 
   .chart-wrap { overflow:hidden; }
   svg.chart { width:100%; height:auto; display:block; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; }
@@ -228,14 +230,17 @@
       <p>If Seattle builders respond as Los Angeles builders did. A 2026 UCLA study found approvals a quarter faster would have meant 13% to 24% more homes there.<sup data-c="ucla"></sup></p>
     </div>
     <div class="panel tile">
-      <div class="lab">Cost of Seattle's longer wait, per new apartment <span class="tag">Estimate</span></div>
-      <div class="v"><span data-f="k:sea.extraPerApt"></span></div>
-      <p>The wait is <span data-f="n0:sea.extraMonths"></span> months longer than a decade ago, and each month costs about $1,000 per apartment in interest, taxes and other holding costs.<sup data-c="rand"></sup> Builders have to recover it in rents and prices. The bigger cost is buildings never started.</p>
+      <div class="lab">Cost of Seattle's longer wait <span class="tag">Estimate</span></div>
+      <div class="pair">
+        <div><div class="v"><span data-f="m:sea.extraPerBldg"></span></div><div class="sub">for the builder, per building of <span data-f="n0:sea.aptsPerBldg"></span> apartments</div></div>
+        <div><div class="v"><span data-f="k:sea.extraPerApt"></span></div><div class="sub">per apartment, which builders must recover in rents and prices</div></div>
+      </div>
+      <p>The wait is <span data-f="n0:sea.extraMonths"></span> months longer than a decade ago, and each month costs about $1,000 per apartment in interest, taxes and other holding costs.<sup data-c="rand"></sup> The bigger cost is buildings never started.</p>
     </div>
   </div>
   <details class="tbl"><summary>Details</summary><div class="in">
     <p><b>The research.</b> In Los Angeles, approvals 25% faster would have finished 12.7% more homes from 2010 to 2022, and 23.7% more counting projects that faster approvals would encourage (Gabriel and Kung, <i>Journal of Urban Economics</i>, 2026).<sup data-c="ucla"></sup> A Terner Center model found faster approvals add about <span data-f="n0:terner.ratio"></span> times as many homes as cutting city fees by about $2,600 an apartment.<sup data-c="terner22"></sup> Across 44 U.S. metro areas, longer approvals went with 20% to 25% fewer building permits, and builders said unpredictable waits hurt more than fees.<sup data-c="mayer"></sup> Canada's housing agency found approval delay is the land-use rule most closely tied to unaffordable housing.<sup data-c="cmhc"></sup></p>
-    <p><b>The arithmetic.</b> Seattle averaged <span data-f="c:sea.bpsAvg"></span> homes a year permitted in buildings of five or more in 2023–25;<sup data-c="bps"></sup> 12.7% and 23.7% of that is about <span data-f="h:sea.homesLo"></span> and <span data-f="h:sea.homesHi"></span>. Holding cost is RAND's $1.44 per square foot of apartment a month (2019 dollars), about $1,008 for a 700-square-foot apartment,<sup data-c="rand"></sup> times the <span data-f="n0:sea.extraMonths"></span> extra months between the 2012–16 and 2023–25 medians. Los Angeles is a different market, so the homes figure is an illustration, not a forecast.</p>
+    <p><b>The arithmetic.</b> Seattle averaged <span data-f="c:sea.bpsAvg"></span> homes a year permitted in buildings of five or more in 2023–25;<sup data-c="bps"></sup> 12.7% and 23.7% of that is about <span data-f="h:sea.homesLo"></span> and <span data-f="h:sea.homesHi"></span>. Holding cost is RAND's $1.44 per square foot of apartment a month (2019 dollars), about $1,008 for a 700-square-foot apartment,<sup data-c="rand"></sup> times the <span data-f="n0:sea.extraMonths"></span> extra months between the 2012–16 and 2023–25 medians. The building figure multiplies that by <span data-f="n0:sea.aptsPerBldg"></span>, the average size of the new Seattle buildings of 20 or more homes permitted in 2023–25.<sup data-c="sdcidata"></sup> Los Angeles is a different market, so the homes figure is an illustration, not a forecast.</p>
   </div></details>
 </div>
 
@@ -324,11 +329,12 @@ function cite(keys){ return '<sup>'+keys.filter(k=>SRCNUM[k]).map(k=>'<a href="#
   K.perPermit = K.sub / CONTEST.length; K.n30 = K.perPermit * VERIFY_PERMITS;
   const d1216 = avg([2012,2013,2014,2015,2016].map(y=>yr(y)[3])), d2325 = avg([2023,2024,2025].map(y=>yr(y)[3]));
   const bpsAvg = avg(SEA_BPS.map(r=>r[1])), extraMonths = (d2325-d1216)/30.44;
+  const r2325 = SEA_DAYS.filter(r=>r[0]>=2023&&r[0]<=2025), aptsPerBldg = Math.round(r2325.reduce((a,r)=>a+r[2],0)/r2325.reduce((a,r)=>a+r[1],0));
   const V = { k:K, terner:{ ratio:TERNER.approvals/TERNER.fees },
-    sea:{ d1216, d2325, cycles:SEA_CYCLES_2026, bpsAvg, extraMonths, extraPerApt:extraMonths*MONTH_COST,
+    sea:{ d1216, d2325, cycles:SEA_CYCLES_2026, bpsAvg, extraMonths, extraPerApt:extraMonths*MONTH_COST, aptsPerBldg, extraPerBldg:extraMonths*MONTH_COST*aptsPerBldg,
       homesLo:bpsAvg*LA.faster25/100, homesHi:bpsAvg*LA.faster25new/100 } };
   const get = p => p.split('.').reduce((o,k)=>o[k], V);
-  const fmt = { n0:v=>comma(v), p:v=>Math.round(v*100)+'%', k:v=>'$'+comma(Math.round(v/100)*100), c:v=>comma(Math.round(v/10)*10), h:v=>comma(Math.round(v/10)*10) };
+  const fmt = { n0:v=>comma(v), p:v=>Math.round(v*100)+'%', k:v=>'$'+comma(Math.round(v/100)*100), m:v=>'$'+(v/1e6).toFixed(1)+' million', c:v=>comma(Math.round(v/10)*10), h:v=>comma(Math.round(v/10)*10) };
   document.querySelectorAll('[data-f]').forEach(e=>{ const [f,p]=e.getAttribute('data-f').split(':'); e.textContent=fmt[f](get(p)); });
   document.querySelectorAll('sup[data-c]').forEach(e=>{ e.outerHTML = cite(e.getAttribute('data-c').split(',')); });
 
