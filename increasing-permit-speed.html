@@ -71,6 +71,7 @@
   .step:not(:last-child)::after { content:'→'; position:absolute; right:-24px; top:34px; font-family:-apple-system,sans-serif; font-size:20px; color:var(--light); }
   .split { margin-top:26px; padding-top:18px; border-top:1px solid var(--border); }
   .panel > .lab { font-size:15px; font-weight:600; margin-bottom:6px; }
+  .offshelf { margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:18px; font-weight:700; line-height:1.35; }
   .split .lab { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:15px; font-weight:600; margin-bottom:6px; }
 
   /* section 4: four-step method strip */
@@ -146,8 +147,8 @@
   <div class="panel">
     <div class="race" id="race"></div>
   </div>
-  <p class="note">A code problem is a place where the drawings broke the building or zoning code, found by one reviewer or both: <span data-f="n0:k.V"></span> in all. Both sides read the same first drawings for six home permits. The AI saw only the drawings and the code. Mistakes were rare on both sides: <span data-f="p:k.aiWrongShare"></span> of the AI's comments and <span data-f="p:k.cityWrongShare"></span> of the city's. <b>An AI judge scored the contest. People have not checked it yet</b>.<sup data-c="contest"></sup></p>
   <details class="tbl"><summary>Details</summary><div class="in">
+    <p>A code problem is a place where the drawings broke the building or zoning code, found by one reviewer or both: <span data-f="n0:k.V"></span> in all. Both sides read the same first drawings for six home permits. The AI saw only the drawings and the code. Mistakes were rare on both sides: <span data-f="p:k.aiWrongShare"></span> of the AI's comments and <span data-f="p:k.cityWrongShare"></span> of the city's. <b>An AI judge scored the contest. People have not checked it yet</b>.<sup data-c="contest"></sup></p>
     <p>The permits were two backyard cottages, a basement apartment, a house split into two homes, and two new houses, all held back from the start so the AI had never seen them or the city's comments. The AI reviewer was Claude Opus 5.5 with Seattle's codes as text and checklists drawn from 11,287 city comments on 369 other permits.<sup data-c="contest,plancomments"></sup></p>
     <p><b>Counting requests for missing information too</b> (a missing form, label or calculation), the AI caught <span data-f="p:k.aiShareAll"></span> of <span data-f="n0:k.A"></span> corrections and the city <span data-f="p:k.cityShareAll"></span>. The AI's weakness is length: it wrote <span data-f="n0:k.aiTot"></span> comments to the city's <span data-f="n0:k.claims"></span>, and the judge rated <span data-f="n0:k.noise"></span> of them minor or could not confirm them. Problems neither side found are not counted, so both scores are high.</p>
     <table id="t1"></table>
@@ -160,8 +161,8 @@
   <div class="panel">
     <div class="chart-wrap"><svg class="chart" id="days" viewBox="0 0 860 300" role="img" aria-label="Columns of median days to a construction permit in Seattle, 2012 to 2026"></svg></div>
   </div>
-  <p class="note">Median days from a complete application to the construction permit, new buildings of 20 or more homes, by year issued. Earlier steps such as design review come on top. The city's own figure is 672 days for large apartment buildings.<sup data-c="sdcidata,seaperm"></sup></p>
-  <details class="tbl"><summary>Details</summary><div class="in"><table id="t4"></table><p>This project's arithmetic on the city's open permit data; 2026 runs to December 10. Interest rates and fees also slowed building after 2022; no study separates the causes for Seattle.<sup data-c="sdcidata"></sup></p></div></details>
+  <details class="tbl"><summary>Details</summary><div class="in">
+    <p>Median days from a complete application to the construction permit, new buildings of 20 or more homes, by year issued. Earlier steps such as design review come on top. The city's own figure is 672 days for large apartment buildings.<sup data-c="sdcidata,seaperm"></sup></p><table id="t4"></table><p>This project's arithmetic on the city's open permit data; 2026 runs to December 10. Interest rates and fees also slowed building after 2022; no study separates the causes for Seattle.<sup data-c="sdcidata"></sup></p></div></details>
 </div>
 
 <!-- ============ 3 ============ -->
@@ -169,9 +170,8 @@
   <h2 class="headline">Faster permits mean more homes at lower cost. A quarter less waiting could mean up to <span data-f="h:sea.homesHi"></span> more homes a year in Seattle.</h2>
   <div class="tiles">
     <div class="panel tile">
-      <div class="lab">Homes permitted in Seattle apartment buildings a year <span class="tag">Illustration</span></div>
+      <div class="lab">Homes permitted a year in Seattle apartment buildings, now and with approvals a quarter faster <span class="tag">Illustration</span></div>
       <div class="chart-wrap"><svg class="chart" id="homes" viewBox="0 0 420 150" role="img" aria-label="Bar of about 3,790 homes a year now, and 4,270 to 4,690 with a quarter less waiting"></svg></div>
-      <p>If Seattle builders respond as Los Angeles builders did. A 2026 UCLA study found approvals a quarter faster would have meant 13% to 24% more homes there.<sup data-c="ucla"></sup></p>
     </div>
     <div class="panel tile">
       <div class="lab">Cost of Seattle's longer wait <span class="tag">Estimate</span></div>
@@ -179,10 +179,11 @@
         <div><div class="v"><span data-f="m:sea.extraPerBldg"></span></div><div class="sub">for the builder, per building of <span data-f="n0:sea.aptsPerBldg"></span> apartments</div></div>
         <div><div class="v"><span data-f="k:sea.extraPerApt"></span></div><div class="sub">per apartment, which builders must recover in rents and prices</div></div>
       </div>
-      <p>The wait is <span data-f="n0:sea.extraMonths"></span> months longer than a decade ago, and each month costs about $1,000 per apartment in interest, taxes and other holding costs.<sup data-c="rand"></sup> The bigger cost is buildings never started.</p>
     </div>
   </div>
   <details class="tbl"><summary>Details</summary><div class="in">
+    <p>If Seattle builders respond as Los Angeles builders did. A 2026 UCLA study found approvals a quarter faster would have meant 13% to 24% more homes there.<sup data-c="ucla"></sup></p>
+    <p>The wait is <span data-f="n0:sea.extraMonths"></span> months longer than a decade ago, and each month costs about $1,000 per apartment in interest, taxes and other holding costs.<sup data-c="rand"></sup> The bigger cost is buildings never started.</p>
     <p><b>The research.</b> In Los Angeles, approvals 25% faster would have finished 12.7% more homes from 2010 to 2022, and 23.7% more counting projects that faster approvals would encourage (Gabriel and Kung, <i>Journal of Urban Economics</i>, 2026).<sup data-c="ucla"></sup> A Terner Center model found faster approvals add about <span data-f="n0:terner.ratio"></span> times as many homes as cutting city fees by about $2,600 an apartment.<sup data-c="terner22"></sup> Across 44 U.S. metro areas, longer approvals went with 20% to 25% fewer building permits, and builders said unpredictable waits hurt more than fees.<sup data-c="mayer"></sup> Canada's housing agency found approval delay is the land-use rule most closely tied to unaffordable housing.<sup data-c="cmhc"></sup></p>
     <p><b>The arithmetic.</b> Seattle averaged <span data-f="c:sea.bpsAvg"></span> homes a year permitted in buildings of five or more in 2023–25;<sup data-c="bps"></sup> 12.7% and 23.7% of that is about <span data-f="h:sea.homesLo"></span> and <span data-f="h:sea.homesHi"></span>. Holding cost is RAND's $1.44 per square foot of apartment a month (2019 dollars), about $1,008 for a 700-square-foot apartment,<sup data-c="rand"></sup> times the <span data-f="n0:sea.extraMonths"></span> extra months between the 2012–16 and 2023–25 medians. The building figure multiplies that by <span data-f="n0:sea.aptsPerBldg"></span>, the average size of the new Seattle buildings of 20 or more homes permitted in 2023–25.<sup data-c="sdcidata"></sup> Los Angeles is a different market, so the homes figure is an illustration, not a forecast.</p>
   </div></details>
@@ -199,10 +200,11 @@
       <div class="step"><div class="stepn">2 · City's AI</div><div class="t">Writes one complete review</div><p>Every correction at once, each tied to the code, with judgment calls flagged for a person.</p></div>
       <div class="step"><div class="stepn">3 · City reviewer</div><div class="t">Decides and signs</div><p>Rules on the flagged items and signs every permit. The AI never issues one.</p></div>
     </div>
+    <div class="offshelf">No special AI product to buy. The test used off-the-shelf AI, and the city could start today.</div>
   </div>
-  <p class="note"><span data-f="p:r.laterShare"></span> of today's wait comes after the first review, in rounds of corrections: a median of <span data-f="n0:r.rounds"></span> rounds, against the mayor's goal of two. Since 2023, <span data-f="n0:sea.goalMet"></span> of <span data-f="n0:sea.goalOf"></span> big projects met that goal.<sup data-c="sdcidata,eo2025"></sup> AI on both sides is how to reach it: builders file cleaner plans, and the city's first letter is complete, so nothing new turns up in round four. The projection assumes only fewer rounds. Everything else stays as slow as it is today.</p>
-  <p class="note"><b>No special AI product to buy.</b> The test in the first section used an off-the-shelf AI model, given Seattle's published codes and checklists built from the city's own public review comments. The mayor's 2025 order already calls for an AI pre-screening pilot. This could start now.<sup data-c="contest,eo2025"></sup></p>
   <details class="tbl"><summary>Details</summary><div class="in">
+    <p><span data-f="p:r.laterShare"></span> of today's wait comes after the first review, in rounds of corrections: a median of <span data-f="n0:r.rounds"></span> rounds, against the mayor's goal of two. Since 2023, <span data-f="n0:sea.goalMet"></span> of <span data-f="n0:sea.goalOf"></span> big projects met that goal.<sup data-c="sdcidata,eo2025"></sup> AI on both sides is how to reach it: builders file cleaner plans, and the city's first letter is complete, so nothing new turns up in round four. The projection assumes only fewer rounds. Everything else stays as slow as it is today.</p>
+    <p><b>No special AI product to buy.</b> The test in the first section used an off-the-shelf AI model, given Seattle's published codes and checklists built from the city's own public review comments. The mayor's 2025 order already calls for an AI pre-screening pilot. This could start now.<sup data-c="contest,eo2025"></sup></p>
     <p><b>How the projection works.</b> For each of the <span data-f="n0:r.n"></span> big projects permitted in 2023–25 with a full review record, the city's data gives the days to the first review, the days through all later rounds (city and builder time together), and the days from the end of review to the permit. The projection keeps the first review and the end time as they were and cuts the later rounds in proportion to the number of rounds: a project that took six rounds keeps one-fifth of its later-round time under a two-round permit, two-fifths under three. Today's median for these projects is <span data-f="n0:r.now"></span> days (slightly below the <span data-f="n0:sea.d2325"></span> above, which averages each year's median and includes <span data-f="n0:r.dropped"></span> projects with no review record). A decade ago the wait was <span data-f="n0:sea.d1216"></span> days, so two rounds would bring Seattle back to about where it was.<sup data-c="sdcidata"></sup></p>
     <p><b>Why it is plausible.</b> In the test, the AI caught <span data-f="p:k.aiShare"></span> of code problems on the first read, and raised <span data-f="n0:k.later"></span> problems in round one that the city raised only in a later round. A 2020 city audit found only 29% of correction items were "necessary."<sup data-c="contest,auditor"></sup></p>
     <p><b>What is not shown yet.</b> The AI was tested on houses and backyard cottages, not apartment buildings, and no one has measured how many rounds AI review saves. Rounds may not all take equal time. This is a projection of what reaching the city's own goal would be worth, not a measured result.</p>
@@ -220,8 +222,8 @@
       <div><b>Publish everything</b>Every ruling, win or lose. If the AI judge disagrees with the experts, its numbers are withdrawn.</div>
     </div>
   </div>
-  <p class="note">The scoring rules are fixed before anyone looks. Thirty permits would hold about <span data-f="c:k.n30"></span> city corrections, enough to measure each side's catch rate within about 5 points <span class="tag">Estimate</span>.</p>
-  <details class="tbl"><summary>Details: the full method</summary><div class="in"><ol>
+  <details class="tbl"><summary>Details: the full method</summary><div class="in">
+    <p>The scoring rules are fixed before anyone looks. Thirty permits would hold about <span data-f="c:k.n30"></span> city corrections, enough to measure each side's catch rate within about 5 points <span class="tag">Estimate</span>.</p><ol>
     <li><b>Sample.</b> About 30 permits drawn at random from public plan sets the AI has never seen, including apartment buildings, which the first test did not cover. The list is fixed and published before any review.</li>
     <li><b>Examiners.</b> Plans examiners certified by the International Code Council, who work neither for the city nor for this project, paid a flat fee. Two per permit.</li>
     <li><b>Their own review first.</b> Each examiner reviews the drawings before seeing either letter, giving a third benchmark: what an expert with time finds.</li>
@@ -231,17 +233,6 @@
     <li><b>Measures fixed in advance.</b> Share of code problems each side caught; problems each missed; mistaken comments; letter length; time and cost per review.</li>
     <li><b>Publication.</b> Every ruling, the method and the code used.</li>
   </ol><p>The margin is a planning estimate: at the test's rate of about <span data-f="n0:k.perPermit"></span> valid city corrections per permit, allowing for permits that differ.</p></div></details>
-</div>
-
-<!-- ============ LIMITS ============ -->
-<div class="section">
-  <h3 class="sub">What this does not show yet</h3>
-  <ul class="limits">
-    <li>The AI test covered six small permits, not apartment buildings, and an AI scored it.</li>
-    <li>The AI's letters are too long. It needs to drop minor items before builders see them.</li>
-    <li>How much time AI review saves is a goal until a pilot measures it.</li>
-    <li>Interest rates and fees also slowed Seattle's building; permit time is one cause among several.</li>
-  </ul>
 </div>
 
 <div class="section" style="margin-top:40px">
