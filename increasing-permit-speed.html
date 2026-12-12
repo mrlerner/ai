@@ -163,7 +163,7 @@
 <div class="container">
 
 <h1>Faster Seattle permits with AI</h1>
-<p class="lede">An AI read Seattle permit drawings and caught more code problems than the city's reviewers did. Used by builders before they file and by the city when it reviews, it could cut the wait for an apartment building permit from about two years to about <span data-f="mo2:r.ai"></span> months. Faster permits mean more homes.</p>
+<p class="lede">AI review of building permits could cut Seattle's wait for an apartment building permit from about <span data-f="mo:r.now"></span> months to about <span data-f="mo2:r.ai"></span>, saving about <span data-f="m:r.saveBldg"></span> per building, or <span data-f="k:r.saveApt"></span> per apartment.</p>
 
 <!-- ============ 1 ============ -->
 <div class="section">
@@ -236,6 +236,7 @@
     <p><b>Not counted.</b> Builders who check their plans with AI before filing should have fewer fixes and answer faster; the projection gives them no credit for it. Halving the builder's response time would bring the wait to about <span data-f="mo2:r.aiHalf"></span> months.</p>
     <p><b>Why it is plausible.</b> In the test, the AI caught <span data-f="p:k.aiShare"></span> of code problems on the first read, and raised <span data-f="n0:k.later"></span> problems in round one that the city raised only in a later round. A 2020 city audit found only 29% of correction items were "necessary."<sup data-c="contest,auditor"></sup></p>
     <p><b>No special product.</b> The test used an off-the-shelf AI model, given Seattle's published codes and checklists built from the city's own public review comments. Seattle has tested AI only as a builder's pre-check for houses; the last section covers what Seattle and other cities are doing.<sup data-c="contest,civcheck"></sup></p>
+    <p><b>The saving.</b> The <span data-f="n0:r.now"></span> to <span data-f="n0:r.ai"></span> day cut is about <span data-f="n0:r.saveMo"></span> months. At about $1,000 per apartment a month in interest, taxes and other holding costs, that is about <span data-f="k:r.saveApt"></span> per apartment and <span data-f="m:r.saveBldg"></span> for a building of <span data-f="n0:sea.aptsPerBldg"></span> apartments, the 2023–25 average.<sup data-c="rand"></sup> It counts only buildings that get built.</p>
     <p><b>What is not shown yet.</b> The AI was tested on houses and backyard cottages, not apartment buildings, whose plan sets are larger. It did not review structural engineering, which would stay with the city's engineers. Rounds may not all take equal time, and city time may not shrink exactly in proportion to the work. Today's median here is <span data-f="n0:r.now"></span> days, slightly below the <span data-f="n0:sea.d2325"></span> above, which averages each year's median and includes <span data-f="n0:r.dropped"></span> projects with no review record. These are projections, not measured results; a pilot would measure them.</p>
   </div></details>
 </div>
@@ -321,7 +322,7 @@
   </div>
   <details class="tbl"><summary>Details</summary><div class="in">
     <p>A 2026 study from the University of Chicago and Princeton gathered building permit records from 60 U.S. cities and estimated how long the same project would take in each: a 20-home building of average-size apartments, in a typical neighborhood for such buildings. It reports apartment figures for the <span data-f="n0:rank.of"></span> cities with enough apartment permits. The cities were chosen because their records could be collected, not by size; they hold about one in seven Americans. No other source compares apartment permit times across cities on one measure.<sup data-c="dsw"></sup></p>
-    <p>The clock runs from the building permit application to the permit. Earlier steps, such as Seattle's design review, are not counted, and cities differ in how many such steps they have. The study prints these figures only as a chart; the numbers here were read from it and are accurate to a few days. Cities within about a month of each other are effectively tied.</p>
+    <p>The clock runs from the building permit application to the permit. Earlier steps, such as Seattle's design review, are not counted, and cities differ in how many such steps they have. <b>The ranking is this page's, not the study's.</b> The study prints no table of numbers. It shows each city's estimates as bars in a chart, ordered by total time to a finished building. This page read each city's permit-time bar from that chart, accurate to a few days, and ranked the cities by it. In the study's own order, by total time, Seattle is also 35th of 44. Cities within about a month of each other are effectively tied.<sup data-c="dsw"></sup></p>
     <p>These are applications filed in 2015–19, the latest the study reports city by city. Seattle's own data show its wait for buildings of 20 or more homes has roughly doubled since then (<span data-f="n0:sea.d2325"></span> days in 2023–25). The study finds permit times rose across the country too, but not by how much in each city.<sup data-c="dsw,sdcidata"></sup></p>
   </div></details>
 </div>
@@ -501,6 +502,7 @@ function cite(keys){ return '<sup>'+keys.filter(k=>SRCNUM[k]).map(k=>'<a href="#
     dropped: SEA_DAYS.filter(r=>r[0]>=2023&&r[0]<=2025).reduce((s,r)=>s+r[1],0) - SEA_ROUNDS.length };
   const r2325 = SEA_DAYS.filter(r=>r[0]>=2023&&r[0]<=2025), aptsPerBldg = Math.round(r2325.reduce((a,r)=>a+r[2],0)/r2325.reduce((a,r)=>a+r[1],0));
   R.times = R.now / R.ai;
+  R.saveMo = (R.now - R.ai)/30.44; R.saveApt = R.saveMo*MONTH_COST; R.saveBldg = R.saveApt*aptsPerBldg;   // summary: holding cost saved
   const V = { k:K, r:R, seaai:Object.assign({ permitTotal:SEA_AI.sdciTool+SEA_AI.itPermit }, SEA_AI), terner:{ ratio:TERNER.approvals/TERNER.fees },
     sea:{ d1216, d2325, goalMet:SEA_GOAL.met, goalOf:SEA_GOAL.of, bpsAvg, extraMonths, extraPerApt:extraMonths*MONTH_COST, aptsPerBldg, extraPerBldg:extraMonths*MONTH_COST*aptsPerBldg,
       homesLo:bpsAvg*LA.faster25/100, homesHi:bpsAvg*LA.faster25new/100 } };
