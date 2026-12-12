@@ -61,7 +61,7 @@
   .sw { width:13px; height:13px; border-radius:3px; display:inline-block; background:var(--dim-fill); }
   .sw.y { background:var(--s1); } .sw.p { background:var(--s1-soft); } .sw.h { background:var(--s2); }
 
-  /* section 2: three steps and ten squares */
+  /* section 3: three steps and ten squares */
   .flow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
   .step { position:relative; border-top:4px solid var(--s1); padding-top:10px; }
   .step.h { border-top-color:var(--s2); }
@@ -75,7 +75,7 @@
   .split { margin-top:26px; padding-top:18px; border-top:1px solid var(--border); }
   .split .lab { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:15px; font-weight:600; margin-bottom:6px; }
 
-  /* section 3: four-step method strip */
+  /* section 4: four-step method strip */
   .method { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; counter-reset:m; }
   .method div { counter-increment:m; font-size:15.5px; color:var(--muted); line-height:1.5; }
   .method div::before { content:counter(m); display:block; width:30px; height:30px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font:700 15px/30px -apple-system,BlinkMacSystemFont,sans-serif; text-align:center; margin-bottom:8px; }
@@ -149,7 +149,7 @@
   <div class="panel">
     <div class="race" id="race"></div>
   </div>
-  <p class="note">A code problem is a place where the drawings broke the building or zoning code, found by one reviewer or both: <span data-f="n0:k.V"></span> in all. Both sides read the same first drawings for six home permits. The AI saw only the drawings and the code. Mistakes were rare on both sides: <span data-f="p:k.aiWrongShare"></span> of the AI's comments and <span data-f="p:k.cityWrongShare"></span> of the city's. <b>An AI judge scored the contest. People have not checked it yet</b> (see section 3).<sup data-c="contest"></sup></p>
+  <p class="note">A code problem is a place where the drawings broke the building or zoning code, found by one reviewer or both: <span data-f="n0:k.V"></span> in all. Both sides read the same first drawings for six home permits. The AI saw only the drawings and the code. Mistakes were rare on both sides: <span data-f="p:k.aiWrongShare"></span> of the AI's comments and <span data-f="p:k.cityWrongShare"></span> of the city's. <b>An AI judge scored the contest. People have not checked it yet</b> (see section 4).<sup data-c="contest"></sup></p>
   <details class="tbl"><summary>Details</summary><div class="in">
     <p>The permits were two backyard cottages, a basement apartment, a house split into two homes, and two new houses, all held back from the start so the AI had never seen them or the city's comments. The AI reviewer was Claude Opus 5.5 with Seattle's codes as text and checklists drawn from 11,287 city comments on 369 other permits.<sup data-c="contest,plancomments"></sup></p>
     <p><b>Counting requests for missing information too</b> (a missing form, label or calculation), the AI caught <span data-f="p:k.aiShareAll"></span> of <span data-f="n0:k.A"></span> corrections and the city <span data-f="p:k.cityShareAll"></span>. The AI's weakness is length: it wrote <span data-f="n0:k.aiTot"></span> comments to the city's <span data-f="n0:k.claims"></span>, and the judge rated <span data-f="n0:k.noise"></span> of them minor or could not confirm them. Problems neither side found are not counted, so both scores are high.</p>
@@ -159,7 +159,18 @@
 
 <!-- ============ 2 ============ -->
 <div class="section">
-  <span class="snum">2 · The proposal</span>
+  <span class="snum">2 · Seattle's wait</span>
+  <h2 class="headline">A Seattle apartment building now waits <span data-f="n0:sea.d2325"></span> days for its construction permit. A decade ago it was <span data-f="n0:sea.d1216"></span>.</h2>
+  <div class="panel">
+    <div class="chart-wrap"><svg class="chart" id="days" viewBox="0 0 860 300" role="img" aria-label="Columns of median days to a construction permit in Seattle, 2012 to 2026"></svg></div>
+  </div>
+  <p class="note">Median days from a complete application to the construction permit, new buildings of 20 or more homes, by year issued. Earlier steps such as design review come on top. The city's own figure is 672 days for large apartment buildings.<sup data-c="sdcidata,seaperm"></sup></p>
+  <details class="tbl"><summary>Details</summary><div class="in"><table id="t4"></table><p>This project's arithmetic on the city's open permit data; 2026 runs to December 10. Interest rates and fees also slowed building after 2022; no study separates the causes for Seattle.<sup data-c="sdcidata"></sup></p></div></details>
+</div>
+
+<!-- ============ 3 ============ -->
+<div class="section">
+  <span class="snum">3 · The proposal</span>
   <h2 class="headline">Let AI do the first read on both sides of the counter, and let people make the judgment calls.</h2>
   <div class="panel">
     <div class="flow">
@@ -181,9 +192,9 @@
   </div></details>
 </div>
 
-<!-- ============ 3 ============ -->
+<!-- ============ 4 ============ -->
 <div class="section">
-  <span class="snum">3 · Checking the AI</span>
+  <span class="snum">4 · Checking the AI</span>
   <h2 class="headline">Before the city relies on these numbers, independent plan examiners should check them blind.</h2>
   <div class="panel">
     <div class="method">
@@ -204,17 +215,6 @@
     <li><b>Measures fixed in advance.</b> Share of code problems each side caught; problems each missed; mistaken comments; letter length; time and cost per review.</li>
     <li><b>Publication.</b> Every ruling, the method and the code used.</li>
   </ol><p>The margin is a planning estimate: at the test's rate of about <span data-f="n0:k.perPermit"></span> valid city corrections per permit, allowing for permits that differ.</p></div></details>
-</div>
-
-<!-- ============ 4 ============ -->
-<div class="section">
-  <span class="snum">4 · Seattle's wait</span>
-  <h2 class="headline">A Seattle apartment building now waits <span data-f="n0:sea.d2325"></span> days for its construction permit. A decade ago it was <span data-f="n0:sea.d1216"></span>.</h2>
-  <div class="panel">
-    <div class="chart-wrap"><svg class="chart" id="days" viewBox="0 0 860 300" role="img" aria-label="Columns of median days to a construction permit in Seattle, 2012 to 2026"></svg></div>
-  </div>
-  <p class="note">Median days from a complete application to the construction permit, new buildings of 20 or more homes, by year issued. Earlier steps such as design review come on top. The city's own figure is 672 days for large apartment buildings.<sup data-c="sdcidata,seaperm"></sup></p>
-  <details class="tbl"><summary>Details</summary><div class="in"><table id="t4"></table><p>This project's arithmetic on the city's open permit data; 2026 runs to December 10. Interest rates and fees also slowed building after 2022; no study separates the causes for Seattle.<sup data-c="sdcidata"></sup></p></div></details>
 </div>
 
 <!-- ============ 5 ============ -->
