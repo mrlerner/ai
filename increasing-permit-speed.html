@@ -128,6 +128,8 @@
   .sources { font-size:14px; color:var(--muted); }
   .sources ol { padding-left:24px; } .sources li { margin-bottom:5px; line-height:1.5; }
   .sources a { word-break:break-word; }
+  table.rank { max-width:560px; } table.rank tr.us td { background:var(--accent-soft); color:var(--text); font-weight:600; }
+  table.rank tr.gap button { font:inherit; font-size:13px; font-style:italic; color:var(--blue); background:none; border:0; padding:0; cursor:pointer; } table.rank tr.gap button:hover { text-decoration:underline; }
   table.who-tbl td:first-child { min-width:150px; } table.who-tbl tr.us td { background:var(--accent-soft); color:var(--text); }
   @media (max-width:640px) {
     table.who-tbl thead { display:none; }
@@ -309,6 +311,21 @@
   <p class="note">Before the AI's results are treated as final, outside experts should re-check them blind. About 30 permits the AI has never seen, apartment buildings included, would be drawn at random and the list published first. Two certified plans examiners per permit, working for neither the city nor us and paid a flat fee, would review the plans themselves, then rule on every city and AI comment without knowing which is which. Every ruling would be published, and if the experts disagree with the AI judge used here, its figures would be withdrawn.</p>
 </div>
 
+<!-- ============ Appendix ============ -->
+<div class="section" style="margin-top:40px">
+  <h3 class="sub">Appendix: How Seattle ranks</h3>
+  <h2 class="headline">Of <span data-f="n0:rank.of"></span> U.S. cities, Seattle ranks <span data-f="ord:rank.sea"></span> for how fast it permits a standard apartment building: about <span data-f="mo1:rank.seaMo"></span> months, against <span data-f="mo1:rank.fastMo"></span> in the fastest.</h2>
+  <div class="panel">
+    <h3>Months from building permit application to permit, one standard 20-home apartment building, applications filed 2015–19 (1 = fastest)</h3>
+    <div style="overflow-x:auto"><table class="rank" id="trank"></table></div>
+  </div>
+  <details class="tbl"><summary>Details</summary><div class="in">
+    <p>A 2026 study from the University of Chicago and Princeton gathered building permit records from 60 U.S. cities and estimated how long the same project would take in each: a 20-home building of average-size apartments, in a typical neighborhood for such buildings. It reports apartment figures for the <span data-f="n0:rank.of"></span> cities with enough apartment permits. The cities were chosen because their records could be collected, not by size; they hold about one in seven Americans. No other source compares apartment permit times across cities on one measure.<sup data-c="dsw"></sup></p>
+    <p>The clock runs from the building permit application to the permit. Earlier steps, such as Seattle's design review, are not counted, and cities differ in how many such steps they have. The study prints these figures only as a chart; the numbers here were read from it and are accurate to a few days. Cities within about a month of each other are effectively tied.</p>
+    <p>These are applications filed in 2015–19, the latest the study reports city by city. Seattle's own data show its wait for buildings of 20 or more homes has roughly doubled since then (<span data-f="n0:sea.d2325"></span> days in 2023–25). The study finds permit times rose across the country too, but not by how much in each city.<sup data-c="dsw,sdcidata"></sup></p>
+  </div></details>
+</div>
+
 <div class="section" style="margin-top:40px">
   <h3 class="sub">Sources</h3>
   <div class="sources"><ol id="sources"></ol></div>
@@ -357,6 +374,57 @@ const SEA_BPS = [[2023,3806],[2024,4538],[2025,3033]];      /* Census BPS, Seatt
 const LA = { faster25:12.7, faster25new:23.7 };            /* Gabriel & Kung 2026, p. 11 */
 const TERNER = { approvals:9.8, fees:2.3 };                /* Casey et al. 2022, Fig. 1 */
 const MONTH_COST = 1008;                                    /* RAND $1.44 per sq ft per month x 700 sq ft */
+/* Appendix: years from building permit application to issue for one standard 20-home apartment building,
+   applications filed 2015-19, 44 U.S. cities (D'Amico, Soltas and Wang 2026, Figure 1b). Read from the paper's
+   vector chart, accurate to about 4 days; method and checks in research/12. [city, permitting years, total years to finish] */
+const DSW = [
+  ['San Francisco, CA', 1.453, 4.841],
+  ['Miami, FL', 1.869, 4.754],
+  ['New York, NY', 1.388, 4.723],
+  ['Oakland, CA', 1.006, 4.578],
+  ['Los Angeles, CA', 1.509, 4.186],
+  ['Baton Rouge, LA', 1.028, 4.041],
+  ['Boston, MA', 1.649, 3.734],
+  ['Honolulu, HI', 1.322, 3.340],
+  ['Charleston, SC', 1.695, 3.338],
+  ['Seattle, WA', 1.024, 3.332],
+  ['Philadelphia, PA', 0.311, 2.963],
+  ['Durham, NC', 0.344, 2.943],
+  ['Sacramento, CA', 0.998, 2.874],
+  ['Jersey City, NJ', 0.304, 2.752],
+  ['Washington, DC', 0.765, 2.729],
+  ['San Diego, CA', 0.820, 2.719],
+  ['Houston, TX', 0.632, 2.666],
+  ['Spokane, WA', 0.276, 2.660],
+  ['Austin, TX', 0.768, 2.630],
+  ['Tulsa, OK', 0.772, 2.627],
+  ['Portland, OR', 0.898, 2.520],
+  ['Boulder, CO', 0.791, 2.505],
+  ['Denver, CO', 0.583, 2.410],
+  ['Nashville, TN', 0.552, 2.375],
+  ['Phoenix, AZ', 0.639, 2.325],
+  ['Colorado Springs, CO', 0.588, 2.325],
+  ['Cincinnati, OH', 0.467, 2.244],
+  ['Anaheim, CA', 1.043, 2.221],
+  ['Orlando, FL', 0.633, 2.206],
+  ['Cleveland, OH', 0.569, 2.109],
+  ['Tampa, FL', 0.506, 2.054],
+  ['Kansas City, MO', 0.190, 2.048],
+  ['Boise, ID', 0.551, 2.044],
+  ['Atlanta, GA', 0.626, 2.039],
+  ['Louisville, KY', 0.501, 1.998],
+  ['St. Paul, MN', 0.282, 1.967],
+  ['Fort Worth, TX', 0.332, 1.944],
+  ['Jacksonville, FL', 0.405, 1.924],
+  ['Columbus, OH', 0.328, 1.903],
+  ['Sioux Falls, SD', 0.288, 1.886],
+  ['Indianapolis, IN', 0.480, 1.740],
+  ['Reno, NV', 0.175, 1.653],
+  ['Grand Rapids, MI', 0.317, 1.629],
+  ['Raleigh, NC', 0.278, 1.523]
+];
+const DSW_SHOW = { top:5, bottom:5, around:2 };   // fastest, slowest, and cities either side of Seattle
+
 /* DATA-END */
 
 const SOURCES = [
@@ -391,7 +459,8 @@ const SOURCES = [
   ['austinfaq','City of Austin Development Services, "Pre-Check FAQ" (residential).','https://www.austintexas.gov/sites/default/files/files/Development_Services/RES_CityofAustinPre-CheckFAQ.pdf'],
   ['sdcibudget','City of Seattle, 2022 Adopted Budget, Seattle Department of Construction and Inspections (Accela as the city\'s permitting system).','https://seattle.gov/documents/Departments/FinanceDepartment/22adoptedbudget/SDCI.pdf'],
   ['bluebeam','Bluebeam, "City of Seattle Bluebeam implementation," December 2, 2022 (seller\'s account, with SDCI\'s plan review product manager).','https://blog.bluebeam.com/city-of-seattle-bluebeam-implementation/'],
-  ['swiftgov','Smart Cities Dive, Hernando County, Florida, AI zoning review (SwiftGov). Seller\'s figures.','https://www.smartcitiesdive.com/news/ai-florida-county-zoning-review-process/803112/']
+  ['swiftgov','Smart Cities Dive, Hernando County, Florida, AI zoning review (SwiftGov). Seller\'s figures.','https://www.smartcitiesdive.com/news/ai-florida-county-zoning-review-process/803112/'],
+  ['dsw','Leonardo D\'Amico, Evan Soltas and Audrey Wang, "Where Is Housing Slow to Build, And Is It Getting Slower?", University of Chicago and Princeton University, September 2026, Figure 1(b), p. 11. Figures read from the chart (research/12).','https://evansoltas.com/papers/Durations_DSW2026.pdf']
 ];
 const SRCNUM = {}; SOURCES.forEach((s,i)=>SRCNUM[s[0]]=i+1);
 function cite(keys){ return '<sup>'+keys.filter(k=>SRCNUM[k]).map(k=>'<a href="#src-'+SRCNUM[k]+'">['+SRCNUM[k]+']</a>').join(' ')+'</sup>'; }
@@ -438,6 +507,31 @@ function cite(keys){ return '<sup>'+keys.filter(k=>SRCNUM[k]).map(k=>'<a href="#
   const get = p => p.split('.').reduce((o,k)=>o[k], V);
   const fmt = { usd:v=>'$'+comma(Math.round(v)), n0:v=>comma(v), p:v=>Math.round(v*100)+'%', k:v=>'$'+comma(Math.round(v/100)*100), m:v=>'$'+(v/1e6).toFixed(1)+' million', mo:v=>String(Math.round(v/30.44)), mo2:v=>{ const h=Math.round(v/30.44*2)/2; return Math.floor(h)+(h%1?'½':''); }, x:v=>String(Math.round(v)), c:v=>comma(Math.round(v/10)*10), h:v=>comma(Math.round(v/10)*10) };
   { const bars=[...document.querySelectorAll('.bbar i[data-v]')], mx=Math.max(...bars.map(i=>get(i.dataset.v))); bars.forEach(i=>i.style.width=(100*get(i.dataset.v)/mx)+'%'); }
+  /* ---------- appendix: how Seattle ranks ---------- */
+  {
+    const rows = DSW.map(([city,perm,tot])=>({city, mo:perm*12, tot})).sort((a,b)=>a.mo-b.mo);
+    const n = rows.length, si = rows.findIndex(r=>r.city==='Seattle, WA'), sea = rows[si];
+    const fastest = rows[0], slowest = rows[n-1];
+    V.rank = { sea:si+1, of:n, fromSlow:n-si, seaMo:sea.mo, fastMo:fastest.mo, slowMo:slowest.mo,
+      fastCity:fastest.city, slowCity:slowest.city, avgMo:rows.reduce((a,r)=>a+r.mo,0)/n };
+    const show = new Set(), S = DSW_SHOW;
+    rows.forEach((r,i)=>{ if(i<S.top || i>=n-S.bottom || Math.abs(i-si)<=S.around) show.add(i); });
+    for(let i=1;i<n-1;i++) if(!show.has(i) && show.has(i-1) && (show.has(i+1) || show.has(i+2))) show.add(i);   // never hide just one or two cities
+    const head = '<tr><th class="n">Rank</th><th>City</th><th class="n">Months to permit</th></tr>';
+    const tr = (r,i) => `<tr${i===si?' class="us"':''}><td class="n">${i+1}</td><td>${r.city}</td><td class="n">${r.mo.toFixed(1)}</td></tr>`;
+    let html = head, gap = 0;
+    rows.forEach((r,i)=>{
+      if(!show.has(i)){
+        if(i===0 || show.has(i-1)){ let k=i; while(k<n && !show.has(k)) k++; gap++; html += `<tr class="gap"><td></td><td colspan="2"><button type="button" data-gap="${gap}" aria-expanded="false">… ${k-i} more cities, show them</button></td></tr>`; }
+        html += tr(r,i).replace('<tr', `<tr data-in-gap="${gap}" hidden`);
+      } else html += tr(r,i);
+    });
+    const tbl = document.getElementById('trank');
+    tbl.innerHTML = html;
+    tbl.addEventListener('click', ev=>{ const b=ev.target.closest('button[data-gap]'); if(!b) return;
+      tbl.querySelectorAll(`tr[data-in-gap="${b.dataset.gap}"]`).forEach(t=>t.hidden=false); b.closest('tr').remove(); });
+  }
+  Object.assign(fmt, { ord:v=>v+((v%100>=11&&v%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[v%10]||'th')), txt:v=>v, mo1:v=>v.toFixed(0) });
   document.querySelectorAll('[data-f]').forEach(e=>{ const [f,p]=e.getAttribute('data-f').split(':'); e.textContent=fmt[f](get(p)); });
   document.querySelectorAll('sup[data-c]').forEach(e=>{ e.outerHTML = cite(e.getAttribute('data-c').split(',')); });
 
