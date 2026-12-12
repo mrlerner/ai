@@ -139,7 +139,7 @@
 <div class="container">
 
 <h1>Faster Seattle permits with AI</h1>
-<p class="lede">An AI read Seattle permit drawings and caught more code problems than the city's reviewers did. Used by builders before they file and by the city when it reviews, it could cut the wait for an apartment building permit from about two years to <span data-f="mo:r.r2"></span> to <span data-f="mo:r.r3"></span> months. Faster permits mean more homes.</p>
+<p class="lede">An AI read Seattle permit drawings and caught more code problems than the city's reviewers did. Used by builders before they file and by the city when it reviews, it could cut the wait for an apartment building permit from about two years to about <span data-f="mo:r.ai"></span> months. Faster permits mean more homes.</p>
 
 <!-- ============ 1 ============ -->
 <div class="section">
@@ -191,7 +191,7 @@
 
 <!-- ============ 4 ============ -->
 <div class="section">
-  <h2 class="headline">With AI on both sides of the counter, Seattle's two-year permit wait could fall to <span data-f="mo:r.r2"></span> to <span data-f="mo:r.r3"></span> months.</h2>
+  <h2 class="headline">With AI on both sides of the counter, Seattle's two-year permit wait could fall to about <span data-f="mo:r.ai"></span> months.</h2>
   <div class="panel">
     <div class="lab sans">Median days to a construction permit, big Seattle apartment buildings permitted 2023–25 <span class="tag">Projection</span></div>
     <div class="chart-wrap"><svg class="chart" id="ai" viewBox="0 0 860 260" role="img" aria-label="Columns: today's median wait and the projected wait with two or three review rounds"></svg></div>
@@ -203,11 +203,13 @@
     <div class="offshelf">No special AI product to buy. The test used off-the-shelf AI, and the city could start today.</div>
   </div>
   <details class="tbl"><summary>Details</summary><div class="in">
-    <p><span data-f="p:r.laterShare"></span> of today's wait comes after the first review, in rounds of corrections: a median of <span data-f="n0:r.rounds"></span> rounds, against the mayor's goal of two. Since 2023, <span data-f="n0:sea.goalMet"></span> of <span data-f="n0:sea.goalOf"></span> big projects met that goal.<sup data-c="sdcidata,eo2025"></sup> AI on both sides is how to reach it: builders file cleaner plans, and the city's first letter is complete, so nothing new turns up in round four. The projection assumes only fewer rounds. Everything else stays as slow as it is today.</p>
-    <p><b>No special AI product to buy.</b> The test in the first section used an off-the-shelf AI model, given Seattle's published codes and checklists built from the city's own public review comments. The mayor's 2025 order already calls for an AI pre-screening pilot. This could start now.<sup data-c="contest,eo2025"></sup></p>
-    <p><b>How the projection works.</b> For each of the <span data-f="n0:r.n"></span> big projects permitted in 2023–25 with a full review record, the city's data gives the days to the first review, the days through all later rounds (city and builder time together), and the days from the end of review to the permit. The projection keeps the first review and the end time as they were and cuts the later rounds in proportion to the number of rounds: a project that took six rounds keeps one-fifth of its later-round time under a two-round permit, two-fifths under three. Today's median for these projects is <span data-f="n0:r.now"></span> days (slightly below the <span data-f="n0:sea.d2325"></span> above, which averages each year's median and includes <span data-f="n0:r.dropped"></span> projects with no review record). A decade ago the wait was <span data-f="n0:sea.d1216"></span> days, so two rounds would bring Seattle back to about where it was.<sup data-c="sdcidata"></sup></p>
+    <p><span data-f="p:r.laterShare"></span> of today's wait comes after the first review, in rounds of corrections: a median of <span data-f="n0:r.rounds"></span> rounds, against the mayor's goal of two. Since 2023, <span data-f="n0:sea.goalMet"></span> of <span data-f="n0:sea.goalOf"></span> big projects met that goal.<sup data-c="sdcidata,eo2025"></sup></p>
+    <p><b>Fewer rounds.</b> For each of the <span data-f="n0:r.n"></span> big projects permitted in 2023–25 with a full review record, the city's data splits the wait into the first review, the later rounds (city and builder time), and the days from the end of review to the permit. This case keeps the first review and the end as they were and keeps one round's worth of the later time: two rounds in all, the mayor's goal. Nothing else gets faster. Median: <span data-f="n0:r.r2"></span> days, about where Seattle was a decade ago (<span data-f="n0:sea.d1216"></span>).<sup data-c="sdcidata"></sup></p>
+    <p><b>With AI.</b> Same two rounds, but the city's reviewers spend time only on what the AI flags. In the test that was about <span data-f="p:r.flag"></span> of items: comments the AI marked low confidence or the judge could not confirm, plus everything the AI said it could not check, such as structural calculations and records a blind reviewer could not see. The city's time shrinks in the same proportion. Today the first review takes a median of <span data-f="n0:r.first"></span> days and each later city round <span data-f="n0:r.cityRound"></span>; most of that is waiting in line, not reading. The AI's own review took about an hour per permit. The builder's time to fix the plans stays as it is today, a median of <span data-f="n0:r.builderRound"></span> days per round, and is now most of what remains. Median: <span data-f="n0:r.ai"></span> days, about <span data-f="x:r.times"></span> times faster than today.<sup data-c="sdcidata,contest"></sup></p>
+    <p><b>Not counted.</b> Builders who check their plans with AI before filing should have fewer fixes and answer faster; the projection gives them no credit for it. Halving the builder's response time would bring the wait to about <span data-f="mo:r.aiHalf"></span> months.</p>
     <p><b>Why it is plausible.</b> In the test, the AI caught <span data-f="p:k.aiShare"></span> of code problems on the first read, and raised <span data-f="n0:k.later"></span> problems in round one that the city raised only in a later round. A 2020 city audit found only 29% of correction items were "necessary."<sup data-c="contest,auditor"></sup></p>
-    <p><b>What is not shown yet.</b> The AI was tested on houses and backyard cottages, not apartment buildings, and no one has measured how many rounds AI review saves. Rounds may not all take equal time. This is a projection of what reaching the city's own goal would be worth, not a measured result.</p>
+    <p><b>No special product.</b> The test used an off-the-shelf AI model, given Seattle's published codes and checklists built from the city's own public review comments. The mayor's 2025 order already calls for an AI pre-screening pilot.<sup data-c="contest,eo2025"></sup></p>
+    <p><b>What is not shown yet.</b> The AI was tested on houses and backyard cottages, not apartment buildings, whose plan sets are larger. Rounds may not all take equal time, and city time may not shrink exactly in proportion to the work. Today's median here is <span data-f="n0:r.now"></span> days, slightly below the <span data-f="n0:sea.d2325"></span> above, which averages each year's median and includes <span data-f="n0:r.dropped"></span> projects with no review record. These are projections, not measured results; a pilot would measure them.</p>
   </div></details>
 </div>
 
@@ -270,8 +272,9 @@ const SEA_DAYS = [[2012,47,6125,209],[2013,51,6015,235],[2014,64,6214,241],[2015
   [2023,30,3388,750],[2024,41,3941,707],[2025,26,3527,737],[2026,17,1836,693]];
 const SEA_GOAL = { met:1, of:93 };                         /* big projects issued 2023-26 with a review record (cycles > 0) that took two or fewer review cycles (research/10, 1g) */
 /* SEA_ROUNDS: one row per big project (20+ homes) permitted 2023-25 with a full review record, from the city's open data (research/10, 1g):
-   [year issued, review cycles, days to first review done, days to all reviews done, days to permit] */
-const SEA_ROUNDS = [[2023,5,68,228,273],[2023,5,79,304,306],[2023,7,76,316,317],[2023,6,134,338,341],[2023,4,55,357,367],[2023,4,78,393,498],[2023,7,122,514,530],[2023,4,58,570,573],[2023,6,99,577,579],[2023,5,121,578,591],[2023,4,96,482,641],[2023,6,91,689,720],[2023,6,158,715,721],[2023,6,115,718,723],[2023,5,117,496,777],[2023,6,172,776,793],[2023,4,98,650,811],[2023,8,88,817,820],[2023,6,186,842,845],[2023,7,130,879,880],[2023,6,136,724,897],[2023,7,50,975,979],[2023,5,90,977,999],[2023,8,49,1001,1059],[2023,9,141,1267,1388],[2024,5,61,182,212],[2024,5,46,220,223],[2024,5,50,225,268],[2024,5,40,249,308],[2024,6,61,321,349],[2024,9,65,371,373],[2024,6,71,391,392],[2024,11,36,257,405],[2024,6,95,390,405],[2024,7,65,420,422],[2024,7,65,434,448],[2024,8,70,477,477],[2024,6,70,479,479],[2024,7,67,501,502],[2024,7,75,530,530],[2024,5,82,532,595],[2024,5,59,616,618],[2024,4,121,631,633],[2024,4,98,685,705],[2024,6,104,698,707],[2024,5,82,686,721],[2024,5,139,777,786],[2024,4,86,747,859],[2024,11,110,904,905],[2024,7,65,917,917],[2024,7,83,916,924],[2024,7,110,1042,1062],[2024,5,173,1118,1119],[2024,6,214,1161,1167],[2024,5,163,1253,1255],[2024,5,147,1280,1286],[2024,6,66,1357,1403],[2024,6,137,1392,1405],[2024,7,132,1778,1778],[2024,9,43,840,2080],[2024,6,94,621,2298],[2025,5,48,236,238],[2025,5,88,328,341],[2025,5,56,314,383],[2025,6,60,393,398],[2025,6,82,428,430],[2025,5,65,565,566],[2025,9,77,687,694],[2025,8,46,812,814],[2025,5,118,997,998],[2025,11,161,1140,1142],[2025,8,158,1478,1489],[2025,11,134,1478,1489],[2025,11,161,711,1684],[2025,5,160,1634,1693],[2025,5,83,513,1718],[2025,9,159,1770,1784],[2025,5,105,2303,2304]];
+   [year issued, review cycles, days to first review done, days to all reviews done, of those the days in city hands, days to permit] */
+const AI_FLAG = { lowOrUnverified:56, cantCheck:57, comments:354 };  /* contest, fresh test: AI comments marked low confidence or ruled unverified by the judge (56 of 354), plus items the AI listed as could not check (57); research/10, 1g */
+const SEA_ROUNDS = [[2023,5,68,228,164,273],[2023,5,79,304,183,306],[2023,7,76,316,161,317],[2023,6,134,338,291,341],[2023,4,55,357,142,367],[2023,4,78,393,183,498],[2023,7,122,514,328,530],[2023,4,58,570,381,573],[2023,6,99,577,211,579],[2023,5,121,578,227,591],[2023,4,96,482,299,641],[2023,6,91,689,243,720],[2023,6,158,715,416,721],[2023,6,115,718,469,723],[2023,5,117,496,304,777],[2023,6,172,776,440,793],[2023,4,98,650,180,811],[2023,8,88,817,755,820],[2023,6,186,842,335,845],[2023,7,130,879,290,880],[2023,6,136,724,555,897],[2023,7,50,975,326,979],[2023,5,90,977,215,999],[2023,8,49,1001,243,1059],[2023,9,141,1267,753,1388],[2024,5,61,182,141,212],[2024,5,46,220,102,223],[2024,5,50,225,133,268],[2024,5,40,249,118,308],[2024,6,61,321,147,349],[2024,9,65,371,160,373],[2024,6,71,391,192,392],[2024,11,36,257,28,405],[2024,6,95,390,193,405],[2024,7,65,420,183,422],[2024,7,65,434,291,448],[2024,8,70,477,200,477],[2024,6,70,479,189,479],[2024,7,67,501,182,502],[2024,7,75,530,199,530],[2024,5,82,532,196,595],[2024,5,59,616,166,618],[2024,4,121,631,390,633],[2024,4,98,685,205,705],[2024,6,104,698,550,707],[2024,5,82,686,612,721],[2024,5,139,777,649,786],[2024,4,86,747,129,859],[2024,11,110,904,397,905],[2024,7,65,917,217,917],[2024,7,83,916,673,924],[2024,7,110,1042,366,1062],[2024,5,173,1118,1058,1119],[2024,6,214,1161,326,1167],[2024,5,163,1253,325,1255],[2024,5,147,1280,232,1286],[2024,6,66,1357,1055,1403],[2024,6,137,1392,587,1405],[2024,7,132,1778,296,1778],[2024,9,43,840,747,2080],[2024,6,94,621,398,2298],[2025,5,48,236,119,238],[2025,5,88,328,200,341],[2025,5,56,314,108,383],[2025,6,60,393,167,398],[2025,6,82,428,266,430],[2025,5,65,565,172,566],[2025,9,77,687,361,694],[2025,8,46,812,422,814],[2025,5,118,997,262,998],[2025,11,161,1140,687,1142],[2025,8,158,1478,1005,1489],[2025,11,134,1478,1081,1489],[2025,11,161,711,109,1684],[2025,5,160,1634,445,1693],[2025,5,83,513,274,1718],[2025,9,159,1770,492,1784],[2025,5,105,2303,404,2304]];
 const SEA_BPS = [[2023,3806],[2024,4538],[2025,3033]];      /* Census BPS, Seattle homes in 5+ unit buildings */
 const LA = { faster25:12.7, faster25new:23.7 };            /* Gabriel & Kung 2026, p. 11 */
 const TERNER = { approvals:9.8, fees:2.3 };                /* Casey et al. 2022, Fig. 1 */
@@ -313,16 +316,23 @@ function cite(keys){ return '<sup>'+keys.filter(k=>SRCNUM[k]).map(k=>'<a href="#
   const d1216 = avg([2012,2013,2014,2015,2016].map(y=>yr(y)[3])), d2325 = avg([2023,2024,2025].map(y=>yr(y)[3]));
   const bpsAvg = avg(SEA_BPS.map(r=>r[1])), extraMonths = (d2325-d1216)/30.44;
   const med = a => { const b=[...a].sort((x,y)=>x-y), m=b.length>>1; return b.length%2 ? b[m] : (b[m-1]+b[m])/2; };
-  const proj = t => med(SEA_ROUNDS.map(([y,c,f,a,d])=>f + (a-f)*Math.min(1,(t-1)/(c-1)) + (d-a)));
-  const R = { n:SEA_ROUNDS.length, now:med(SEA_ROUNDS.map(r=>r[4])), r2:proj(2), r3:proj(3), rounds:med(SEA_ROUNDS.map(r=>r[1])),
-    laterShare: SEA_ROUNDS.reduce((s,r)=>s+r[3]-r[2],0) / SEA_ROUNDS.reduce((s,r)=>s+r[4],0),
+  const flag = (AI_FLAG.lowOrUnverified + AI_FLAG.cantCheck) / (AI_FLAG.comments + AI_FLAG.cantCheck);
+  /* fewer rounds: keep the first review and the end, keep one later round's worth of time */
+  const two = ([y,c,f,a,cty,d]) => f + (a-f)/(c-1) + (d-a);
+  /* AI speed: same two rounds, but city time shrinks to the share of items a person still handles; builder time unchanged */
+  const ai = ([y,c,f,a,cty,d], b=1) => f*flag + Math.max(0,cty-f)/(c-1)*flag + (a-cty)/(c-1)*b + (d-a);
+  const R = { n:SEA_ROUNDS.length, now:med(SEA_ROUNDS.map(r=>r[5])), r2:med(SEA_ROUNDS.map(two)), ai:med(SEA_ROUNDS.map(r=>ai(r))), aiHalf:med(SEA_ROUNDS.map(r=>ai(r,0.5))), flag,
+    rounds:med(SEA_ROUNDS.map(r=>r[1])), first:med(SEA_ROUNDS.map(r=>r[2])),
+    cityRound:med(SEA_ROUNDS.map(([y,c,f,a,cty])=>Math.max(0,cty-f)/(c-1))), builderRound:med(SEA_ROUNDS.map(([y,c,f,a,cty])=>(a-cty)/(c-1))),
+    laterShare: SEA_ROUNDS.reduce((s,r)=>s+r[3]-r[2],0) / SEA_ROUNDS.reduce((s,r)=>s+r[5],0),
     dropped: SEA_DAYS.filter(r=>r[0]>=2023&&r[0]<=2025).reduce((s,r)=>s+r[1],0) - SEA_ROUNDS.length };
   const r2325 = SEA_DAYS.filter(r=>r[0]>=2023&&r[0]<=2025), aptsPerBldg = Math.round(r2325.reduce((a,r)=>a+r[2],0)/r2325.reduce((a,r)=>a+r[1],0));
+  R.times = R.now / R.ai;
   const V = { k:K, r:R, terner:{ ratio:TERNER.approvals/TERNER.fees },
     sea:{ d1216, d2325, goalMet:SEA_GOAL.met, goalOf:SEA_GOAL.of, bpsAvg, extraMonths, extraPerApt:extraMonths*MONTH_COST, aptsPerBldg, extraPerBldg:extraMonths*MONTH_COST*aptsPerBldg,
       homesLo:bpsAvg*LA.faster25/100, homesHi:bpsAvg*LA.faster25new/100 } };
   const get = p => p.split('.').reduce((o,k)=>o[k], V);
-  const fmt = { n0:v=>comma(v), p:v=>Math.round(v*100)+'%', k:v=>'$'+comma(Math.round(v/100)*100), m:v=>'$'+(v/1e6).toFixed(1)+' million', mo:v=>String(Math.round(v/30.44)), c:v=>comma(Math.round(v/10)*10), h:v=>comma(Math.round(v/10)*10) };
+  const fmt = { n0:v=>comma(v), p:v=>Math.round(v*100)+'%', k:v=>'$'+comma(Math.round(v/100)*100), m:v=>'$'+(v/1e6).toFixed(1)+' million', mo:v=>String(Math.round(v/30.44)), x:v=>String(Math.round(v)), c:v=>comma(Math.round(v/10)*10), h:v=>comma(Math.round(v/10)*10) };
   document.querySelectorAll('[data-f]').forEach(e=>{ const [f,p]=e.getAttribute('data-f').split(':'); e.textContent=fmt[f](get(p)); });
   document.querySelectorAll('sup[data-c]').forEach(e=>{ e.outerHTML = cite(e.getAttribute('data-c').split(',')); });
 
@@ -388,7 +398,7 @@ function cite(keys){ return '<sup>'+keys.filter(k=>SRCNUM[k]).map(k=>'<a href="#
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const y=v=>T+(ymax-v)/ymax*(H-T-B);
     [0,200,400,600,800].forEach(v=>{ el('line',{x1:L,x2:W-Rm,y1:y(v),y2:y(v),class:v?'grid':'base'},svg); tx(svg,L-8,y(v)+4,comma(v),{'text-anchor':'end',class:'ax'}); });
-    const cols=[{lab:'Today',sub:`${comma(Math.round(R.rounds))} rounds`,v:R.now,c:'c-hi'},{lab:'With AI',sub:'3 rounds',v:R.r3,c:'c-proj'},{lab:'With AI',sub:'2 rounds',v:R.r2,c:'c-proj'}];
+    const cols=[{lab:'Today',sub:`${comma(Math.round(R.rounds))} rounds`,v:R.now,c:'c-hi'},{lab:'Fewer rounds',sub:'2 rounds',v:R.r2,c:'c-proj'},{lab:'With AI',sub:narrow?'2 rounds + AI':'2 rounds, AI review',v:R.ai,c:'c-proj'}];
     const slot=(W-L-Rm)/cols.length, bw=Math.min(150,slot*0.55);
     cols.forEach((k,i)=>{ const cx=L+slot*i+slot/2;
       el('path',{d:col(cx-bw/2,y(0),bw,y(0)-y(k.v),5),class:k.c},svg);
