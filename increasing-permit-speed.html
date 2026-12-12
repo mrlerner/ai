@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Faster Seattle permits with AI</title>
+<style>
+  /* Look and structure follow public-places-pledge/site/denver-vs-seattle.html: one finding per section,
+     stated in the headline, one simple graphic, a Details table. Caught = --s1 everywhere; caught in part =
+     --s1 at low opacity; missed = --dim-fill. The one second hue (--s2) marks "a person decides". */
+  :root {
+    color-scheme: light;
+    --bg:#ffffff; --card:#ffffff; --card-alt:#f8f8f6; --border:#e3e2dc; --grid:#ececea;
+    --text:#1a1a1a; --muted:#5f5e5a; --light:#8d8c86;
+    --accent:#6d28a8; --accent-soft:#efe6f8; --blue:#1e5a9e;
+    --amber:#8a6d00; --amber-soft:#fff1c9;
+    --s1:#2a78d6; --s1-soft:#b5d0f2; --s2:#eb6834;
+    --dim:#c9c8c1; --dim-fill:#e9e8e2; --tip-bg:#1a1a1a; --tip-fg:#ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg:#161616; --card:#1c1c1b; --card-alt:#202020; --border:#333331; --grid:#262625;
+      --text:#ececea; --muted:#b3b2ab; --light:#8a8983;
+      --accent:#b48fe8; --accent-soft:#2a1f3a; --blue:#8cb8f0;
+      --amber:#e2c25a; --amber-soft:#382f12;
+      --s1:#3987e5; --s1-soft:#244a78; --s2:#d95926;
+      --dim:#4a4a47; --dim-fill:#2c2c2a; --tip-bg:#f2f2ef; --tip-fg:#161616;
+    }
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:var(--bg); }
+  body { background:var(--bg); color:var(--text); font-family:Georgia,'Times New Roman',serif; line-height:1.7; }
+  .sans, .subtitle, .legend, .note, .tag, .sources, table, details summary, .who, .big, .stepn, .proto, .tile .lab { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; }
+  .container { max-width:900px; margin:0 auto; padding-block:32px 64px; padding-left:max(24px, env(safe-area-inset-left, 0px)); padding-right:max(24px, env(safe-area-inset-right, 0px)); }
+  a { color:var(--blue); }
+
+  h1 { font-size:36px; font-weight:700; letter-spacing:-0.5px; line-height:1.15; margin-bottom:10px; border-bottom:3px double var(--border); padding-bottom:14px; }
+  .subtitle { color:var(--muted); font-size:14px; margin-bottom:6px; }
+  .lede { font-size:19px; line-height:1.55; margin:16px 0 0; max-width:760px; }
+  .section { margin-top:64px; }
+  .headline { font-size:27px; font-weight:700; line-height:1.25; letter-spacing:-0.3px; margin-bottom:18px; max-width:820px; text-wrap:balance; }
+  .snum { display:block; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:13px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--light); margin-bottom:6px; }
+  .note { font-size:14.5px; color:var(--muted); margin-top:12px; line-height:1.55; max-width:780px; }
+  .note b { color:var(--text); font-weight:600; }
+  .proto { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.4px; text-transform:uppercase; background:var(--amber-soft); color:var(--amber); padding:3px 10px; border-radius:10px; margin-bottom:10px; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:10px; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.3px; background:var(--amber-soft); color:var(--amber); vertical-align:2px; }
+  sup a { text-decoration:none; font-size:11px; }
+
+  .panel { border:1px solid var(--border); border-radius:8px; padding:20px 22px 16px; background:var(--card); }
+
+  /* section 1: one square per code problem */
+  .race { display:grid; grid-template-columns:200px 1fr; gap:22px 24px; align-items:center; }
+  .who { font-size:15px; font-weight:600; }
+  .big { font-size:52px; font-weight:700; letter-spacing:-1.5px; line-height:1; }
+  .big small { font-size:15px; font-weight:500; letter-spacing:0; color:var(--muted); display:block; margin-top:4px; }
+  .sq { display:grid; grid-template-columns:repeat(24, 1fr); gap:4px; }
+  .sq i { aspect-ratio:1; border-radius:3px; background:var(--dim-fill); }
+  .sq i.y { background:var(--s1); } .sq i.p { background:var(--s1-soft); }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13.5px; color:var(--muted); margin-top:16px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .sw { width:13px; height:13px; border-radius:3px; display:inline-block; background:var(--dim-fill); }
+  .sw.y { background:var(--s1); } .sw.p { background:var(--s1-soft); } .sw.h { background:var(--s2); }
+
+  /* section 2: three steps and ten squares */
+  .flow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
+  .step { position:relative; border-top:4px solid var(--s1); padding-top:10px; }
+  .step.h { border-top-color:var(--s2); }
+  .stepn { font-size:12.5px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--light); }
+  .step .t { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:19px; font-weight:700; line-height:1.25; margin:2px 0 6px; }
+  .step p { font-size:16px; color:var(--muted); line-height:1.5; }
+  .step:not(:last-child)::after { content:'→'; position:absolute; right:-24px; top:34px; font-family:-apple-system,sans-serif; font-size:20px; color:var(--light); }
+  .ten { display:grid; grid-template-columns:repeat(10, 1fr); gap:6px; max-width:520px; margin-top:6px; }
+  .ten i { aspect-ratio:1; border-radius:4px; background:var(--s1); }
+  .ten i.h { background:var(--s2); }
+  .split { margin-top:26px; padding-top:18px; border-top:1px solid var(--border); }
+  .split .lab { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:15px; font-weight:600; margin-bottom:6px; }
+
+  /* section 3: four-step method strip */
+  .method { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; counter-reset:m; }
+  .method div { counter-increment:m; font-size:15.5px; color:var(--muted); line-height:1.5; }
+  .method div::before { content:counter(m); display:block; width:30px; height:30px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font:700 15px/30px -apple-system,BlinkMacSystemFont,sans-serif; text-align:center; margin-bottom:8px; }
+  .method b { display:block; color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:16px; margin-bottom:2px; }
+
+  /* section 5: two tiles */
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr)); gap:16px; }
+  .tile .lab { font-size:15px; font-weight:600; margin-bottom:8px; }
+  .tile .v { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:48px; font-weight:700; letter-spacing:-1.5px; line-height:1; margin:6px 0 8px; }
+  .tile p { font-size:15.5px; color:var(--muted); line-height:1.5; }
+
+  .chart-wrap { overflow:hidden; }
+  svg.chart { width:100%; height:auto; display:block; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; }
+  svg.chart text { fill:var(--muted); font-size:14px; }
+  svg.chart .ax { fill:var(--light); font-size:13px; }
+  svg.chart .val { fill:var(--text); font-size:15px; font-weight:700; }
+  svg.chart .lbl { fill:var(--text); font-size:14px; }
+  svg.chart .grid { stroke:var(--grid); stroke-width:1; }
+  svg.chart .base { stroke:var(--border); stroke-width:1; }
+  svg.chart .c-hi { fill:var(--s1); } svg.chart .c-dim { fill:var(--dim); } svg.chart .c-soft { fill:var(--s1-soft); }
+  svg.chart .brk { stroke:var(--muted); stroke-width:1.2; fill:none; }
+  svg.chart .hit { fill:transparent; }
+
+  details.tbl { margin-top:12px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; overflow-x:auto; }
+  details.tbl summary { cursor:pointer; font-size:14.5px; color:var(--blue); }
+  details.tbl .in { margin-top:10px; font-size:14.5px; color:var(--muted); line-height:1.55; }
+  details.tbl .in p + p, details.tbl .in p + table, details.tbl .in table + p { margin-top:10px; }
+  details.tbl .in ol { padding-left:20px; } details.tbl .in li { margin-bottom:5px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:6px 9px; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.4px; }
+  td.n, th.n { text-align:right; }
+  .why { color:var(--muted); }
+  .tooltip { position:fixed; pointer-events:none; background:var(--tip-bg); color:var(--tip-fg); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:12.5px; line-height:1.45; padding:8px 10px; border-radius:6px; max-width:280px; opacity:0; transition:opacity .12s; z-index:10; }
+  .tooltip.show { opacity:1; }
+
+  .limits { font-size:16px; color:var(--muted); line-height:1.6; padding-left:20px; max-width:780px; }
+  .limits li { margin-bottom:6px; }
+  .sources { font-size:14px; color:var(--muted); }
+  .sources ol { padding-left:24px; } .sources li { margin-bottom:5px; line-height:1.5; }
+  .sources a { word-break:break-word; }
+  h3.sub { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:17px; font-weight:700; margin:0 0 10px; }
+
+  @media (max-width:720px) {
+    .race { grid-template-columns:1fr; gap:8px; }
+    .race .sq { margin-bottom:14px; }
+    .sq { grid-template-columns:repeat(16, 1fr); }
+    .flow, .method { grid-template-columns:1fr; gap:22px; }
+    .step:not(:last-child)::after { content:none; }
+  }
+  @media (max-width:640px) {
+    .container { padding-block:20px 48px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+    h1 { font-size:29px; } .headline { font-size:23px; } .lede { font-size:17.5px; }
+    .big { font-size:44px; } .tile .v { font-size:40px; }
+    .panel { padding:16px 14px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tooltip { transition:none; } }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="tooltip" id="tip" role="status" aria-live="polite"></div>
+<div class="container">
+
+<span class="proto">First draft · not for publication</span>
+<h1>Faster Seattle permits with AI</h1>
+<div class="subtitle">December 2026. Sources are numbered at the end. More on why faster permits mean more homes and what rules add to the cost of an apartment.</div>
+<p class="lede">An AI read Seattle permit drawings and caught more code problems than the city's reviewers did. Used by builders before they file and by the city when it reviews, it could cut a wait that has tripled in ten years. Faster permits mean more homes.</p>
+
+<!-- ============ 1 ============ -->
+<div class="section">
+  <span class="snum">1 · AI versus the city</span>
+  <h2 class="headline">The city's reviewers caught <span data-f="p:k.cityShare"></span> of the code problems in six permits. An AI caught <span data-f="p:k.aiShare"></span>.</h2>
+  <div class="panel">
+    <div class="race" id="race"></div>
+    <div class="legend"><span><i class="sw y"></i>Caught</span><span><i class="sw p"></i>Caught in part</span><span><i class="sw"></i>Missed</span></div>
+  </div>
+  <p class="note">Each square is one place where the drawings broke the building or zoning code, found by one reviewer or both: <span data-f="n0:k.V"></span> in all. Both sides read the same first drawings for six home permits. The AI saw only the drawings and the code. Mistakes were rare on both sides: <span data-f="p:k.aiWrongShare"></span> of the AI's comments and <span data-f="p:k.cityWrongShare"></span> of the city's. <b>An AI judge scored the contest. People have not checked it yet</b> (see section 3).<sup data-c="contest"></sup></p>
+  <details class="tbl"><summary>Details</summary><div class="in">
+    <p>The permits were two backyard cottages, a basement apartment, a house split into two homes, and two new houses, all held back from the start so the AI had never seen them or the city's comments. The AI reviewer was Claude Opus 5.5 with Seattle's codes as text and checklists drawn from 11,287 city comments on 369 other permits.<sup data-c="contest,plancomments"></sup></p>
+    <p><b>Counting requests for missing information too</b> (a missing form, label or calculation), the AI caught <span data-f="p:k.aiShareAll"></span> of <span data-f="n0:k.A"></span> corrections and the city <span data-f="p:k.cityShareAll"></span>. The AI's weakness is length: it wrote <span data-f="n0:k.aiTot"></span> comments to the city's <span data-f="n0:k.claims"></span>, and the judge rated <span data-f="n0:k.noise"></span> of them minor or could not confirm them. Problems neither side found are not counted, so both scores are high.</p>
+    <table id="t1"></table>
+  </div></details>
+</div>
+
+<!-- ============ 2 ============ -->
+<div class="section">
+  <span class="snum">2 · The proposal</span>
+  <h2 class="headline">Let AI do the first read on both sides of the counter, and let people make the judgment calls.</h2>
+  <div class="panel">
+    <div class="flow">
+      <div class="step"><div class="stepn">Builder</div><div class="t">Checks plans with AI before filing</div><p>Uses the same AI and checklists as the city and fixes problems first.</p></div>
+      <div class="step"><div class="stepn">City</div><div class="t">AI writes the first review</div><p>One complete list of corrections, each tied to the code, so nothing new turns up in round three.</p></div>
+      <div class="step h"><div class="stepn">City reviewer</div><div class="t">A person decides and signs</div><p>Rules on every flagged item and signs every permit. The AI never issues a permit.</p></div>
+    </div>
+    <div class="split">
+      <div class="lab">About 1 in 10 items would go to a person for a decision <span class="tag">Estimate</span></div>
+      <div class="ten" aria-label="Nine blue squares and one orange square"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="h"></i></div>
+      <div class="legend"><span><i class="sw y"></i>AI drafts it; the reviewer checks and signs</span><span><i class="sw h"></i>A person decides</span></div>
+    </div>
+  </div>
+  <p class="note">In the test, the AI marked <span data-f="p:k.lowShare"></span> of its own comments as low confidence, and the judge could not settle <span data-f="p:k.unverShare"></span>. Judgment calls the code leaves to the city, engineered structures and anything the builder disputes would also go to a person. <b>The aim: one round of corrections instead of five.</b> Big Seattle projects permitted in 2026 went through a median of <span data-f="n0:sea.cycles"></span>; the mayor's goal is two.<sup data-c="eo2025,sdcidata"></sup></p>
+  <details class="tbl"><summary>Details</summary><div class="in">
+    <p>What goes to a person: anything the AI cannot confirm from the drawings and code; decisions the code leaves to the city (design departures, environmentally critical areas, tree exceptions, alternate methods); engineered structural design; anything the applicant disputes; and a random sample of the rest, to keep measuring accuracy.</p>
+    <p>Why fewer rounds matter: since 2022, Seattle applicants spent a median of about 220 days answering corrections on big projects.<sup data-c="sdcidata"></sup> A 2020 city audit of correction letters found only 29% of correction items were "necessary."<sup data-c="auditor"></sup> In the test, the city raised <span data-f="n0:k.later"></span> problems only in a later round that the AI raised in the first.</p>
+    <p>What does not change: the code, the city's authority, and a person's signature on every permit.</p>
+  </div></details>
+</div>
+
+<!-- ============ 3 ============ -->
+<div class="section">
+  <span class="snum">3 · Checking the AI</span>
+  <h2 class="headline">Before the city relies on these numbers, independent plan examiners should check them blind.</h2>
+  <div class="panel">
+    <div class="method">
+      <div><b>Pick permits at random</b>About 30 the AI has never seen, apartment buildings included. The list is published first.</div>
+      <div><b>Hire outside experts</b>Two certified plan examiners per permit, from neither the city nor us, paid the same whatever they find.</div>
+      <div><b>Score blind</b>Each reviews the plans, then rules on every city and AI comment without knowing which is which.</div>
+      <div><b>Publish everything</b>Every ruling, win or lose. If the AI judge disagrees with the experts, its numbers are withdrawn.</div>
+    </div>
+  </div>
+  <p class="note">The scoring rules are fixed before anyone looks. Thirty permits would hold about <span data-f="c:k.n30"></span> city corrections, enough to measure each side's catch rate within about 5 points <span class="tag">Estimate</span>.</p>
+  <details class="tbl"><summary>Details: the full method</summary><div class="in"><ol>
+    <li><b>Sample.</b> About 30 permits drawn at random from public plan sets the AI has never seen, including apartment buildings, which the first test did not cover. The list is fixed and published before any review.</li>
+    <li><b>Examiners.</b> Plans examiners certified by the International Code Council, who work neither for the city nor for this project, paid a flat fee. Two per permit.</li>
+    <li><b>Their own review first.</b> Each examiner reviews the drawings before seeing either letter, giving a third benchmark: what an expert with time finds.</li>
+    <li><b>Blind scoring.</b> The city's and the AI's comments are rewritten in one format, shuffled and stripped of their source. Examiners rule on each: real correction, minor, wrong, or can't tell, citing the code section.</li>
+    <li><b>Disagreements.</b> A third, senior examiner settles them. How often the first two agree is published.</li>
+    <li><b>The AI judge is tested.</b> The experts' rulings are compared with the AI judge's. If they match, the AI judge can score larger tests; if not, its figures are withdrawn.</li>
+    <li><b>Measures fixed in advance.</b> Share of code problems each side caught; problems each missed; mistaken comments; letter length; time and cost per review.</li>
+    <li><b>Publication.</b> Every ruling, the method and the code used.</li>
+  </ol><p>The margin is a planning estimate: at the test's rate of about <span data-f="n0:k.perPermit"></span> valid city corrections per permit, allowing for permits that differ.</p></div></details>
+</div>
+
+<!-- ============ 4 ============ -->
+<div class="section">
+  <span class="snum">4 · Seattle's wait</span>
+  <h2 class="headline">A Seattle apartment building now waits <span data-f="n0:sea.d2325"></span> days for its construction permit. A decade ago it was <span data-f="n0:sea.d1216"></span>.</h2>
+  <div class="panel">
+    <div class="chart-wrap"><svg class="chart" id="days" viewBox="0 0 860 300" role="img" aria-label="Columns of median days to a construction permit in Seattle, 2012 to 2026"></svg></div>
+  </div>
+  <p class="note">Median days from a complete application to the construction permit, new buildings of 20 or more homes, by year issued. Earlier steps such as design review come on top. The city's own figure is 672 days for large apartment buildings.<sup data-c="sdcidata,seaperm"></sup></p>
+  <details class="tbl"><summary>Details</summary><div class="in"><table id="t4"></table><p>This project's arithmetic on the city's open permit data; 2026 runs to December 10. Interest rates and fees also slowed building after 2022; no study separates the causes for Seattle.<sup data-c="sdcidata"></sup></p></div></details>
+</div>
+
+<!-- ============ 5 ============ -->
+<div class="section">
+  <span class="snum">5 · What faster permits are worth</span>
+  <h2 class="headline">Faster permits mean more homes at lower cost. A quarter less waiting could mean up to <span data-f="h:sea.homesHi"></span> more homes a year in Seattle.</h2>
+  <div class="tiles">
+    <div class="panel tile">
+      <div class="lab">Homes permitted in Seattle apartment buildings a year <span class="tag">Illustration</span></div>
+      <div class="chart-wrap"><svg class="chart" id="homes" viewBox="0 0 420 150" role="img" aria-label="Bar of about 3,790 homes a year now, and 4,270 to 4,690 with a quarter less waiting"></svg></div>
+      <p>If Seattle builders respond as Los Angeles builders did. A 2026 UCLA study found approvals a quarter faster would have meant 13% to 24% more homes there.<sup data-c="ucla"></sup></p>
+    </div>
+    <div class="panel tile">
+      <div class="lab">Cost of Seattle's longer wait, per new apartment <span class="tag">Estimate</span></div>
+      <div class="v"><span data-f="k:sea.extraPerApt"></span></div>
+      <p>The wait is <span data-f="n0:sea.extraMonths"></span> months longer than a decade ago, and each month costs about $1,000 per apartment in interest, taxes and other holding costs.<sup data-c="rand"></sup> Builders have to recover it in rents and prices. The bigger cost is buildings never started.</p>
+    </div>
+  </div>
+  <details class="tbl"><summary>Details</summary><div class="in">
+    <p><b>The research.</b> In Los Angeles, approvals 25% faster would have finished 12.7% more homes from 2010 to 2022, and 23.7% more counting projects that faster approvals would encourage (Gabriel and Kung, <i>Journal of Urban Economics</i>, 2026).<sup data-c="ucla"></sup> A Terner Center model found faster approvals add about <span data-f="n0:terner.ratio"></span> times as many homes as cutting city fees by about $2,600 an apartment.<sup data-c="terner22"></sup> Across 44 U.S. metro areas, longer approvals went with 20% to 25% fewer building permits, and builders said unpredictable waits hurt more than fees.<sup data-c="mayer"></sup> Canada's housing agency found approval delay is the land-use rule most closely tied to unaffordable housing.<sup data-c="cmhc"></sup></p>
+    <p><b>The arithmetic.</b> Seattle averaged <span data-f="c:sea.bpsAvg"></span> homes a year permitted in buildings of five or more in 2023–25;<sup data-c="bps"></sup> 12.7% and 23.7% of that is about <span data-f="h:sea.homesLo"></span> and <span data-f="h:sea.homesHi"></span>. Holding cost is RAND's $1.44 per square foot of apartment a month (2019 dollars), about $1,008 for a 700-square-foot apartment,<sup data-c="rand"></sup> times the <span data-f="n0:sea.extraMonths"></span> extra months between the 2012–16 and 2023–25 medians. Los Angeles is a different market, so the homes figure is an illustration, not a forecast. </p>
+  </div></details>
+</div>
+
+<!-- ============ LIMITS ============ -->
+<div class="section">
+  <h3 class="sub">What this does not show yet</h3>
+  <ul class="limits">
+    <li>The AI test covered six small permits, not apartment buildings, and an AI scored it.</li>
+    <li>The AI's letters are too long. It needs to drop minor items before builders see them.</li>
+    <li>How much time AI review saves is a goal until a pilot measures it.</li>
+    <li>Interest rates and fees also slowed Seattle's building; permit time is one cause among several.</li>
+  </ul>
+</div>
+
+<div class="section" style="margin-top:40px">
+  <h3 class="sub">Sources</h3>
+  <div class="sources"><ol id="sources"></ol></div>
+</div>
+
+</div>
+
+<script>
+/* DATA-START */
+/* AI vs. city contest, fresh test. From ~/coding/seattle-permits/contest/<permit>/judgement.json, counted with the
+   rules of that project's scoreboard (scripts/build_page.py), which also labels two "caught later" items
+   (7044240 AI-26 design; AI-50 information). Read Dec 11, 2026.
+   subst = city's valid code problems (substantive); substFull / substHit = AI raised fully / fully or partly;
+   aiDesign = code problems the AI found that the city's first round missed; sub = city's valid corrections incl.
+   missing information; full = AI raised fully; aiOnly = AI finds ruled real the city's first round missed;
+   aiTot, aiWrong, low = AI comments, ruled wrong, marked low confidence by the AI; unver, minor = judge could not
+   confirm / true but minor; claims, cityWrong = city comments other than notices, ruled mistaken; later = AI
+   first-round finds the city raised only in a later round. */
+const CONTEST = [
+  {p:'7057116', k:'Backyard cottage (city standard plan)', subst:1,  substFull:1, substHit:1,  aiDesign:10, sub:3,  full:2,  aiOnly:19, aiTot:58, aiWrong:0, low:5, unver:11, minor:17, claims:6,  cityWrong:0, later:0},
+  {p:'7081446', k:'Backyard cottage (city standard plan)', subst:0,  substFull:0, substHit:0,  aiDesign:4,  sub:4,  full:4,  aiOnly:11, aiTot:49, aiWrong:1, low:2, unver:7,  minor:22, claims:6,  cityWrong:0, later:0},
+  {p:'7042976', k:'Basement apartment',                    subst:0,  substFull:0, substHit:0,  aiDesign:1,  sub:3,  full:3,  aiOnly:9,  aiTot:48, aiWrong:2, low:9, unver:3,  minor:32, claims:3,  cityWrong:0, later:0},
+  {p:'7037767', k:'House split into two homes',            subst:3,  substFull:2, substHit:3,  aiDesign:1,  sub:7,  full:6,  aiOnly:14, aiTot:46, aiWrong:0, low:5, unver:2,  minor:22, claims:7,  cityWrong:0, later:0},
+  {p:'7044240', k:'New house',                             subst:4,  substFull:4, substHit:4,  aiDesign:4,  sub:25, full:23, aiOnly:18, aiTot:79, aiWrong:0, low:4, unver:6,  minor:15, claims:27, cityWrong:1, later:3},
+  {p:'7023794', k:'New house and backyard cottage',        subst:16, substFull:8, substHit:14, aiDesign:4,  sub:34, full:22, aiOnly:16, aiTot:74, aiWrong:3, low:2, unver:4,  minor:22, claims:35, cityWrong:0, later:1}
+];
+const VERIFY_PERMITS = 30;   /* proposed sample for the human check; planning figure */
+
+/* Seattle construction permits, new buildings of 20+ homes: [year issued, projects, homes, median days]
+   (SDCI open data, research/10 table 1e; same table as permit-speed.html) */
+const SEA_DAYS = [[2012,47,6125,209],[2013,51,6015,235],[2014,64,6214,241],[2015,77,9304,259],[2016,77,8173,250],
+  [2017,83,8437,313],[2018,51,5875,384],[2019,66,8298,418],[2020,52,6115,397],[2021,75,10164,422],[2022,47,6175,605],
+  [2023,30,3388,750],[2024,41,3941,707],[2025,26,3527,737],[2026,17,1836,693]];
+const SEA_CYCLES_2026 = 5;                                  /* median review cycles, large projects issued 2026 (research/10) */
+const SEA_BPS = [[2023,3806],[2024,4538],[2025,3033]];      /* Census BPS, Seattle homes in 5+ unit buildings */
+const LA = { faster25:12.7, faster25new:23.7 };            /* Gabriel & Kung 2026, p. 11 */
+const TERNER = { approvals:9.8, fees:2.3 };                /* Casey et al. 2022, Fig. 1 */
+const MONTH_COST = 1008;                                    /* RAND $1.44 per sq ft per month x 700 sq ft */
+/* DATA-END */
+
+const SOURCES = [
+  ['contest','AI-versus-city plan review contest, fresh test, December 11, 2026 (permits 7057116, 7081446, 7042976, 7037767, 7044240, 7023794). Blind AI review of the first-round drawings and a separate AI judge, both Claude Opus 5.5, with Seattle\'s codes as text. Scoreboard and judgements in the seattle-permits project. Not yet published or checked by a human examiner.',''],
+  ['plancomments','City of Seattle open data, Plan Comments (dataset e285-aq8h): the city reviewers\' comments, used as the answer key and, for other permits only, to build the AI\'s checklists.','https://data.seattle.gov/Built-Environment/Plan-Comments/e285-aq8h'],
+  ['eo2025','Office of the Mayor, "Mayor Harrell Orders Comprehensive Permitting Reforms," Executive Order 2025-05, June 23, 2025.','https://harrell.seattle.gov/2025/06/23/mayor-harrell-orders-comprehensive-permitting-reforms-to-accelerate-housing-and-small-business-growth/'],
+  ['sdcidata','City of Seattle open data, SDCI Building Permits (dataset 76t5-zqzr), downloaded December 11, 2026. New buildings of 20+ homes grouped by project; days from accepted application to first issue; review cycles. This project\'s arithmetic (research/10).','https://data.seattle.gov/Permitting/Building-Permits/76t5-zqzr'],
+  ['auditor','Seattle Office of City Auditor, "City\'s Construction Permitting Needs More Customer Focus and Consistency," 2023, p. 19.','https://www.seattle.gov/documents/Departments/CityAuditor/auditreports/2023/ConstructionPermittingAudit_final.pdf'],
+  ['seaperm','City of Seattle Innovation and Performance, "Modernizing Seattle\'s Permitting Process" (672-day median for large apartment buildings).','https://www.seattle.gov/innovation-and-performance/our-work/permitting'],
+  ['ucla','Stuart Gabriel and Edward Kung, "Development approval times and new housing supply: Evidence from Los Angeles," <i>Journal of Urban Economics</i> 154 (2026) 103872, p. 11.','https://www.anderson.ucla.edu/sites/default/files/document/2026-05/2026-03wp-rev.pdf'],
+  ['rand','Jason Ward and Luke Schlake, <i>The High Cost of Producing Multifamily Housing in California</i>, RAND, April 2025.','https://www.rand.org/pubs/research_reports/RRA3743-1.html'],
+  ['bps','U.S. Census Bureau, Building Permits Survey, annual place files, West region (Seattle, homes in buildings of 5 or more).','https://www2.census.gov/econ/bps/Place/West%20Region/'],
+  ['terner22','Alexander Casey and others, "Modeling New Housing Supply in Los Angeles," Terner Center, October 2022, Fig. 1.','https://ternercenter.berkeley.edu/wp-content/uploads/2022/10/Dashboard-Brief-Final.pdf'],
+  ['mayer','Christopher Mayer and C. Tsuriel Somerville, "Land Use Regulation and New Construction," <i>Regional Science and Urban Economics</i> 30 (2000); working paper pp. 15–16.','https://realestate.wharton.upenn.edu/wp-content/uploads/2017/03/331.pdf'],
+  ['cmhc','Canada Mortgage and Housing Corporation, "Breaking ground, breaking barriers: land use regulation and housing," 2025, p. 14.','https://assets.cmhc-schl.gc.ca/sf/project/archive/research_6/landuseandregulation_en.pdf']
+];
+const SRCNUM = {}; SOURCES.forEach((s,i)=>SRCNUM[s[0]]=i+1);
+function cite(keys){ return '<sup>'+keys.filter(k=>SRCNUM[k]).map(k=>'<a href="#src-'+SRCNUM[k]+'">['+SRCNUM[k]+']</a>').join(' ')+'</sup>'; }
+
+(function(){
+  const comma = n => Math.round(n).toLocaleString('en-US');
+  const avg = a => a.reduce((s,v)=>s+v,0)/a.length;
+  const sum = f => CONTEST.reduce((s,r)=>s+r[f],0);
+  const yr = y => SEA_DAYS.find(r=>r[0]===y);
+
+  /* ---------- figures ---------- */
+  const K = {}; Object.keys(CONTEST[0]).filter(f=>typeof CONTEST[0][f]==='number').forEach(f=>K[f]=sum(f));
+  K.V = K.subst + K.aiDesign;                     // code problems found by either side
+  K.aiFull = K.substFull + K.aiDesign; K.aiPart = K.substHit - K.substFull;
+  K.aiShare = K.aiFull / K.V; K.cityShare = K.subst / K.V;
+  K.A = K.sub + K.aiOnly; K.aiShareAll = (K.full + K.aiOnly) / K.A; K.cityShareAll = K.sub / K.A;
+  K.aiWrongShare = K.aiWrong / K.aiTot; K.cityWrongShare = K.cityWrong / K.claims;
+  K.lowShare = K.low / K.aiTot; K.unverShare = K.unver / K.aiTot; K.noise = K.minor + K.unver;
+  K.perPermit = K.sub / CONTEST.length; K.n30 = K.perPermit * VERIFY_PERMITS;
+  const d1216 = avg([2012,2013,2014,2015,2016].map(y=>yr(y)[3])), d2325 = avg([2023,2024,2025].map(y=>yr(y)[3]));
+  const bpsAvg = avg(SEA_BPS.map(r=>r[1])), extraMonths = (d2325-d1216)/30.44;
+  const V = { k:K, terner:{ ratio:TERNER.approvals/TERNER.fees },
+    sea:{ d1216, d2325, cycles:SEA_CYCLES_2026, bpsAvg, extraMonths, extraPerApt:extraMonths*MONTH_COST,
+      homesLo:bpsAvg*LA.faster25/100, homesHi:bpsAvg*LA.faster25new/100 } };
+  const get = p => p.split('.').reduce((o,k)=>o[k], V);
+  const fmt = { n0:v=>comma(v), p:v=>Math.round(v*100)+'%', k:v=>'$'+comma(Math.round(v/100)*100), c:v=>comma(Math.round(v/10)*10), h:v=>comma(Math.round(v/10)*10) };
+  document.querySelectorAll('[data-f]').forEach(e=>{ const [f,p]=e.getAttribute('data-f').split(':'); e.textContent=fmt[f](get(p)); });
+  document.querySelectorAll('sup[data-c]').forEach(e=>{ e.outerHTML = cite(e.getAttribute('data-c').split(',')); });
+
+  /* ---------- tooltip ---------- */
+  const tip = document.getElementById('tip');
+  const move = ev => { const w=tip.offsetWidth,h=tip.offsetHeight; let l=ev.clientX+14,t=ev.clientY+14; if(l+w>innerWidth-8) l=ev.clientX-w-14; if(t+h>innerHeight-8) t=ev.clientY-h-14; tip.style.left=Math.max(8,l)+'px'; tip.style.top=Math.max(8,t)+'px'; };
+  function bind(n, html){ n.addEventListener('mouseenter',e=>{tip.innerHTML=html;tip.classList.add('show');move(e);}); n.addEventListener('mousemove',move); n.addEventListener('mouseleave',()=>tip.classList.remove('show')); }
+  const NS='http://www.w3.org/2000/svg';
+  const el = (t,a,p) => { const n=document.createElementNS(NS,t); for (const k in a) n.setAttribute(k,a[k]); if(p) p.appendChild(n); return n; };
+  const tx = (p,x,y,s,a) => { const t=el('text',Object.assign({x,y},a||{}),p); t.textContent=s; return t; };
+  const col = (x,y0,w,h,r) => { r=Math.min(r,h,w/2); return `M${x},${y0} v${-(h-r)} a${r},${r} 0 0 1 ${r},${-r} h${w-2*r} a${r},${r} 0 0 1 ${r},${r} v${h-r} z`; };
+  const bar = (x0,y,w,h,r) => { r=Math.min(r,w,h/2); return `M${x0},${y} h${w-r} a${r},${r} 0 0 1 ${r},${r} v${h-2*r} a${r},${r} 0 0 1 ${-r},${r} h${-(w-r)} z`; };
+
+  /* ---------- 1: squares, one per code problem ---------- */
+  const squares = (y,p) => Array.from({length:K.V},(_,i)=>`<i class="${i<y?'y':i<y+p?'p':''}"></i>`).join('');
+  document.getElementById('race').innerHTML =
+    `<div><div class="who">AI reviewer</div><div class="big">${fmt.p(K.aiShare)}<small>${K.aiFull} of ${K.V} caught, ${K.aiPart} more in part</small></div></div><div class="sq">${squares(K.aiFull,K.aiPart)}</div>` +
+    `<div><div class="who">City reviewers</div><div class="big">${fmt.p(K.cityShare)}<small>${K.subst} of ${K.V} caught</small></div></div><div class="sq">${squares(K.subst,0)}</div>`;
+  document.getElementById('t1').innerHTML = '<tr><th>Permit</th><th class="n">Code problems found</th><th class="n">AI caught</th><th class="n">City caught</th><th class="n">AI comments</th><th class="n">AI wrong</th><th class="n">City comments</th><th class="n">City wrong</th></tr>' +
+    CONTEST.map(r=>`<tr><td>${r.k} <span class="why">${r.p}</span></td><td class="n">${r.subst+r.aiDesign}</td><td class="n"><b>${r.substFull+r.aiDesign}</b>${r.substHit>r.substFull?` <span class="why">+${r.substHit-r.substFull} in part</span>`:''}</td><td class="n"><b>${r.subst}</b></td><td class="n">${r.aiTot}</td><td class="n">${r.aiWrong}</td><td class="n">${r.claims}</td><td class="n">${r.cityWrong}</td></tr>`).join('') +
+    `<tr><td><b>Total</b></td><td class="n"><b>${K.V}</b></td><td class="n"><b>${K.aiFull}</b> <span class="why">+${K.aiPart} in part</span></td><td class="n"><b>${K.subst}</b></td><td class="n">${K.aiTot}</td><td class="n">${K.aiWrong}</td><td class="n">${K.claims}</td><td class="n">${K.cityWrong}</td></tr>` +
+    `<tr><td colspan="8" class="why">On 7081446 a preparation error removed four structural sheets before the AI saw the set; its one comment calling them missing is counted as wrong. Ten of the AI's finds on 7057116 assume the city's standard plan had to meet the 2021 codes, which city guidance supports but which could not be fully confirmed.</td></tr>`;
+
+  /* ---------- 4: columns by year, two periods highlighted (drawn at the box's real width so text stays readable) ---------- */
+  const fitW = svg => Math.max(300, Math.round(svg.parentNode.clientWidth));
+  function drawDays(){
+    const svg=document.getElementById('days'); svg.innerHTML=''; const W=fitW(svg), narrow=W<560, H=narrow?260:300, L=44, R=6, T=56, B=30, ymax=800;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const n=SEA_DAYS.length, slot=(W-L-R)/n, bw=slot*0.62, y=v=>T+(ymax-v)/ymax*(H-T-B);
+    [0,200,400,600,800].forEach(v=>{ el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),class:v?'grid':'base'},svg); tx(svg,L-8,y(v)+4,comma(v),{'text-anchor':'end',class:'ax'}); });
+    const hi = r => (r[0]>=2012&&r[0]<=2016)||(r[0]>=2023&&r[0]<=2025);
+    SEA_DAYS.forEach((r,i)=>{ const cx=L+slot*i+slot/2;
+      el('path',{d:col(cx-bw/2,y(0),bw,y(0)-y(r[3]),4),class:hi(r)?'c-hi':'c-dim'},svg);
+      const show = narrow ? [2012,2016,2020,2025].includes(r[0]) : (i%2===0||r[0]===2025);
+      tx(svg,cx,H-B+18,show?(narrow&&r[0]!==2012?"'"+String(r[0]).slice(2):String(r[0])):'',{'text-anchor':'middle',class:'ax'});
+      const h=el('rect',{x:cx-slot/2,y:T-40,width:slot,height:H-T-B+40,class:'hit'},svg);
+      bind(h,`<b>${r[0]}${r[0]===2026?' (to Dec 10)':''}</b><br>Median ${comma(r[3])} days<br>${r[1]} projects, ${comma(r[2])} homes`); });
+    const bracket=(a,b,lab)=>{ const i0=SEA_DAYS.findIndex(r=>r[0]===a), i1=SEA_DAYS.findIndex(r=>r[0]===b);
+      const x0=L+slot*i0+slot/2-bw/2, x1=L+slot*i1+slot/2+bw/2, top=Math.min(...SEA_DAYS.slice(i0,i1+1).map(r=>y(r[3])))-12;
+      el('path',{d:`M${x0},${top+6} V${top} H${x1} V${top+6}`,class:'brk'},svg); tx(svg,(x0+x1)/2,top-8,lab,{'text-anchor':'middle',class:'val'}); };
+    bracket(2012,2016,narrow?`${comma(d1216)} days`:`2012–16: ${comma(d1216)} days`); bracket(2023,2025,narrow?`${comma(d2325)} days`:`2023–25: ${comma(d2325)} days`);
+    document.getElementById('t4').innerHTML='<tr><th>Year issued</th><th class="n">Projects</th><th class="n">Homes</th><th class="n">Median days</th></tr>'+
+      SEA_DAYS.map(r=>`<tr><td>${r[0]}${r[0]===2026?' (to Dec 10)':''}</td><td class="n">${r[1]}</td><td class="n">${comma(r[2])}</td><td class="n"><b>${comma(r[3])}</b></td></tr>`).join('');
+  }
+
+  /* ---------- 5: homes a year now and with a quarter less waiting ---------- */
+  function drawHomes(){
+    const svg=document.getElementById('homes'); svg.innerHTML=''; const W=fitW(svg), L=64, R=10, bh=30, max=5000, x=v=>L+v/max*(W-L-R);
+    svg.setAttribute('viewBox',`0 0 ${W} 132`);
+    const rows=[{lab:'Now', y:18}, {lab:'Faster', y:84}];
+    tx(svg,L-10,rows[0].y+bh/2+5,'Now',{'text-anchor':'end',class:'lbl'});
+    el('path',{d:bar(x(0),rows[0].y,x(bpsAvg)-x(0),bh,4),class:'c-dim'},svg);
+    tx(svg,x(0)+8,rows[0].y+bh/2+5,comma(Math.round(bpsAvg/10)*10),{class:'val'});
+    const lo=bpsAvg+V.sea.homesLo, hi=bpsAvg+V.sea.homesHi;
+    tx(svg,L-10,rows[1].y+bh/2+5,'Faster',{'text-anchor':'end',class:'lbl'});
+    el('rect',{x:x(0),y:rows[1].y,width:x(lo)-x(0),height:bh,class:'c-hi'},svg);
+    el('path',{d:bar(x(lo)+2,rows[1].y,x(hi)-x(lo)-2,bh,4),class:'c-soft'},svg);
+    tx(svg,x(0)+8,rows[1].y+bh/2+5,`${comma(Math.round(lo/10)*10)}–${comma(Math.round(hi/10)*10)}`,{class:'val',style:'fill:#fff'});
+    bind(el('rect',{x:L,y:rows[1].y,width:W-L-R,height:bh,class:'hit'},svg),`<b>With approvals a quarter faster</b><br>+${comma(V.sea.homesLo)} (same projects sooner) to +${comma(V.sea.homesHi)} (counting new projects) homes a year`);
+  }
+  /* redraw whenever a chart's box changes width (window resize, rotation, zoom) */
+  [['days',drawDays],['homes',drawHomes]].forEach(([id,draw])=>{ let lastW=0;
+    new ResizeObserver(es=>{ const w=Math.round(es[0].contentRect.width); if (w && w!==lastW){ lastW=w; draw(); } }).observe(document.getElementById(id).parentNode); });
+
+  /* ---------- sources ---------- */
+  document.getElementById('sources').innerHTML = SOURCES.map((s,i)=>{ let h=''; try{ h=new URL(s[2]).hostname.replace(/^www\./,''); }catch(e){} return `<li id="src-${i+1}">${s[1]}${s[2]?` <a href="${s[2]}" target="_blank" rel="noopener">${h}</a>`:''}</li>`; }).join('');
+})();
+</script>
+</body>
+</html>
