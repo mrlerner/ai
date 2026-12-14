@@ -124,7 +124,7 @@ async function go(text, magicKey) {
     $("dh").style.display = "block";
     $("legend").style.display = "block";
     rankDesigns();
-    choose(S.design.id, true);
+    choose(bestDesign(), true);
     if (mode === "google") status("Finding a clear view past the trees…");
     await pickHeading();
     if (seq !== loadSeq) return;
@@ -375,6 +375,19 @@ function rankDesigns() {
   renderDesigns();
 }
 function worst(sum) { return sum.fail ? "fail" : sum.warn ? "warn" : "pass"; }
+// Rules that decide whether a design fits at all (the rest are things to check or fix).
+const HARD = ["setbacks", "separation", "coverage", "far", "size", "density", "zone"];
+const hardFails = (r) => r.items.filter((i) => HARD.includes(i.id) && i.status === "fail");
+// Default design for a lot: the largest one that fits. If none fits, the one closest to fitting.
+function bestDesign() {
+  const bySize = DESIGNS.slice().sort((a, b) => b.sf - a.sf);
+  const fit = bySize.find((d) => !hardFails(S.results[d.id]).length);
+  const pick = fit || bySize.slice().sort((a, b) => hardFails(S.results[a.id]).length - hardFails(S.results[b.id]).length || a.sf - b.sf)[0];
+  S.autoPick = pick.id;
+  S.noneFit = !fit;
+  S.tooBig = fit ? bySize.filter((d) => d.sf > fit.sf).map((d) => hardFails(S.results[d.id]).map((i) => i.id)) : [];
+  return pick.id;
+}
 function renderDesigns() {
   const box = $("designs");
   box.innerHTML = "";
@@ -422,12 +435,21 @@ async function sampleSlope() {
 function renderChecks(r, sum) {
   const v = $("verdict");
   const w = worst(sum);
-  const fits = !r.items.some((i) => ["setbacks", "separation", "coverage", "far", "size", "density", "zone"].includes(i.id) && i.status === "fail");
+  const fits = !hardFails(r).length;
   const big = w === "pass" ? `The ${S.design.name} fits.` : fits ? `The ${S.design.name} fits, with ${sum.warn} thing${sum.warn > 1 ? "s" : ""} to check.` : `The ${S.design.name} doesn't fit here yet.`;
   const small = w === "fail" ? `${sum.fail} rule${sum.fail > 1 ? "s" : ""} not met · ${sum.warn} to check · ${sum.pass} met` : `${sum.pass} rules met · ${sum.warn} to check`;
   const lane = r.fastLane.eligible ? "Eligible for the city's pre-approved fast lane" : `Not eligible for the fast lane: ${r.fastLane.reasons.join("; ")}`;
   v.className = w === "pass" ? "pass" : fits ? "warn" : "fail";
-  v.innerHTML = `<div class="big">${big}</div><div class="small">${small}</div><div class="lane">${lane}</div>`;
+  let larger = "";
+  if (S.design.id === S.autoPick && S.noneFit) larger = `<div class="small">None of the seven pre-approved designs fits as placed; this is the closest. Try dragging or rotating it.</div>`;
+  else if (S.design.id === S.autoPick && S.tooBig?.length) {
+    const label = { coverage: "lot coverage", far: "floor area", setbacks: "setbacks", separation: "space from existing buildings", size: "ADU size", density: "unit count", zone: "zone" };
+    const n = {};
+    for (const ids of S.tooBig) for (const id of ids) n[id] = (n[id] || 0) + 1;
+    const why = Object.entries(n).sort((a, b) => b[1] - a[1]).map(([id, k]) => `${label[id] || id}${S.tooBig.length > 1 ? (k === S.tooBig.length ? " (all)" : ` (${k})`) : ""}`);
+    larger = `<div class="small">Largest design that fits. ${S.tooBig.length === 1 ? "The bigger one is" : `The ${S.tooBig.length} bigger ones are`} over the limit on ${why.join(", ")}.</div>`;
+  }
+  v.innerHTML = `<div class="big">${big}</div><div class="small">${small}</div>${larger}<div class="lane">${lane}</div>`;
   v.style.display = "block";
   const icon = { pass: "✓", warn: "!", fail: "✕", info: "i" };
   let html = "", grp = "";
