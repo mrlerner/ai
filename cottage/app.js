@@ -120,7 +120,6 @@ async function go(text, magicKey) {
     drawLot();
     showLotFacts();
     $("controls").style.display = "flex";
-    $("draghint").style.display = "block";
     $("dh").style.display = "block";
     $("legend").style.display = "block";
     rankDesigns();
