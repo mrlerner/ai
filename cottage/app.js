@@ -1,6 +1,6 @@
 import * as G from "./geom.js";
 import { suggest, geocode, fetchLot, elevations } from "./lot.js";
-import { analyzeLot, autoPlace, check, summarize } from "./rules.js?v=6";
+import { analyzeLot, autoPlace, check, summarize } from "./rules.js?v=7";
 import { DESIGNS, byId } from "./designs.js";
 
 G.setClipper(window.polygonClipping);
@@ -436,12 +436,15 @@ function renderChecks(r, sum) {
   const fits = !hardFails(r).length;
   const big = w === "pass" ? `The ${S.design.name} fits.` : fits ? `The ${S.design.name} fits, with ${sum.warn} thing${sum.warn > 1 ? "s" : ""} to check.` : `The ${S.design.name} doesn't fit here yet.`;
   const small = w === "fail" ? `${sum.fail} rule${sum.fail > 1 ? "s" : ""} not met · ${sum.warn} to check · ${sum.pass} met` : `${sum.pass} rules met · ${sum.warn} to check`;
-  const rs = r.fastLane.reasons;
-  const lane = r.fastLane.eligible ? "Should qualify for the city's quicker permit review for pre-approved designs."
-    : `Won't get the city's quicker permit review for pre-approved designs, because ${rs.length > 1 ? rs.slice(0, -1).join(", ") + " and " + rs[rs.length - 1] : rs[0] || "this design isn't pre-approved"}.`;
+  const rs = r.fastLane.reasons, est = r.fastLane.estimate;
+  const list = (a) => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0] || "";
+  let lane = `<b>Permit time: about ${est.med} days.</b> `;
+  if (est.kind === "quick") lane += `Ready-made designs on lots like this got their permits in ${est.lo} to ${est.hi} days (the middle half of ${est.n} permits, 2022–24).`;
+  else lane += `This lot needs the city's full review, because ${list(rs) || "this design isn't pre-approved"}. Similar permits took ${est.lo} to ${est.hi} days (middle half, 2022–24)${r.fastLane.shoreline ? ", plus a shoreline review" : ""}; on a simpler lot this design would take about 55.`;
+  if (!fits) lane = `Once it fits: ${lane.replace(/^<b>Permit time: /, "<b>")}`;
   v.className = w === "pass" ? "pass" : fits ? "warn" : "fail";
   let larger = "";
-  if (S.design.id === S.autoPick && S.noneFit) larger = `<div class="small">None of the seven pre-approved designs fits as placed; this is the closest. Try dragging or rotating it.</div>`;
+  if (S.design.id === S.autoPick && S.noneFit) larger = `<div class="small">None of the seven ready-made designs fits as placed; this is the closest. Try dragging or rotating it.</div>`;
   else if (S.design.id === S.autoPick && S.tooBig?.length) {
     const label = { coverage: "lot coverage", far: "floor area", setbacks: "setbacks", separation: "space from existing buildings", size: "ADU size", density: "unit count", zone: "zone" };
     const n = {};

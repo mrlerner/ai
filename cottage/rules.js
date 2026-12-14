@@ -421,11 +421,16 @@ export function check(lot, design, place) {
   const perim = fp.reduce((s2, p, i) => s2 + Math.hypot(fp[(i + 1) % fp.length][0] - p[0], fp[(i + 1) % fp.length][1] - p[1]), 0);
   const disturb = covNew + perim * 2;
   const reasons = [];
-  if (fam !== "NR") reasons.push("the lot is zoned for apartments and townhouses, not single houses");
-  if (ecaHits.length) reasons.push(`the city maps part of the lot as sensitive ground (${ecaHits.map((e) => e.name.toLowerCase()).join(", ")})`);
+  if (fam !== "NR") reasons.push("it is zoned for apartments and townhouses, not single houses");
+  if (ecaHits.length) reasons.push(`the city maps part of it as sensitive ground (${ecaHits.map((e) => e.name.toLowerCase()).join(", ")})`);
   if (disturb > 750) reasons.push(`building it would likely dig up more than 750 sq ft of ground (about ${f0(disturb)})`);
   if (lot.zoning.shoreline) reasons.push("it is within 200 feet of the shoreline");
-  const fastLane = { eligible: reasons.length === 0 && design.preapproved, reasons };
+  const fastLane = { eligible: reasons.length === 0 && design.preapproved, reasons, eca: ecaHits.length > 0, shoreline: !!lot.zoning.shoreline };
+  // Permit time, from the city's records of backyard cottage permits applied for in 2022-24 (application to
+  // issue; tools/permit_times in backtest/permit_times.json): median and middle half.
+  fastLane.estimate = fastLane.eligible ? { med: 55, lo: 33, hi: 78, n: 174, kind: "quick" }
+    : fastLane.eca ? { med: 163, lo: 100, hi: 208, n: 49, kind: "eca" }
+    : { med: 147, lo: 86, hi: 215, n: 1085, kind: "full" };
 
   // 14. Things the city will check that this tool can't
   add({ id: "drain", group: "Also reviewed", status: "info", title: "Drainage and side sewer", detail: "The city checks on-site stormwater controls for the new roof and paving, and the side sewer connection.", cite: "SMC 22.805" });
