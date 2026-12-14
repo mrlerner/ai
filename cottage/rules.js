@@ -292,7 +292,7 @@ export function check(lot, design, place) {
 
   // 1. Zone
   if (fam === "NR") add({ id: "zone", group: "Zoning", status: "pass", title: `Zone ${z}: Neighborhood Residential`, detail: "Backyard cottages are allowed; up to two ADUs per lot.", cite: "SMC 23.42.022.A, C" });
-  else if (fam === "LR") add({ id: "zone", group: "Zoning", status: "warn", title: `Zone ${z}: Lowrise multifamily`, detail: "ADUs are allowed, but the city's fast lane for pre-approved cottages covers NR zones only. Lowrise setbacks, FAR and height apply.", cite: "SMC 23.42.022.A; 23.45" });
+  else if (fam === "LR") add({ id: "zone", group: "Zoning", status: "warn", title: `Zone ${z}: Lowrise multifamily`, detail: "ADUs are allowed, but the city's quicker permit review for pre-approved cottages covers house zones only. Lowrise setbacks, FAR and height apply.", cite: "SMC 23.42.022.A; 23.45" });
   else if (fam === "INDUSTRIAL") add({ id: "zone", group: "Zoning", status: "fail", title: `Zone ${z}: industrial`, detail: "Housing is generally not allowed in industrial zones, so an ADU is not.", cite: "SMC 23.42.022.A" });
   else add({ id: "zone", group: "Zoning", status: "warn", title: `Zone ${z}: not modeled`, detail: "ADUs are allowed wherever housing is, but this tool only models NR and Lowrise rules. Checks below use rough defaults.", cite: "SMC 23.42.022.A" });
 
@@ -408,7 +408,7 @@ export function check(lot, design, place) {
   }
 
   // 11. Critical areas
-  if (ecaHits.length) add({ id: "eca", group: "Site", status: "warn", title: `Critical area: ${ecaHits.map((e) => e.name).join(", ")}`, detail: "The lot touches a mapped environmentally critical area. Expect extra review (and a geotechnical report for slopes or liquefaction). The pre-approved fast lane excludes ECA lots.", cite: "SMC 25.09" });
+  if (ecaHits.length) add({ id: "eca", group: "Site", status: "warn", title: `Critical area: ${ecaHits.map((e) => e.name).join(", ")}`, detail: "The lot touches a mapped environmentally critical area. Expect extra review (and a geotechnical report for slopes or liquefaction). Lots like this don't get the city's quicker permit review for pre-approved designs.", cite: "SMC 25.09" });
   else if (ecaUnknown.length) add({ id: "eca", group: "Site", status: "warn", title: "Critical areas: could not check", detail: `No answer from: ${ecaUnknown.map((e) => e.name).join(", ")}.`, cite: "SMC 25.09" });
   else add({ id: "eca", group: "Site", status: "pass", title: "No mapped critical areas", detail: "Checked slopes, landslides, liquefaction, flood, wetland, riparian, peat, habitat and old landfills.", cite: "SMC 25.09" });
 
@@ -421,10 +421,10 @@ export function check(lot, design, place) {
   const perim = fp.reduce((s2, p, i) => s2 + Math.hypot(fp[(i + 1) % fp.length][0] - p[0], fp[(i + 1) % fp.length][1] - p[1]), 0);
   const disturb = covNew + perim * 2;
   const reasons = [];
-  if (fam !== "NR") reasons.push("zone is not Neighborhood Residential");
-  if (ecaHits.length) reasons.push("lot touches a critical area");
-  if (disturb > 750) reasons.push(`earth disturbance likely over 750 sf (about ${f0(disturb)} sf)`);
-  if (lot.zoning.shoreline) reasons.push("shoreline district");
+  if (fam !== "NR") reasons.push("the lot is zoned for apartments and townhouses, not single houses");
+  if (ecaHits.length) reasons.push(`the city maps part of the lot as sensitive ground (${ecaHits.map((e) => e.name.toLowerCase()).join(", ")})`);
+  if (disturb > 750) reasons.push(`building it would likely dig up more than 750 sq ft of ground (about ${f0(disturb)})`);
+  if (lot.zoning.shoreline) reasons.push("it is within 200 feet of the shoreline");
   const fastLane = { eligible: reasons.length === 0 && design.preapproved, reasons };
 
   // 14. Things the city will check that this tool can't

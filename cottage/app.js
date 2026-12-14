@@ -1,6 +1,6 @@
 import * as G from "./geom.js";
 import { suggest, geocode, fetchLot, elevations } from "./lot.js";
-import { analyzeLot, autoPlace, check, summarize } from "./rules.js";
+import { analyzeLot, autoPlace, check, summarize } from "./rules.js?v=5";
 import { DESIGNS, byId } from "./designs.js";
 
 G.setClipper(window.polygonClipping);
@@ -437,7 +437,9 @@ function renderChecks(r, sum) {
   const fits = !hardFails(r).length;
   const big = w === "pass" ? `The ${S.design.name} fits.` : fits ? `The ${S.design.name} fits, with ${sum.warn} thing${sum.warn > 1 ? "s" : ""} to check.` : `The ${S.design.name} doesn't fit here yet.`;
   const small = w === "fail" ? `${sum.fail} rule${sum.fail > 1 ? "s" : ""} not met · ${sum.warn} to check · ${sum.pass} met` : `${sum.pass} rules met · ${sum.warn} to check`;
-  const lane = r.fastLane.eligible ? "Eligible for the city's pre-approved fast lane" : `Not eligible for the fast lane: ${r.fastLane.reasons.join("; ")}`;
+  const rs = r.fastLane.reasons;
+  const lane = r.fastLane.eligible ? "Should qualify for the city's quicker permit review for pre-approved designs."
+    : `Won't get the city's quicker permit review for pre-approved designs, because ${rs.length > 1 ? rs.slice(0, -1).join(", ") + " and " + rs[rs.length - 1] : rs[0] || "this design isn't pre-approved"}.`;
   v.className = w === "pass" ? "pass" : fits ? "warn" : "fail";
   let larger = "";
   if (S.design.id === S.autoPick && S.noneFit) larger = `<div class="small">None of the seven pre-approved designs fits as placed; this is the closest. Try dragging or rotating it.</div>`;
