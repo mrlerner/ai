@@ -1,6 +1,6 @@
 import * as G from "./geom.js";
 import { suggest, geocode, fetchLot, elevations } from "./lot.js";
-import { analyzeLot, autoPlace, check, summarize } from "./rules.js?v=5";
+import { analyzeLot, autoPlace, check, summarize } from "./rules.js?v=6";
 import { DESIGNS, byId } from "./designs.js";
 
 G.setClipper(window.polygonClipping);
@@ -391,10 +391,9 @@ function renderDesigns() {
   const box = $("designs");
   box.innerHTML = "";
   for (const d of DESIGNS) {
-    const r = S.results[d.id];
     const el = document.createElement("div");
     el.className = "card" + (d.id === S.design.id ? " on" : "");
-    el.innerHTML = `<span class="dot ${r ? worst(r.sum) : ""}"></span><div class="nm">${d.name}</div><div class="mt">${d.sf.toLocaleString()} sf · ${d.beds ? d.beds + " bed" : "studio"} · ${d.stories} story</div><div class="mt">${d.designer}</div>`;
+    el.innerHTML = `<div class="nm">${d.name}</div><div class="mt">${d.sf.toLocaleString()} sf · ${d.beds ? d.beds + " bed" : "studio"} · ${d.stories} story</div><div class="mt">${d.designer}</div>`;
     el.addEventListener("click", () => choose(d.id, true));
     box.appendChild(el);
   }
