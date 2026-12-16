@@ -118,6 +118,29 @@
     background: #fdf3d0 !important;
     font-weight: 600;
   }
+  .deferred .school-name::after {
+    content: "DEFERRED TO RD";
+    background: var(--target);
+  }
+  td.pending-cell {
+    background: #fdf3d0 !important;
+    color: #8a5a00;
+    font-weight: 600;
+  }
+  .odds { margin-top: 3rem; }
+  .odds p, .odds li { font-size: 0.92rem; }
+  .odds table { margin: 0.75rem 0 1rem; }
+  .odds td.num { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+  .odds th.num { text-align: right; }
+  .odds .takeaway {
+    background: #eef6f0;
+    border-left: 4px solid var(--safety);
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin: 1rem 0;
+  }
+  .odds h3 { font-size: 1rem; margin: 1.75rem 0 0.4rem; }
+  .odds .assump td { vertical-align: top; }
   .footnotes { font-size: 0.8rem; color: #777; margin-top: 2rem; }
   .footnotes li { margin-bottom: 0.3rem; }
 </style>
@@ -130,18 +153,19 @@
   <div class="note">
     <strong>16 schools:</strong> <span style="color:var(--reach); font-weight:600;">8 reach</span> · <span style="color:var(--target); font-weight:600;">5 target</span> · <span style="color:var(--safety); font-weight:600;">3 safety</span>
     <br><strong>9 of 16 submitted</strong> (as of Nov 28, 2026): Brown (ED1), Macalester (EA), U. of Washington, CU Boulder (EA), and the UC application (Berkeley, UCLA, UC Irvine, UC Santa Barbara, UC Santa Cruz). The green cell in each row is the round that was submitted.
+    <br><strong>Brown ED1: deferred to Regular Decision</strong> (Dec 15, 2026). Final decision in late March. Brown says deferred students are admitted at about the same rate as Regular Decision applicants. See <a href="#ed2-odds">Should Theo apply ED2 to WashU?</a> below.
   </div>
 
   <h2><span class="pill reach">Reach</span> <span class="band">admit rate under 20%</span></h2>
   <table>
     <thead><tr><th>School</th><th>Undergrads</th><th>ED 1</th><th>ED 2</th><th>EA</th><th>Regular Decision</th><th>Admit Rate</th><th>ED Admit</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr class="submitted"><td class="school-name">Brown</td><td>~7,200</td><td class="done">Nov 1</td><td class="none">—</td><td class="none">—</td><td>Jan 3</td><td class="rate">~5%</td><td class="rate">~17%</td><td>No ED2. Two core-subject teacher recs; superscore SAT; optional video</td></tr>
+      <tr class="submitted deferred"><td class="school-name">Brown</td><td>~7,200</td><td class="done">Nov 1</td><td class="none">—</td><td class="none">—</td><td class="pending-cell">Deferred → decision late March</td><td class="rate">~5%</td><td class="rate">~17%</td><td><strong>Deferred to RD on Dec 15, 2026.</strong> To do: school sends the Midyear School Report and Transcript by mid-February. Upload a short update letter through the Brown Applicant Portal: new work since November (neighborhood blog posts, new short stories) and that Brown is still his first choice. No ED2. Two core-subject teacher recs; superscore SAT; optional video</td></tr>
       <tr><td class="school-name">Pomona</td><td>~1,750</td><td>Nov 8</td><td>Jan 8</td><td class="none">—</td><td>Jan 8</td><td class="rate">~7%</td><td class="rate">~13%</td><td>Loved the visit. Applying RD — too competitive to spend the ED card on</td></tr>
       <tr class="submitted"><td class="school-name">UCLA</td><td>~33,000</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 30</td><td class="rate">~9%</td><td class="none">—</td><td>Same UC app — checkbox add. The fun UC flagship; strong English. OOS admits ~8–9%; no early round or legacy lever</td></tr>
       <tr><td class="school-name">Tufts</td><td>~6,800</td><td>Nov 1</td><td>Jan 4</td><td class="none">—</td><td>Jan 4</td><td class="rate">~10%</td><td class="rate">~32%</td><td></td></tr>
       <tr class="submitted"><td class="school-name">UC Berkeley</td><td>~33,000</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 30</td><td class="rate">~11%</td><td class="none">—</td><td>Same UC app — checkbox add (added Nov 14, 2026). Arguably the top public English department in the country; intellectual, scrappy Bay Area feel. No extra essays. Berkeley may invite 1–2 optional rec letters in Dec–Jan (a good sign if it comes), and some admits are offered a spring start instead of fall</td></tr>
-      <tr><td class="school-name">WashU (St. Louis)</td><td>~8,100</td><td>Nov 2</td><td class="ed-plan">Jan 4</td><td>Nov 2</td><td>Jan 4</td><td class="rate">~12%</td><td class="rate">~25%</td><td><strong>Plan: apply ED2 right after the Brown decision (mid-Dec) if Theo isn't admitted.</strong> ED2 application deadline: <strong>Jan 4</strong>. Nemerov Writing Scholars (up to 10 scholarships a year, $3,000 each): priority date is Dec 16 — <strong>we plan to miss it</strong>. The two writing samples are due Jan 4, uploaded in the WashU Pathway after the application is submitted. Optional 90-second video due Jan 13. <a href="https://admissions.washu.edu/how-to-apply/optional-video-supplement/">Details</a></td></tr>
+      <tr><td class="school-name">WashU (St. Louis)</td><td>~8,100</td><td>Nov 2</td><td class="ed-plan">Jan 4</td><td>Nov 2</td><td>Jan 4</td><td class="rate">~12%</td><td class="rate">~25%</td><td><strong>Plan: apply ED2 right after the Brown decision (mid-Dec) if Theo isn't admitted.</strong> Brown deferred him on Dec 15, so this plan is now in play. See <a href="#ed2-odds">the odds below</a>. ED2 application deadline: <strong>Jan 4</strong>. Nemerov Writing Scholars (up to 10 scholarships a year, $3,000 each): priority date is Dec 16 — <strong>we plan to miss it</strong>. The two writing samples are due Jan 4, uploaded in the WashU Pathway after the application is submitted. Optional 90-second video due Jan 13. <a href="https://admissions.washu.edu/how-to-apply/optional-video-supplement/">Details</a></td></tr>
       <tr><td class="school-name">Wesleyan</td><td>~3,200</td><td>Nov 15</td><td>Jan 1</td><td class="none">—</td><td>Jan 1</td><td class="rate">~16%</td><td class="rate">~38%</td><td>English is a top program; non-evaluative "WesChat"</td></tr>
       <tr><td class="school-name">Vassar</td><td>~2,450</td><td>Nov 15</td><td>Jan 1</td><td class="none">—</td><td>Jan 4</td><td class="rate">~18%</td><td class="rate">~39%</td><td>Standout English program, Wesleyan-adjacent vibe. ED admits ~38%</td></tr>
     </tbody>
@@ -182,6 +206,64 @@
     <li>Removed from the list (Aug 2026): Amherst, Davidson, Colorado College, Kenyon, Bard, Occidental, U. of Vermont, Pitzer, UW–Madison, Skidmore, Emory. Schools marked <em>MAYBE</em> are still under discussion.</li>
     <li>Doc questions answered: ED1-only schools = Brown, Chapman. ED1+ED2 = Pomona, Tufts, WashU, Wesleyan, Vassar, Carleton. No ED at all = the publics (UC Berkeley, UCLA, UCI, UCSB, UCSC, UW, CU Boulder).</li>
   </ul>
+
+  <section class="odds" id="ed2-odds">
+    <h2>Should Theo apply ED2 to WashU?</h2>
+    <p>Brown deferred Theo, so the question is whether to apply ED2 to WashU (binding, due Jan 4, decision Feb 12) or skip it to keep the Brown door fully open. Applying ED2 only gives up Brown if WashU says yes. If WashU says no, he is back where he started.</p>
+
+    <table>
+      <thead><tr><th>Theo ends up at</th><th class="num">Apply ED2 to WashU</th><th class="num">Don't apply ED2</th></tr></thead>
+      <tbody>
+        <tr><td>Brown</td><td class="num">~4%</td><td class="num">~6%</td></tr>
+        <tr><td>WashU</td><td class="num">~26%</td><td class="num">~8%</td></tr>
+        <tr><td>Somewhere else on his list</td><td class="num">~70%</td><td class="num">~86%</td></tr>
+      </tbody>
+    </table>
+
+    <div class="takeaway"><strong>Takeaway:</strong> applying ED2 more than triples his chance of ending up at WashU (8% → 26%) and lowers his chance at Brown by only about 2 points (6% → 4%).</div>
+
+    <h3>Why Brown drops only about 2 points</h3>
+    <p>Applying ED2 only costs Theo Brown if WashU says yes (about a 26% chance) <em>and</em> Brown would also have said yes (about a 6% chance): 26% × 6% ≈ 1.5%, or about 2 points.</p>
+    <p>Put another way, imagine 100 Theos who apply ED2. 26 get into WashU in February and withdraw from Brown, but Brown would have taken only 1 or 2 of them anyway. The other 74 stay in Brown's pool, and about 4 of them get in.</p>
+
+    <h3>Assumptions behind the table</h3>
+    <table class="assump">
+      <thead><tr><th>Step</th><th class="num">Rate used</th><th>Where it comes from</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>WashU ED2 admit</td>
+          <td class="num">~26%</td>
+          <td>WashU's 2025–26 Common Data Set: 1,333 admitted from 4,934 Early Decision applications = 27%, with ED1 and ED2 combined. WashU doesn't report ED2 separately, and ED2 usually runs a bit lower, so ~25%. Plus about 1 point for ED2 students deferred and later admitted in RD. WashU doesn't publish that figure, so the 1 point is an illustration.</td>
+        </tr>
+        <tr>
+          <td>WashU Regular Decision admit</td>
+          <td class="num">~9%</td>
+          <td>Same Common Data Set: (3,968 total admits − 1,333 ED admits) ÷ (33,283 total applicants − 4,934 ED applicants) = 9.3%. This includes 327 students admitted off the waitlist. WashU added a non-binding Early Action round for fall 2027, which could shift this year's RD odds a little.</td>
+        </tr>
+        <tr>
+          <td>Brown admit for a deferred ED applicant</td>
+          <td class="num">~6%</td>
+          <td>Brown's deferral letter says deferred students are admitted at a rate "consistent with" Regular Decision. RD for the Class of 2030 was 1,674 admits ÷ (47,937 applicants − 5,406 ED applicants) = 3.9%. We nudge that up to ~6% because Theo is a double legacy and was deferred rather than denied (about 62% of ED applicants are denied outright). That nudge is our judgment, not published data.</td>
+        </tr>
+        <tr>
+          <td>How the two decisions relate</td>
+          <td class="num">—</td>
+          <td>The math treats the WashU and Brown decisions as unrelated. In reality, an applicant WashU likes is more likely to be one Brown likes too, so the true Brown cost is probably a little higher than 2 points, maybe 3.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>The arithmetic</h3>
+    <ul>
+      <li><strong>Apply ED2:</strong> WashU = 26%. Brown = 74% (WashU says no) × 6% ≈ 4%. Elsewhere = the remaining 70%.</li>
+      <li><strong>Don't apply ED2:</strong> Brown = 6%. WashU = 9% × 94% (Brown says no) ≈ 8%; anyone admitted to both picks Brown. Elsewhere = the remaining 86%.</li>
+    </ul>
+
+    <ul class="footnotes">
+      <li>These are averages for all applicants, not Theo's personal odds. The direction of the result holds even if the exact numbers are off.</li>
+      <li>Sources: <a href="https://washu.edu/app/uploads/2026/06/2025-2026-WashU-CDS.pdf">WashU 2025–26 Common Data Set</a> · <a href="https://admissions.washu.edu/how-to-apply/application-dates-deadlines/">WashU dates &amp; deadlines</a> · <a href="https://www.brown.edu/news/2026-03-26/admitted-students-class-2030">Brown Class of 2030 admits</a> · <a href="https://www.browndailyherald.com/article/2025/12/as-campus-works-to-heal-brown-admits-165-of-early-decision-applicants-to-class-of-2030">Brown Class of 2030 ED</a> · <a href="https://www.browndailyherald.com/article/2024/12/brown-university-early-decision-class-of-2029">Brown Class of 2029 ED (deferred/denied split)</a> · <a href="https://www.brown.edu/news/2024-03-05/admissions">Brown legacy policy (2024)</a> · Brown deferral letter to Theo, Dec 15, 2026.</li>
+    </ul>
+  </section>
 </div>
 </body>
 </html>
