@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Software factories, December 2026</title>
-<meta name="claude:search" content="A long-form research briefing on AI software factories: companies where coding agents write most of the code. Newspaper-style page with one headline finding per section and simple charts on agent share of pull requests, how work is assigned, sandbox infrastructure, token spend per engineer and cost-saving techniques. Also called an explainer or state-of-the-art report on background coding agents.">
+<meta name="claude:search" content="A long-form research briefing on AI software factories: companies where coding agents write most of the code. Newspaper-style page with one headline finding per section and simple charts on agent share of pull requests, how work is assigned, sandbox infrastructure, ready-made products that do the same job, token spend per engineer and cost-saving techniques. Also called an explainer or state-of-the-art report on background coding agents.">
 <style>
   :root {
     color-scheme: light;
@@ -260,9 +260,33 @@
         <tr><th>Layer</th><th>Options in use</th></tr>
         <tr><td><b>Sandboxes</b></td><td>Modal (about $0.02 an hour for a default sandbox), E2B, Daytona, Runloop, Northflank, Cloudflare Sandboxes, Vercel Sandbox, or a company's own devboxes</td></tr>
         <tr><td><b>Open harnesses</b></td><td>OpenCode (Ramp, Owner), Block's goose (forked by Stripe), Claude Agent SDK (Spotify)</td></tr>
-        <tr><td><b>Hosted agents</b></td><td>GitHub Copilot coding agent, OpenAI Codex cloud, Claude Code on the web, Devin, Factory, Grok Build (Cursor, renamed after SpaceX bought it)</td></tr>
-        <tr><td><b>Managed platforms</b></td><td>Claude Managed Agents, Ramp Inspect (sold to other companies since Oct 27, 2026), Vercel Open Agents</td></tr>
+        <tr><td><b>Ready-made factories</b></td><td>See the next section</td></tr>
       </table></div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ BUY ============ -->
+<div class="section">
+  <h2 class="headline">Owner built Forge itself. Teams starting now can buy most of it: at least seven products turn a Slack message or ticket into a pull request.</h2>
+  <div class="chart-card">
+    <h3>Products that do what Owner built, December 2026</h3>
+    <div class="sub">Modal itself sells only the machines. These sell the whole loop: request in, checked pull request out.</div>
+    <div class="scroll"><table>
+      <tr><th>Product</th><th>How work arrives</th><th>Good fit when</th></tr>
+      <tr><td><b><a href="https://ramp.com/blog/introducing-inspect">Ramp Inspect</a></b></td><td>Slack, GitHub, Linear, web, mobile</td><td>You want the most proven system: Ramp's own, sold to other companies since Oct 27, 2026. Early access.</td></tr>
+      <tr><td><b><a href="https://www.anthropic.com/engineering/managed-agents">Claude Code on the web and Claude Managed Agents</a></b></td><td>Web, Slack, scheduled tasks, API</td><td>You use Claude and want the closest thing to Owner's design: a machine per task, secrets kept outside it, several agents plus a grader.</td></tr>
+      <tr><td><b>OpenAI Codex cloud</b></td><td>Web, Slack, Linear</td><td>You use OpenAI models. Since Nov 30, 2026 its agent can test in a browser and share a preview link.</td></tr>
+      <tr><td><b><a href="https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent">GitHub Copilot coding agent</a></b></td><td>GitHub issues, Slack, Teams</td><td>You want the least new setup. Sessions are capped at 59 minutes and one repository.</td></tr>
+      <tr><td><b>Grok Build</b> (formerly Cursor)</td><td>Slack, Linear, GitHub</td><td>Your team already uses Cursor. SpaceX bought it in August and renamed it Nov 30, 2026.</td></tr>
+      <tr><td><b>Factory</b></td><td>Slack, Linear, Jira, Teams; schedules and GitHub events</td><td>You want a vendor focused only on this, including multi-day "Missions."</td></tr>
+      <tr><td><b>Devin</b> (Cognition)</td><td>Slack, web, tickets</td><td>Large migrations and refactors; Goldman Sachs and Nubank are reported customers.</td></tr>
+    </table></div>
+    <div class="chart-note">Do it yourself, from working code: Vercel's open-source Open Agents runs the same loop on your own Vercel account.</div>
+    <details><summary>Details</summary>
+      <p><b>Why the leaders still build their own.</b> Owner chose to build for security, a better user experience and freedom from any one model vendor (<a href="https://building.owner.com/forge">Owner</a>). The parts a bought product handles least well are the ones unique to a company: connections to internal tools and data, spend limits per task, and company-specific checks before a human reviews.</p>
+      <p><b>A sensible path.</b> Start with a hosted product to learn which work you can hand off. Build on Modal or a similar sandbox once you know the agent needs your internal systems or your own checks.</p>
+      <p>Product details come from vendor pages and press in late 2026 and change monthly. None were tested for this page. Customer names for Devin and Factory are reported by press, not confirmed by the customers.</p>
     </details>
   </div>
 </div>
