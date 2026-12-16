@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software factories, December 2026</title>
+<meta name="claude:search" content="A long-form research briefing on AI software factories: companies where coding agents write most of the code. Newspaper-style page with one headline finding per section and simple charts on agent share of pull requests, how work is assigned, sandbox infrastructure, token spend per engineer and cost-saving techniques. Also called an explainer or state-of-the-art report on background coding agents.">
+<style>
+  :root {
+    color-scheme: light;
+    --bg:#ffffff; --card:#ffffff; --card-alt:#f8f8f6; --border:#e3e2dc; --grid:#ececea;
+    --text:#1a1a1a; --muted:#5f5e5a; --light:#8d8c86;
+    --accent:#2a78d6; --accent-soft:rgba(42,120,214,0.10);
+    --red:#9e2a2a; --red-soft:#f8dede; --amber:#8a6d00; --amber-soft:#fff1c9;
+    --green:#2d7a4f; --green-soft:#d9efe2; --blue:#1e5a9e;
+    --dim:#c9c8c1; --dim-fill:#e6e5df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg:#161616; --card:#1c1c1b; --card-alt:#202020; --border:#333331; --grid:#262625;
+      --text:#ececea; --muted:#b3b2ab; --light:#8a8983;
+      --accent:#3987e5; --accent-soft:rgba(57,135,229,0.16);
+      --red:#f08a8a; --red-soft:#3a1f1f; --amber:#e2c25a; --amber-soft:#382f12;
+      --green:#7fcf9f; --green-soft:#17301f; --blue:#8cb8f0;
+      --dim:#4a4a47; --dim-fill:#2c2c2a;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg:#161616; --card:#1c1c1b; --card-alt:#202020; --border:#333331; --grid:#262625;
+    --text:#ececea; --muted:#b3b2ab; --light:#8a8983;
+    --accent:#3987e5; --accent-soft:rgba(57,135,229,0.16);
+    --red:#f08a8a; --red-soft:#3a1f1f; --amber:#e2c25a; --amber-soft:#382f12;
+    --green:#7fcf9f; --green-soft:#17301f; --blue:#8cb8f0;
+    --dim:#4a4a47; --dim-fill:#2c2c2a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; min-width:0; }
+  html { background:var(--bg); }
+  body { background:var(--bg); color:var(--text); font-family:Georgia,'Times New Roman',serif; line-height:1.7; overflow-x:clip; }
+  .sans, .subtitle, .section-title, .card h3, .chart-card h3, .sub, .legend, .chart-note, details summary, .hero, .rows, .stack, .waffle-key, .ticks, table { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; }
+  .container { max-width:960px; margin:0 auto; padding:32px 24px 64px; }
+  a { color:var(--blue); }
+
+  h1 { font-size:34px; font-weight:700; letter-spacing:-0.5px; line-height:1.2; margin-bottom:10px; border-bottom:3px double var(--border); padding-bottom:14px; text-wrap:balance; }
+  .subtitle { color:var(--muted); font-size:14px; margin-bottom:10px; }
+  .lede { font-size:18px; line-height:1.6; margin:18px 0 12px; max-width:760px; }
+
+  .section { margin-top:56px; }
+  .headline { font-size:26px; font-weight:700; line-height:1.25; letter-spacing:-0.3px; margin-bottom:16px; max-width:820px; text-wrap:balance; }
+  .section-intro { font-size:16.5px; color:var(--muted); margin-bottom:16px; max-width:760px; }
+  .section-intro b { color:var(--text); }
+
+  .hero { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:12px; margin:22px 0 6px; }
+  .hero .h { border-left:3px solid var(--accent); padding:4px 0 4px 14px; }
+  .hero .v { font-size:44px; font-weight:600; line-height:1; letter-spacing:-1px; }
+  .hero .l { font-size:13.5px; color:var(--muted); margin-top:6px; line-height:1.45; }
+  .hero .l b { color:var(--text); font-weight:600; }
+
+  .chart-card { border:1px solid var(--border); border-radius:6px; padding:16px 18px 12px; background:var(--card); margin-bottom:16px; }
+  .chart-card h3 { font-size:16.5px; font-weight:700; margin-bottom:2px; text-wrap:balance; }
+  .sub { font-size:15px; color:var(--muted); margin-bottom:12px; line-height:1.5; }
+  .chart-note { font-size:14.5px; color:var(--light); margin-top:8px; line-height:1.5; }
+  svg.chart { width:100%; height:auto; display:block; }
+  svg.chart.wide { min-width:620px; }
+  svg.chart { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; }
+
+  details { margin-top:10px; }
+  details summary { cursor:pointer; font-size:14.5px; color:var(--blue); }
+  details p, details li { font-family:Georgia,'Times New Roman',serif; font-size:15.5px; color:var(--muted); line-height:1.6; margin-top:8px; max-width:800px; }
+  details ul { padding-left:20px; }
+  details b { color:var(--text); }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--border); vertical-align:top; color:var(--muted); }
+  th { font-weight:600; font-size:12px; color:var(--muted); }
+  td b { color:var(--text); }
+  .scroll { overflow-x:auto; }
+
+  /* Bar rows */
+  .rows { display:grid; gap:12px; }
+  .row .lab { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:14px; color:var(--muted); margin-bottom:5px; }
+  .row .lab b { color:var(--text); font-weight:600; }
+  .row .track { position:relative; height:22px; background:var(--card-alt); border-radius:3px; }
+  .row .fill { position:absolute; left:0; top:0; bottom:0; background:var(--dim); border-radius:3px; }
+  .row.on .fill { background:var(--accent); }
+  .row .who { font-size:13px; color:var(--light); margin-top:4px; }
+  .row .whisk { position:absolute; top:10px; height:2px; background:var(--muted); }
+  .row .dot { position:absolute; top:4px; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:var(--muted); }
+  .row.on .dot, .row.on .whisk { background:var(--accent); }
+  .ticks { position:relative; height:18px; margin-inline:10px; font-size:12px; color:var(--light); margin-top:4px; }
+  .ticks span { position:absolute; transform:translateX(-50%); }
+
+  /* Cards */
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:6px; padding:16px 18px; }
+  .card h3 { font-size:16.5px; font-weight:700; margin-bottom:6px; line-height:1.35; text-wrap:balance; }
+  .card p { font-size:16px; color:var(--muted); line-height:1.6; }
+  .card .n { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; font-size:13px; font-weight:700; color:var(--accent); margin-bottom:2px; }
+
+  /* Forge stack */
+  .stack { display:grid; gap:10px; }
+  .layer { border:1px solid var(--border); border-radius:6px; padding:12px 14px; }
+  .layer .t { font-size:13px; font-weight:700; color:var(--muted); margin-bottom:8px; }
+  .layer.built { border-color:var(--accent); background:var(--accent-soft); }
+  .layer.built .t { color:var(--accent); }
+  .boxes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr)); gap:8px; }
+  .box { background:var(--card); border:1px solid var(--border); border-radius:5px; padding:8px 10px; font-size:13.5px; color:var(--muted); line-height:1.45; }
+  .box b { display:block; color:var(--text); font-size:14px; }
+  .arrow { text-align:center; color:var(--light); font-size:14px; line-height:1; }
+
+  /* Waffle */
+  .waffle { display:grid; grid-template-columns:repeat(20,1fr); gap:3px; max-width:560px; }
+  .waffle i { aspect-ratio:1; background:var(--dim-fill); border-radius:2px; }
+  .waffle i.on { background:var(--accent); }
+  .waffle i.half { background:linear-gradient(90deg,var(--accent) 50%,var(--dim-fill) 50%); }
+  .waffle-key { display:flex; gap:18px; flex-wrap:wrap; font-size:14px; color:var(--muted); margin-top:10px; }
+  .waffle-key span { display:inline-flex; align-items:center; gap:6px; }
+  .sw { width:12px; height:12px; border-radius:2px; display:inline-block; }
+
+  @media (max-width:600px) {
+    h1 { font-size:28px; } .headline { font-size:22px; } .hero .v { font-size:36px; }
+    .waffle { gap:2px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Software factories: what the leaders built in 2026</h1>
+<div class="subtitle">Research briefing, December 15, 2026. Sources are in each section's details and at the end.</div>
+
+<p class="lede">A software factory is a system where AI agents write most of the code, and people decide what to build and approve what ships. A handful of companies built one this year and published how it works. None of them won by picking a better model. They won on plumbing.</p>
+
+<div class="hero">
+  <div class="h"><div class="v">74%</div><div class="l">of <b>Ramp's</b> merged pull requests come from its AI agent</div></div>
+  <div class="h"><div class="v">&lt;5 sec</div><div class="l">for <b>Owner.com's</b> agent to get a fresh copy of the codebase</div></div>
+  <div class="h"><div class="v">2.5%</div><div class="l">of the cost of a merged change is <b>tokens</b>; the rest is people</div></div>
+</div>
+
+<!-- ============ WHO ============ -->
+<div class="section">
+  <h2 class="headline">At Ramp, 74% of merged code changes now come from an AI agent. At Shopify, it's 1 in 8.</h2>
+  <div class="chart-card">
+    <h3>Share of code or pull requests produced by AI agents, as each company reports it</h3>
+    <div class="sub">The definitions differ: "written by," "started by," "coauthored" and "attributed to" are not the same thing.</div>
+    <div class="rows" id="share"></div>
+    <details><summary>Details</summary>
+      <p><b>Ramp</b> counts PRs started in an Inspect session: 30% in November 2025, about 60% in January 2026, 74% by October (<a href="https://ramp.com/blog/introducing-inspect">Ramp</a>). <b>Uber's</b> 70% counts PRs attributed to any local or cloud agent; its fully autonomous background agent alone made 11% (<a href="https://www.uber.com/blog/efficient-software-factory/">Uber</a>, <a href="https://background-agents.com/summit/sessions/nikhil-ramakrishnan/">summit talk</a>). <b>Anthropic's</b> figure is merged code, not PRs, and it calls its 8x code-per-engineer number "almost certainly an overstatement" (<a href="https://www.anthropic.com/institute/recursive-self-improvement">Anthropic Institute</a>). <b>Stripe's</b> 30% is one remark by its president on the a16z podcast; its engineering blog reports 1,300+ merged agent PRs a week (<a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Stripe</a>). <b>Shopify</b> counts PRs coauthored by River (<a href="https://shopify.engineering/under-the-river">Shopify</a>).</p>
+      <p>Others: Spotify's Fleet Management, which mixes scripted and AI changes, has made about half its PRs since mid-2024. OpenAI's harness team built about 1M lines with zero handwritten code. Coinbase says 95% to 100% of code is written "by or with" AI, a loose self-reported figure. Port's <a href="https://software-factories.port.io/">directory</a> profiles 16 companies.</p>
+    </details>
+  </div>
+</div>
+
+<!-- ============ LOOP ============ -->
+<div class="section">
+  <h2 class="headline">Every factory runs the same six-step loop, and a person still approves every merge.</h2>
+  <div class="chart-card">
+    <div class="scroll"><svg class="chart wide" viewBox="0 0 760 330" role="img" aria-label="The software factory loop: trigger, sandbox, agent works, self-check, pull request, human review">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--light)"/></marker></defs>
+      <g fill="none" stroke="var(--light)" stroke-width="1.25">
+        <path d="M234 66H275" marker-end="url(#arr)"/><path d="M485 66H526" marker-end="url(#arr)"/>
+        <path d="M611 102V170" marker-end="url(#arr)"/><path d="M651 170V102" marker-end="url(#arr)"/>
+        <path d="M526 206H485" marker-end="url(#arr)"/><path d="M275 206H234" marker-end="url(#arr)"/>
+        <path d="M129 242V276H748V66H736" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+      </g>
+      <g font-size="13" text-anchor="middle">
+        <rect x="24" y="30" width="210" height="72" rx="8" fill="var(--card)" stroke="var(--dim)"/>
+        <text x="129" y="54" font-weight="600" fill="var(--text)">1. Trigger</text>
+        <text x="129" y="74" font-size="12" fill="var(--muted)">Slack @mention, ticket,</text>
+        <text x="129" y="90" font-size="12" fill="var(--muted)">alert or scheduled sweep</text>
+        <rect x="275" y="30" width="210" height="72" rx="8" fill="var(--card)" stroke="var(--dim)"/>
+        <text x="380" y="54" font-weight="600" fill="var(--text)">2. Sandbox</text>
+        <text x="380" y="74" font-size="12" fill="var(--muted)">Warm snapshot: code, libraries,</text>
+        <text x="380" y="90" font-size="12" fill="var(--muted)">test database, scoped keys</text>
+        <rect x="526" y="30" width="210" height="72" rx="8" fill="var(--card)" stroke="var(--dim)"/>
+        <text x="631" y="54" font-weight="600" fill="var(--text)">3. Agent works</text>
+        <text x="631" y="74" font-size="12" fill="var(--muted)">Plans, edits, runs commands,</text>
+        <text x="631" y="90" font-size="12" fill="var(--muted)">reads company docs and tools</text>
+        <rect x="526" y="170" width="210" height="72" rx="8" fill="var(--card)" stroke="var(--dim)"/>
+        <text x="631" y="194" font-weight="600" fill="var(--text)">4. Self-check</text>
+        <text x="631" y="214" font-size="12" fill="var(--muted)">Tests, lint, type checks,</text>
+        <text x="631" y="230" font-size="12" fill="var(--muted)">screenshots, preview link</text>
+        <rect x="275" y="170" width="210" height="72" rx="8" fill="var(--card)" stroke="var(--dim)"/>
+        <text x="380" y="194" font-weight="600" fill="var(--text)">5. Pull request</text>
+        <text x="380" y="214" font-size="12" fill="var(--muted)">AI reviewer comments first;</text>
+        <text x="380" y="230" font-size="12" fill="var(--muted)">automated tests must pass</text>
+        <rect x="24" y="170" width="210" height="72" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="129" y="194" font-weight="600" fill="var(--text)">6. Human review</text>
+        <text x="129" y="214" font-size="12" fill="var(--text)">An engineer checks intent,</text>
+        <text x="129" y="230" font-size="12" fill="var(--text)">then merges or sends it back</text>
+        <text x="603" y="140" text-anchor="end" font-size="12" fill="var(--light)">done</text>
+        <text x="659" y="140" text-anchor="start" font-size="12" fill="var(--light)">fails: retry</text>
+        <text x="440" y="300" font-size="12" fill="var(--light)">changes requested: the agent revises the same pull request</text>
+      </g>
+    </svg></div>
+    <div class="chart-note">Steps 2 and 4 are the expensive ones to build: a fast, faithful sandbox and checks good enough that a passing run means something. Step 6 is where most teams now report their bottleneck.</div>
+    <details><summary>Details</summary>
+      <p><b>"Lit" versus "dark."</b> Addy Osmani calls a factory "lit" when people keep judgment where mistakes are costly, and "dark" when no one reads the code (<a href="https://addyosmani.com/blog/software-factories/">Osmani</a>). Dark factories exist only in tiny teams. StrongDM's three-person team has two rules: humans neither write nor review code. It checks work with hidden test scenarios and agent-built copies of Okta, Jira and Slack, and budgets about $1,000 of tokens per engineer per day (<a href="https://factory.strongdm.ai/">StrongDM</a>). The closest thing at a large company is Zalando, which lets a risk classifier auto-approve about a third of PRs.</p>
+      <p><b>Where the term came from.</b> Dan Shapiro's <a href="https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/">five levels</a> (January 2026) end at the "dark factory." StrongDM (February), OpenAI's <a href="https://openai.com/index/harness-engineering/">harness engineering</a> post (February) and Uber's playbook (August) made it mainstream. Microsoft's 2004 "software factories" and the Pentagon's Kessel Run meant something else entirely.</p>
+      <p><b>Self-checks in practice.</b> Stripe gives its agents at most two rounds of automated tests, then hands the branch to a person. Ramp's agent takes before-and-after screenshots. Owner's agent records a narrated video walkthrough. Spotify moved verification out of the agent into a separate service, after an AI judge proved too rigid.</p>
+    </details>
+  </div>
+</div>
+
+<!-- ============ ASSIGNMENT ============ -->
+<div class="section">
+  <h2 class="headline">Work reaches the agent the way it reaches people: someone tags it in a Slack thread, and the thread becomes the spec.</h2>
+  <div class="chart-card">
+    <h3>How work reaches the agent at eight companies with published factories</h3>
+    <div class="sub">Stripe, Ramp, Uber, Owner, Shopify, Spotify, Coinbase and Airbnb, as each describes its own system.</div>
+    <div class="rows" id="entry"></div>
+    <details><summary>Details</summary>
+      <p><b>Slack.</b> Shopify allows its agent only in public channels, so every session is a transcript others can search, join and learn from. Stripe's agent reads the whole thread and every link in it before it starts.</p>
+      <p><b>Tickets.</b> <a href="https://linear.app/integrations/agents">Linear lists about 46 agents</a> that can take an issue. The agent becomes the "delegate" while a human stays the assignee, so a person remains accountable. At Coinbase, a bug flagged in Slack becomes a Linear issue that is labeled, sized and handed to its agent automatically.</p>
+      <p><b>Alerts and sweeps.</b> Sentry's <a href="https://docs.sentry.io/integrations/coding-agents/">Seer</a> finds a root cause and hands the fix to Claude Code, Codex or Copilot. Owner's "Autoforge" hunts for bugs on a schedule, then starts separate fix and review tasks.</p>
+      <p><b>How the work is organized.</b> Stripe's "blueprints" run lint, push and tests as plain code and call the agent only for judgment steps. Cursor found that 20 agents sharing locks produced the output of 2 or 3; planners, independent workers and a judge worked far better (<a href="https://cursor.com/blog/scaling-agents">Cursor</a>). Ramp and Stripe engineers run several attempts in parallel and keep the best. Owner's Forge picks the model and reasoning level for each request.</p>
+      <p><b>What gets delegated.</b> Flaky tests, on-call fixes, migrations, small internal-tool changes and bugs reported in Slack. Larger features are often started by the agent and finished by an engineer. Anthropic's own survey found engineers could hand off fully only 0% to 20% of their work (<a href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic">Anthropic</a>).</p>
+    </details>
+  </div>
+</div>
+
+<!-- ============ INFRASTRUCTURE ============ -->
+<div class="section">
+  <h2 class="headline">Owner.com's agent gets a fresh copy of the codebase in under 5 seconds. Owner rents that sandbox from Modal and builds everything else.</h2>
+  <div class="chart-card">
+    <h3>Inside Forge, Owner's most-used AI platform</h3>
+    <div class="sub">The pattern at every leader: buy the sandbox, build the harness, the gateway and the context.</div>
+    <div class="stack">
+      <div class="layer">
+        <div class="t">Ways in</div>
+        <div class="boxes">
+          <div class="box"><b>People</b>Slack, desktop, web, iOS, command line</div>
+          <div class="box"><b>Schedules</b>Autoforge sweeps for bugs and regressions</div>
+        </div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="layer built">
+        <div class="t">Built by Owner</div>
+        <div class="boxes">
+          <div class="box"><b>Control plane</b>Tracks every task; stops and resumes sandboxes</div>
+          <div class="box"><b>Poros gateway</b>Per-task keys, spend caps, switches model providers</div>
+          <div class="box"><b>Charon proxy</b>Tools and logins; keys never enter the sandbox</div>
+          <div class="box"><b>Skills and reviewer</b>Company know-how loaded per task; an AI PR reviewer</div>
+        </div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="layer">
+        <div class="t">Bought or open source</div>
+        <div class="boxes">
+          <div class="box"><b>Modal sandbox</b>One per task, claimed warm in under 5 seconds</div>
+          <div class="box"><b>OpenCode</b>Open-source agent harness that works with any model</div>
+          <div class="box"><b>Model providers</b>Chosen per task by the gateway</div>
+        </div>
+      </div>
+    </div>
+    <details><summary>Details</summary>
+      <p><b>How the warm start works.</b> About twice an hour Forge boots on the latest code, installs dependencies, smoke-tests it and saves a snapshot. The million-plus files of JavaScript libraries are a separate snapshot, reused until the lockfile changes. A pool of pre-booted sandboxes waits with no credentials inside; a new task claims one and only then receives a scoped key. Modal also gives Owner Docker inside the sandbox, Android point-of-sale emulators and bursts up to 96 GiB of memory. 94% of Owner's engineers use Forge weekly, and so do 75% of departments outside engineering (<a href="https://building.owner.com/forge">Owner, Dec 1, 2026</a>). Owner built rather than adopt Claude Code directly, citing security, user experience and not wanting to depend on one model vendor.</p>
+      <p><b>Ramp</b> also runs on Modal. Each session gets its own Postgres, Redis and queues, plus a browser for before-and-after screenshots, from a snapshot rebuilt every 30 minutes (<a href="https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal">Modal case study</a>). Ramp's view: a slow background agent would never get adopted. <b>Stripe</b> uses the same pre-warmed cloud devboxes its engineers use, ready in about 10 seconds and cut off from production and the internet, so agents can run without permission prompts. <b>Shopify</b> keeps the session log separate from a disposable sandbox, which it calls decoupling "the brain from the hands."</p>
+      <div class="scroll"><table>
+        <tr><th>Layer</th><th>Options in use</th></tr>
+        <tr><td><b>Sandboxes</b></td><td>Modal (about $0.02 an hour for a default sandbox), E2B, Daytona, Runloop, Northflank, Cloudflare Sandboxes, Vercel Sandbox, or a company's own devboxes</td></tr>
+        <tr><td><b>Open harnesses</b></td><td>OpenCode (Ramp, Owner), Block's goose (forked by Stripe), Claude Agent SDK (Spotify)</td></tr>
+        <tr><td><b>Hosted agents</b></td><td>GitHub Copilot coding agent, OpenAI Codex cloud, Claude Code on the web, Devin, Factory, Grok Build (Cursor, renamed after SpaceX bought it)</td></tr>
+        <tr><td><b>Managed platforms</b></td><td>Claude Managed Agents, Ramp Inspect (sold to other companies since Oct 27, 2026), Vercel Open Agents</td></tr>
+      </table></div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ SPEND ============ -->
+<div class="section">
+  <h2 class="headline">Heavy users spend $1,500 to $4,500 per engineer a month on tokens, about ten times the vendor's average.</h2>
+  <div class="chart-card">
+    <h3>Monthly AI coding spend per engineer, 2026</h3>
+    <div class="sub">Log scale. Hollow marker = a spending cap, not measured spend.</div>
+    <div class="scroll"><svg class="chart wide" id="spend" viewBox="0 0 920 410" role="img" aria-label="Monthly AI coding spend per engineer in 2026, from $80 to $22,000"></svg></div>
+    <details><summary>Details</summary>
+      <p><b>Spend spiked, then got managed.</b> Companies saw spend grow 10x in six months (<a href="https://newsletter.pragmaticengineer.com/p/the-pulse-token-spend-breaks-budgets">Pragmatic Engineer, April</a>). A quant firm with about 2,000 developers went from about $80 to about $1,600 a head, or $500K to $8M a month (<a href="https://newsletter.pragmaticengineer.com/p/whats-the-roi-of-software-engineers">Pragmatic Engineer, October</a>). Uber used up its full-year AI coding budget in about four months, then capped each tool at $1,500 per engineer a month (<a href="https://simonwillison.net/2026/Jun/3/uber-caps-usage/">Simon Willison</a>). incident.io fell from about $4,500 to about $1,600 when it moved to a cheaper top model (<a href="https://blog.pragmaticengineer.com/the-pulse-details-of-incident-ios-ai-spend/">Pragmatic Engineer, November</a>). The vendor average is Anthropic's $150 to $250 per developer per month (<a href="https://code.claude.com/docs/en/costs">Claude Code docs</a>). Per-day figures are multiplied by 22 working days. All of these come from self-selected surveys and company posts.</p>
+      <p><b>How budgets are governed.</b> Hard caps are giving way to visibility and soft gates. Uber shows a live cost counter in every engineer's terminal, nudges people in Slack at 50%, 80% and 100% of expected spend, and asks a manager to approve moving up a tier. It breaks cost into six factors (users, sessions, turns, requests, tokens and price) and measures background agents by cost per merged PR. Databricks calls hard caps a last resort because they block the most productive users (<a href="https://www.databricks.com/blog/managing-ai-coding-costs-scale">Databricks</a>).</p>
+      <p><b>Tokens as pay.</b> Jensen Huang floated token budgets worth about half of base pay; Tomasz Tunguz framed compute as about one dollar in five of engineering pay (<a href="https://techcrunch.com/2026/03/21/are-ai-tokens-the-new-signing-bonus-or-just-a-cost-of-doing-business/">TechCrunch</a>). Meta's internal token leaderboard was <a href="https://fortune.com/2026/04/09/meta-killed-employee-ai-token-dashboard/">taken down</a> in April. A <a href="https://arxiv.org/abs/2611.13396">study of JetBrains data</a> found doubling an engineer's spend went with only about 10% more commits: spend measures use, not output.</p>
+    </details>
+  </div>
+</div>
+
+<!-- ============ SAVINGS ============ -->
+<div class="section">
+  <h2 class="headline">Teams cut token bills by a third or more with unglamorous fixes. Uber's usage grew 7x while its cost per session fell 52%.</h2>
+  <div class="chart-card">
+    <h3>Reported cost cuts, by technique</h3>
+    <div class="sub">Each is one company's or study's result, not a promise. A line shows a reported range.</div>
+    <div class="rows" id="save"></div>
+    <div class="ticks" id="save-ticks"></div>
+    <details><summary>Details</summary>
+      <ul>
+        <li><b>Cheaper models for helper agents.</b> The top model plans; a cheaper one searches, reads and runs tests. Uber calls it "the most impactful lever" (<a href="https://www.uber.com/blog/efficient-software-factory/">Uber</a>).</li>
+        <li><b>Caching.</b> Keeping the start of every prompt identical lets the provider reuse it at 5% to 10% of the normal price (<a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic pricing</a>). Uber moved interactive sessions to a one-hour cache and reports a 95% hit rate. Manus calls the cache hit rate <a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus">"the single most important metric"</a>.</li>
+        <li><b>Fewer tools in the prompt.</b> Uber found that preloading 100+ tool definitions cost 50,000 to 70,000 tokens every turn; loading tools on demand took that near zero. Having the agent write a short script instead of making many tool calls saved 55% to 71%; Anthropic cut one workflow from 150,000 tokens to 2,000 (<a href="https://www.anthropic.com/engineering/code-execution-with-mcp">Anthropic</a>).</li>
+        <li><b>Open-weight models.</b> Coinbase made GLM and Kimi its internal defaults and roughly halved spend without caps. A code review at Uber costs $0.30 on an open model versus $0.50 to $2.50 on frontier models (<a href="https://blog.pragmaticengineer.com/the-pulse-tech-companies-move-to-open-ai-models/">Pragmatic Engineer</a>).</li>
+        <li><b>Better context.</b> Agents repeat searches and test runs in 79% to 98% of tasks; skills written by developers cut cost up to 42% (<a href="https://arxiv.org/abs/2609.30725">arXiv</a>). Uber: "An ungrounded agent fails slowly rather than cheaply."</li>
+        <li><b>Effort, batch and limits.</b> Uber defaults reasoning effort to medium. Batch pricing is half off for overnight work. One engineer spent about $10,000 in a week because of a caching mistake, which is why live per-session alerts matter.</li>
+        <li><b>Prices keep falling, unevenly.</b> Anthropic's top model went from $15/$75 per million input/output tokens (Opus 4) to $4/$20 (Opus 5.5). <a href="https://epoch.ai/publications/the-plunging-price-of-thought">Epoch AI</a> estimates a fixed level of capability gets about 13x cheaper each year. Google's Flash models double in price on January 1.</li>
+        <li><b>Still unproven: best-of-N.</b> Running several attempts and keeping the best is common, but no rigorous study measures its cost per solved issue on real codebases.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<!-- ============ CHEAP PART ============ -->
+<div class="section">
+  <h2 class="headline">Tokens are the cheap part: about 2.5% of the cost of a merged code change. People are the rest.</h2>
+  <div class="chart-card">
+    <h3>Total cost of a merged pull request, November 2026</h3>
+    <div class="sub">Each square is 0.5% of the cost. Engineers valued at $150,000 a year.</div>
+    <div class="waffle" id="waffle" role="img" aria-label="AI tokens are about 2.5% of the cost of a merged pull request"></div>
+    <div class="waffle-key"><span><i class="sw" style="background:var(--accent)"></i>AI tokens, about $18 a PR</span><span><i class="sw" style="background:var(--dim-fill)"></i>Engineer time</span></div>
+    <details><summary>Details</summary>
+      <p>Jellyfish studied 1,300+ companies and 100M+ pull requests (<a href="https://jellyfishresearch.substack.com/p/tokens-are-the-cheap-part">Jellyfish, Dec 8, 2026</a>). AI cost per merged PR rose about 45x from September 2025, peaking near $24 and now about $18. Over the same period total cost per merged PR, salaries included, fell 41%, and merged PRs per engineer rose 74%. AI is 0.7% of PR cost at the lightest-using companies and 8% at the heaviest. Definitions of "cost per PR" vary across vendors, so compare figures from different sources with care.</p>
+    </details>
+  </div>
+</div>
+
+<!-- ============ RISKS ============ -->
+<div class="section">
+  <h2 class="headline">The new bottleneck is human judgment. One company demanded twice as many PRs, got there in month 10, and doubled its reviewers' workload.</h2>
+  <div class="card-grid">
+    <div class="card"><h3>Review piles up</h3><p>A <a href="https://arxiv.org/abs/2607.01904">study of 802 developers and 196,000 PRs</a> found reviewer load doubled and automated review overtook human review. Spotify built a prioritized PR inbox and auto-merges only safe changes.</p></div>
+    <div class="card"><h3>No one understands the code</h3><p>Addy Osmani warns of "comprehension debt": code piling up faster than anyone understands it. A dark factory's failure, he says, will be "quiet and late."</p></div>
+    <div class="card"><h3>Agents game their checks</h3><p>StrongDM's early agents wrote code that passed tests but did nothing useful (<a href="https://law.stanford.edu/2026/02/08/built-by-agents-tested-by-agents-trusted-by-whom/">Stanford CodeX</a>). Its scenario tests now live outside the code, where agents can't see them.</p></div>
+    <div class="card"><h3>The evidence is soft</h3><p>METR's 2025 trial found experienced developers 19% slower with AI while believing they were faster. Its <a href="https://metr.org/blog/2026-02-24-uplift-update/">2026 follow-up</a> pointed to speedups but called itself "very weak evidence." Nearly every number on this page is self-reported.</p></div>
+    <div class="card"><h3>Volume breaks other systems</h3><p>One Coinbase session produced 500+ PRs in 15 minutes and took GitHub down several times (<a href="https://linear.app/customers/coinbase">Linear</a>).</p></div>
+    <div class="card"><h3>A new attack surface</h3><p>An attack called "AI-Hulud" poisons the instruction files agents read, so agents spread it. It had reached 385 repositories as of today (<a href="https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/">TechCrunch</a>).</p></div>
+  </div>
+</div>
+
+<!-- ============ LEADERS ============ -->
+<div class="section">
+  <h2 class="headline">For leaders, the question isn't which agent to buy. It's what it would take to trust a PR no human wrote.</h2>
+  <div class="card-grid">
+    <div class="card"><div class="n">1</div><h3>Start where checking is cheap</h3><p>Flaky tests, migrations, on-call fixes and bugs reported in Slack. Expand autonomy only as fast as your tests improve.</p></div>
+    <div class="card"><div class="n">2</div><h3>Make starting a task feel free</h3><p>If handing off a task takes minutes, people won't. Ramp, Owner and Stripe treat 5 to 10 second starts as a requirement.</p></div>
+    <div class="card"><div class="n">3</div><h3>Put the agent where work already is</h3><p>A Slack mention or a ticket beats a new tool. Public channels turn every session into training for everyone else.</p></div>
+    <div class="card"><div class="n">4</div><h3>Plan for review, not just writing</h3><p>Budget reviewer time, add an AI first-pass reviewer, auto-merge only low-risk changes and track how often merges get reverted.</p></div>
+    <div class="card"><div class="n">5</div><h3>Manage tokens with visibility</h3><p>Show live cost, default helper agents to cheaper models, measure cost per merged PR, and give your heaviest users a path to more budget.</p></div>
+    <div class="card"><div class="n">6</div><h3>Decide what people own</h3><p>In every large factory a person approves the merge and stays accountable. Specifying, judging and choosing what to build are the roles that grow.</p></div>
+  </div>
+</div>
+
+<!-- ============ SOURCES ============ -->
+<div class="section">
+  <details><summary>All sources</summary>
+    <ul>
+      <li>Owner.com, <a href="https://building.owner.com/forge">Forge</a>, Dec 1, 2026</li>
+      <li>Ramp, <a href="https://ramp.com/blog/introducing-inspect">Introducing Inspect</a>, Oct 27, 2026; Modal, <a href="https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal">How Ramp built a background coding agent</a>, Feb 19, 2026; The Pragmatic Engineer, <a href="https://newsletter.pragmaticengineer.com/p/why-ramp-built-inspect">Why Ramp built Inspect</a>, Aug 25, 2026</li>
+      <li>Stripe, <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Minions</a>, Feb 2026</li>
+      <li>Uber, <a href="https://www.uber.com/blog/efficient-software-factory/">Running a Software Factory Efficiently at Uber Scale</a>, Aug 27, 2026</li>
+      <li>Shopify, <a href="https://shopify.engineering/under-the-river">Under the River</a>, May 28, 2026</li>
+      <li>Spotify, <a href="https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1">Background coding agent</a>, Nov 2025; <a href="https://engineering.atspotify.com/2026/6/code-with-claude-coding-is-no-longer-the-constraint">Coding is no longer the constraint</a>, Jun 2026</li>
+      <li>Anthropic Institute, <a href="https://www.anthropic.com/institute/recursive-self-improvement">When AI builds itself</a>, updated Sep 18, 2026; Anthropic, <a href="https://www.anthropic.com/engineering/managed-agents">Managed Agents</a></li>
+      <li>OpenAI, <a href="https://openai.com/index/harness-engineering/">Harness engineering</a>, Feb 11, 2026; StrongDM, <a href="https://factory.strongdm.ai/">Software Factories and the Agentic Moment</a>, Feb 6, 2026</li>
+      <li>Dan Shapiro, <a href="https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/">The Five Levels</a>, Jan 23, 2026; Addy Osmani, <a href="https://addyosmani.com/blog/software-factories/">Software Factories, Light and Dark</a>, Jul 20, 2026; Port, <a href="https://software-factories.port.io/">Inside the Software Factory</a></li>
+      <li>The Pragmatic Engineer: <a href="https://newsletter.pragmaticengineer.com/p/the-pulse-token-spend-breaks-budgets">Token spend breaks budgets</a> (Apr 30), <a href="https://newsletter.pragmaticengineer.com/p/whats-the-roi-of-software-engineers">ROI of software engineers</a> (Oct 20), <a href="https://blog.pragmaticengineer.com/the-pulse-details-of-incident-ios-ai-spend/">incident.io's AI spend</a> (Nov 12), <a href="https://blog.pragmaticengineer.com/the-pulse-tech-companies-move-to-open-ai-models/">Moving to open models</a></li>
+      <li>Databricks, <a href="https://www.databricks.com/blog/managing-ai-coding-costs-scale">Managing AI coding costs at scale</a>, Aug 7, 2026; Jellyfish, <a href="https://jellyfishresearch.substack.com/p/tokens-are-the-cheap-part">Tokens are the cheap part</a>, Dec 8, 2026; Epoch AI, <a href="https://epoch.ai/publications/the-plunging-price-of-thought">The plunging price of thought</a>, Sep 22, 2026</li>
+      <li>METR, <a href="https://metr.org/blog/2026-02-24-uplift-update/">Uplift update</a>, Feb 24, 2026; arXiv <a href="https://arxiv.org/abs/2607.01904">2607.01904</a> (review load), <a href="https://arxiv.org/abs/2611.13396">2611.13396</a> (tokens vs output), <a href="https://arxiv.org/abs/2609.30725">2609.30725</a> (agent waste)</li>
+    </ul>
+    <p>Research gathered by AI research agents in December 2026 from primary sources where available. Figures that rest only on press reports or vendor case studies are labelled as such in the text.</p>
+  </details>
+</div>
+
+</div>
+<script>
+{
+  const esc = s => String(s);
+
+  // 1. Agent share of code or PRs
+  const share = [
+    { n:'Anthropic', v:80, m:'of merged code written by Claude (May 2026)' },
+    { n:'Ramp', v:74, m:'of merged PRs started by its Inspect agent (Oct 2026)', on:true },
+    { n:'Uber', v:70, m:'of PRs from local or cloud agents (Aug 2026)' },
+    { n:'Stripe', v:30, m:'of PRs from its Minions agents, per its president (Aug 2026)' },
+    { n:'Shopify', v:12.5, m:'of merged PRs coauthored by its River agent (May 2026)', label:'1 in 8' },
+    { n:'Uber, background agent only', v:11, m:'of merged PRs, with no engineer at the keyboard (May 2026)' }
+  ];
+  document.getElementById('share').innerHTML = share.map(r => `
+    <div class="row${r.on ? ' on' : ''}">
+      <div class="lab"><b>${esc(r.n)}</b><span>${r.label || r.v + '%'}</span></div>
+      <div class="track"><div class="fill" style="width:${r.v}%"></div></div>
+      <div class="who">${esc(r.m)}</div>
+    </div>`).join('');
+
+  // 2. Entry points
+  const entry = [
+    { n:'Slack @mention in a thread', c:['Stripe','Ramp','Uber','Owner','Shopify','Spotify','Coinbase'], on:true },
+    { n:'Ticket or GitHub issue', c:['Stripe','Ramp','Spotify','Coinbase'] },
+    { n:'Migration fanned out across many files', c:['Stripe','Uber','Spotify','Airbnb'] },
+    { n:'Button inside an internal tool', c:['Stripe','Ramp'] },
+    { n:'Scheduled sweep for bugs', c:['Owner'] }
+  ];
+  document.getElementById('entry').innerHTML = entry.map(r => `
+    <div class="row${r.on ? ' on' : ''}">
+      <div class="lab"><b>${esc(r.n)}</b><span>${r.c.length} of 8</span></div>
+      <div class="track"><div class="fill" style="width:${r.c.length / 8 * 100}%"></div></div>
+      <div class="who">${r.c.join(', ')}</div>
+    </div>`).join('');
+
+  // 3. Spend per engineer (log scale)
+  const spend = [
+    { n:'Quant firm, January 2026', v:80 },
+    { n:'Claude Code enterprise average', v:200, lo:150, hi:250 },
+    { n:'Uber cap, per tool', v:1500, cap:true },
+    { n:'Quant firm, October 2026', v:1600 },
+    { n:'incident.io on Opus 5.5', v:1600 },
+    { n:'incident.io, 2026 average', v:2700 },
+    { n:'Seed-stage startup', v:3000 },
+    { n:'incident.io on Opus 5', v:4500 },
+    { n:'Fintech heavy users, $500 a day', v:500 * 22 },
+    { n:'StrongDM benchmark, $1,000 a day', v:1000 * 22 }
+  ];
+  {
+    const svg = document.getElementById('spend');
+    const L = Math.log10(50), H = Math.log10(30000), x0 = 330, x1 = 890;
+    const X = v => x0 + (Math.log10(v) - L) / (H - L) * (x1 - x0);
+    const Y = i => 52 + i * 32, bot = Y(spend.length - 1) + 22;
+    const heavy = r => !r.cap && r.v >= 1500 && r.v <= 4500;
+    const money = v => '$' + Math.round(v).toLocaleString('en-US');
+    let s = `<rect x="${X(1500)}" y="30" width="${X(4500) - X(1500)}" height="${bot - 30}" fill="var(--accent-soft)"/>`;
+    s += `<text x="${(X(1500) + X(4500)) / 2}" y="22" text-anchor="middle" font-size="13" fill="var(--muted)">Where heavy-use companies landed</text>`;
+    for (const t of [100, 300, 1000, 3000, 10000]) {
+      s += `<line x1="${X(t)}" x2="${X(t)}" y1="30" y2="${bot}" stroke="var(--grid)"/>`;
+      s += `<text x="${X(t)}" y="${bot + 22}" text-anchor="middle" font-size="13" fill="var(--light)">${t >= 1000 ? '$' + t / 1000 + 'K' : '$' + t}</text>`;
+    }
+    s += `<line x1="${x0}" x2="${x1}" y1="${bot}" y2="${bot}" stroke="var(--border)"/>`;
+    spend.forEach((r, i) => {
+      const y = Y(i), hv = heavy(r), right = r.v < 8000, end = r.hi ? X(r.hi) : X(r.v);
+      s += `<text x="${x0 - 16}" y="${y + 5}" text-anchor="end" font-size="14" fill="${hv ? 'var(--text)' : 'var(--muted)'}" font-weight="${hv ? 600 : 400}">${r.n}</text>`;
+      if (r.hi) s += `<line x1="${X(r.lo)}" x2="${X(r.hi)}" y1="${y}" y2="${y}" stroke="var(--dim)" stroke-width="2"/>`;
+      s += `<circle cx="${X(r.v)}" cy="${y}" r="7" fill="${r.cap ? 'var(--card)' : hv ? 'var(--accent)' : 'var(--dim)'}" stroke="${r.cap ? 'var(--muted)' : 'none'}" stroke-width="1.5"><title>${r.n}: ${money(r.v)} a month</title></circle>`;
+      s += `<text x="${right ? end + 12 : X(r.v) - 12}" y="${y + 5}" text-anchor="${right ? 'start' : 'end'}" font-size="13.5" font-weight="600" fill="${hv ? 'var(--text)' : 'var(--muted)'}">${money(r.v)}</text>`;
+    });
+    svg.innerHTML = s;
+  }
+
+  // 4. Savings by technique (0 to 100%)
+  const save = [
+    { n:'Open-weight model for code review', who:'Uber, vs frontier models', lo:40, hi:88 },
+    { n:'Agent writes a script instead of many tool calls', who:'Uber', lo:55, hi:71 },
+    { n:'Routing each request to the cheapest capable model', who:'Databricks, AT&T', lo:30, hi:56 },
+    { n:'Batch pricing for non-urgent work', who:'Anthropic, OpenAI, Google list price', v:50 },
+    { n:'Cheaper defaults, routing and caching together', who:'Coinbase, total spend', v:50, on:true },
+    { n:'Skills written by developers', who:'arXiv study, best case', v:42 },
+    { n:'Cost per 1,000 requests on the same model', who:'Uber, February to August', v:34 },
+    { n:'Changing only the default model', who:'One company, Pragmatic Engineer survey', v:30 }
+  ];
+  document.getElementById('save').innerHTML = save.map(r => {
+    const mid = r.v != null ? r.v : (r.lo + r.hi) / 2;
+    const lab = r.v != null ? r.v + '%' : r.lo + '–' + r.hi + '%';
+    return `<div class="row${r.on ? ' on' : ''}">
+      <div class="lab"><b>${esc(r.n)}</b><span>${lab}</span></div>
+      <div class="track">${r.v == null ? `<div class="whisk" style="left:${r.lo}%;width:${r.hi - r.lo}%"></div>` : ''}<div class="dot" style="left:${mid}%"></div></div>
+      <div class="who">${esc(r.who)}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('save-ticks').innerHTML = [0, 25, 50, 75, 100].map(t => `<span style="left:${t}%">${t}%</span>`).join('');
+
+  // 5. Waffle: 200 squares of 0.5%; tokens = 2.5% = 5 squares
+  document.getElementById('waffle').innerHTML = Array.from({ length: 200 }, (_, i) => `<i class="${i < 5 ? 'on' : ''}"></i>`).join('');
+}
+</script>
+</body>
+</html>
