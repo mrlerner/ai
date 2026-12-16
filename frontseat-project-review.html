@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Seat Project Review, April 2023 – December 2026</title>
+<style>
+  :root {
+    --bg: #faf9f6; --surface: #fff; --fg: #1d2029; --muted: #646a78; --line: #e2dfd8;
+    --accent: #2b5797; --dave: #7a4fb0; --civic: #2b7a62; --mike: #b5652a;
+    --gov: #2b5797; --product: #8a6d1f;
+    font-family: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16181d; --surface: #1e2128; --fg: #e8e9ec; --muted: #9aa0ad; --line: #2e323b;
+      --accent: #7da6e6; --dave: #b493e0; --civic: #6cc4a6; --mike: #e6a06d; --gov: #7da6e6; --product: #d6b860; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.45; }
+  main { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.15; margin: 0 0 10px; }
+  .lead { font-size: 17px; color: var(--muted); max-width: 760px; margin: 0 0 8px; }
+  .meta { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+  nav.jump { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+  nav.jump a { text-decoration: none; color: var(--fg); background: var(--surface); border: 1px solid var(--line);
+    padding: 8px 14px; border-radius: 999px; font-size: 14px; }
+  nav.jump a b { color: var(--accent); }
+  section { margin-bottom: 56px; }
+  .sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    border-bottom: 2px solid var(--fg); padding-bottom: 8px; margin-bottom: 4px; }
+  h2 { font-family: Georgia, serif; font-size: 26px; margin: 0; }
+  h2 .count { color: var(--muted); font-weight: normal; font-size: 18px; }
+  .controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+  .controls button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--surface);
+    color: var(--fg); padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+  .controls button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .controls .sep { width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+  .sub { font-size: 14px; color: var(--muted); margin: 10px 0 6px; }
+  .year { font-family: Georgia, serif; font-size: 20px; font-weight: bold; margin: 26px 0 4px; color: var(--muted); }
+  .row { display: grid; grid-template-columns: 128px 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .when { font-size: 13px; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .name { font-weight: 650; font-size: 16px; }
+  .name a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .name a:hover { text-decoration-color: var(--accent); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
+    padding: 1px 7px; border-radius: 4px; margin-left: 8px; vertical-align: 2px; border: 1px solid currentColor; }
+  .tag.dave { color: var(--dave); } .tag.civic { color: var(--civic); } .tag.mike { color: var(--mike); }
+  .tag.gov { color: var(--gov); } .tag.product { color: var(--product); }
+  .what { margin: 3px 0 0; }
+  .detail { margin: 5px 0 0; font-size: 14px; color: var(--muted); }
+  .detail b { color: var(--fg); font-weight: 600; }
+  .empty { color: var(--muted); padding: 20px 0; }
+  footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; gap: 4px; }
+    h1 { font-size: 28px; }
+  }
+  /* AI-coding infographic */
+  .viz { --s1:#257de0; --s2:#f47230; --tip-bg:#fff; margin: 0 0 44px; }
+  @media (prefers-color-scheme: dark) { .viz { --s1:#338ced; --s2:#e76624; --tip-bg:#262a33; } }
+  .h1date { font-size: 22px; font-weight: normal; color: var(--muted); }
+  h1 { margin-bottom: 28px !important; }
+  .viz h2 { font-size: 26px; line-height: 1.2; margin: 0 0 16px; border-bottom: 2px solid var(--fg); padding-bottom: 8px; }
+  .viz .dek { color: var(--muted); max-width: 760px; margin: 0 0 20px; font-size: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .tile .lab { font-size: 13px; color: var(--muted); }
+  .tile .val { font-size: 26px; font-weight: 650; margin: 4px 0 2px; letter-spacing: -.01em; }
+  .tile .val .arrow { color: var(--muted); font-weight: 400; margin: 0 4px; }
+  .tile .delta { font-size: 13px; color: var(--fg); }
+  .tile .delta b { font-weight: 650; }
+  .legend { display: flex; gap: 18px; font-size: 13px; color: var(--fg); margin: 0 0 8px; flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; background: var(--c); }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .chart { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 8px; position: relative; }
+  .chart h3 { font-size: 15px; margin: 0 0 2px; }
+  .chart .cdek { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart text { font-family: inherit; fill: var(--muted); font-size: 11px; }
+  .chart text.end { fill: var(--fg); font-size: 12px; font-weight: 600; }
+  .chart text.end tspan.sub { font-weight: 400; fill: var(--muted); }
+  .chart text.note { fill: var(--fg); font-size: 11px; }
+  .chart .grid line { stroke: var(--line); stroke-width: 1; }
+  .chart .hair { stroke: var(--muted); stroke-width: 1; }
+  .tip { position: absolute; pointer-events: none; background: var(--tip-bg); color: var(--fg); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.4; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    max-width: 260px; opacity: 0; transition: opacity .1s; z-index: 2; }
+  .tip .t { font-weight: 650; margin-bottom: 3px; }
+  .tip .r { display: flex; gap: 6px; align-items: baseline; margin-top: 3px; }
+  .tip .sw { width: 10px; height: 3px; border-radius: 2px; flex: none; position: relative; top: -2px; }
+  .tip .n { color: var(--muted); }
+  .vizfoot { font-size: 13px; color: var(--muted); margin: 12px 0 0; max-width: 860px; }
+  .viz details { margin-top: 12px; font-size: 13px; }
+  .viz summary { cursor: pointer; color: var(--accent); }
+  .viz table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; width: 100%; max-width: 760px; }
+  .viz th, .viz td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  .viz th:first-child, .viz td:first-child, .viz th:nth-child(2), .viz td:nth-child(2), .viz th:nth-child(5), .viz td:nth-child(5) { text-align: left; }
+  @media (max-width: 760px) { .tiles, .charts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Front Seat Project Review<br><span class="h1date">April 2023 – December 2026</span></h1>
+
+  <section class="viz" id="ai-coding">
+    <h2>Pre-AI with Dave vs. Matt with AI</h2>
+    <p class="dek">Working alone with AI, Matt builds about 5× what he and Dave built together, or about 10× per person.</p>
+    <div class="tiles">
+      <div class="tile"><div class="lab">Prototypes per month</div><div class="val">0.6<span class="arrow">→</span>2.4</div><div class="delta"><b>4×</b> as many</div></div>
+      <div class="tile"><div class="lab">Project complexity</div><div class="val">6,400<span class="arrow">→</span>84,400</div><div class="delta"><b>13×</b> lines of code a month, best 3 months</div></div>
+      <div class="tile"><div class="lab">Most complex project</div><div class="val">5,300<span class="arrow">→</span>99,000</div><div class="delta">lines: <b>VoterBowl</b> vs. <b>Wake</b></div></div>
+    </div>
+    <div class="legend"><span style="--c:var(--s1)">With Dave, Apr 2023 – Apr 2025</span><span style="--c:var(--s2)">Matt + AI, Jan – Dec 2026</span></div>
+    <div class="charts">
+      <div class="chart" id="chartP"><h3>Prototypes, running total</h3><p class="cdek">By month of work.</p></div>
+      <div class="chart" id="chartL"><h3>Project complexity, running total</h3><p class="cdek">Lines of code, by month of work.</p></div>
+    </div>
+    <details><summary>How we measured, and the numbers by month</summary><p class="vizfoot">Project complexity is lines of code, leaving out data files, vendored libraries, scraped pages and lockfiles. The complexity tile uses git history to count code written in each side's three most productive months: Dave's were Apr 2023 (Engage-o-tron, 7,300 lines), Jan 2024 (CountMore and vs. Trump, 5,800) and May 2024 (VoterBowl, 6,200); Matt + AI's were Apr 2026 (Wake, 124,100), May 2026 (Wake and A-Hole Remover, 73,900) and Nov 2026 (Orca Borca, Public Places Pledge and Idea Generator, 55,100). Counting only code that was kept rather than everything written, it is 4,800 vs. 60,300 a month, still 13×. In the running-total chart, each project's code as it stands today is added all at once, in the month the project began. Code survives for 7 of the 14 Dave-era prototypes and 22 of Matt's 26; the rest count as zero. Dave's first Engage-o-tron commit may include earlier work, and AI-written code runs wordier than Dave's hand-written Django and Astro, so lines somewhat overstate the gap.</p><div id="vizTable"></div></details>
+  </section>
+
+  <nav class="jump">
+    <a href="#built"><b id="nBuilt"></b> things we prototyped</a>
+    <a href="#ideas"><b id="nIdeas"></b> things we discussed but never built</a>
+  </nav>
+
+  <section id="built">
+    <div class="sechead">
+      <h2>1. Front Seat projects <span class="count" id="cBuilt"></span></h2>
+      <div class="controls" data-list="built">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="dave">With Dave</button>
+        <button data-filter="civic">Civic</button>
+        <button data-filter="mike">For Mike</button>
+        <span class="sep"></span>
+        <button data-sort="asc">Oldest first</button>
+        <button data-sort="desc" aria-pressed="true">Newest first</button>
+      </div>
+    </div>
+    <p class="sub">Anything we prototyped, live or shelved. Dates are when work started.</p>
+    <div id="builtList"></div>
+  </section>
+
+  <section id="ideas">
+    <div class="sechead">
+      <h2>2. Discussed but never built <span class="count" id="cIdeas"></span></h2>
+      <div class="controls" data-list="ideas">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="civic">Civic</button>
+        <button data-filter="gov">Government &amp; elections</button>
+        <button data-filter="product">Products &amp; AI tools</button>
+        <span class="sep"></span>
+        <button data-sort="asc">Oldest first</button>
+        <button data-sort="desc" aria-pressed="true">Newest first</button>
+      </div>
+    </div>
+    <p class="sub">Ideas that never got past a doc or a conversation. Dates are when the idea was raised.</p>
+    <div id="ideasList"></div>
+  </section>
+
+  <footer>
+    Left out: Matt's personal projects (surf, fishing, hunting, family finance and health) and his consulting work.
+    The 2025 encampment notebook (front-seat/notebooks) is linked in email but no longer visible on GitHub.
+  </footer>
+</main>
+
+<script>
+// d = sort key (YYYY-MM). "0000" sorts as "Earlier".
+const BUILT = [
+  { d:"2023-04", when:"Apr 2023 – Mar 2024", tag:"dave", name:"Engage-o-tron", link:"https://github.com/front-seat/engage", what:"scc.frontseat.org: GPT-3.5 summaries of Seattle City Council agendas, crawled from Legistar.", end:"Idle.", rerun:"Strongest candidate: read every agenda, vote and public comment since 2023 and profile each councilmember's coalition before the 2027 races." },
+  { d:"2023-09", when:"Sep – Oct 2023", tag:"dave", name:"CDP-Summarize", link:"https://github.com/front-seat/cdp-summarize", what:"Summaries of Council Data Project meeting transcripts.", end:"Folded into Engage-o-tron.", rerun:"Rerun with Engage-o-tron." },
+  { d:"2023-12", when:"Dec 2023 – Jan 2024", tag:"dave", name:"Donor contact matching", what:"Dave matched contact lists to FEC contribution records; Matt compared notes with Numero.ai.", end:"Identity linking was the sticking point; settled on manual review of CSVs.", rerun:"Models now handle fuzzy identity matching well." },
+  { d:"2024-01", when:"Jan – Mar 2024", tag:"dave", name:"vs. Trump fund", link:"https://github.com/front-seat/vstrump", what:"A researched donation strategy to keep Trump out of the White House.", end:"Domain cancelled Jan 2025.", rerun:"Matt's 2026 midterm page is the successor." },
+  { d:"2024-01", when:"Jan – Aug 2024", tag:"dave", name:"CountMore", link:"https://github.com/front-seat/countmore", what:"Students see whether their vote counts more in their home state or their school state.", end:"Domain killed Dec 2025.", rerun:"2028 rerun." },
+  { d:"2024-03", when:"to Mar 2024", tag:"dave", name:"EatRight.ai", what:"AI meal and nutrition suggestions, sent by weekly email.", end:"Demos stopped by Mar 2024; domain dropped Apr 2025. Matt: competing with foundation models needs \"a very specialized approach.\"", rerun:"None." },
+  { d:"2024-03", when:"Mar – May 2024", tag:"dave", name:"VoterBowl", link:"https://github.com/front-seat/voterbowl", what:"College students win gift cards for checking that they're registered to vote.", end:"Hosting shut Dec 2024; $1,049 gift-card balance left over.", rerun:"2028 rerun with AI-driven outreach." },
+  { d:"2024-07", when:"Jul 2024 – May 2025", tag:"dave", name:"voter-tools", link:"https://github.com/front-seat/voter-tools", what:"Dave's Python library and CLI to check registration and register online in key states.", end:"Published on PyPI; idle.", rerun:"Base for a 2028 voter agent." },
+  { d:"2024-08", when:"Aug 2024 – Nov 2025", tag:"dave", name:"VoteAmerica site and API", link:"https://github.com/front-seat/turnout", what:"VoteAmerica's www and turnout code, held in the front-seat org; Dave is a contributor.", end:"Front Seat's role isn't described in email.", rerun:"Ask Dave." },
+  { d:"2024-11", when:"Nov – Dec 2024", tag:"dave", name:"TrumpDOGE ideas board", what:"Public board where people suggested and voted on ideas for D.O.G.E.", end:"72 votes. Mike: \"the losers telling the winners what to do.\" Taken down.", rerun:"None." },
+  { d:"2024-12", when:"Dec 2024 – Mar 2025", tag:"dave", name:"Litter cleanups and field visits", what:"Cleanups in SLU and Cascade, visits to the most-reported dump sites, and a trash-watching camera.", end:"Hot spots turned out to be homelessness; camera put on hold.", rerun:"The camera is now cheap with vision models." },
+  { d:"2024-12", when:"Dec 2024 – now", tag:"dave", name:"Unsheltered Seattle", link:"https://unsheltered.davepeck.org/", what:"Daily map of ~108k Find It, Fix It encampment reports plus 911 calls, with Portland-style no-camping zones around schools and parks.", end:"Still updating daily. Demoed to city OED and Mike's investor group; the Seattle Times, mayor and second-city next steps never happened.", rerun:"Add who is accountable for each zone and a Denver benchmark; publish a monthly report card." },
+  { d:"2025-01", when:"Jan – Mar 2025", tag:"dave", name:"Homelessness listening tour", what:"About 20 meetings: the city (Burgess, CTO Rob Lloyd, OED, the Mayor's analytics office), providers (CCS, ETS, Pallet, KCRHA) and advocates.", end:"Mostly learning. Matt: fentanyl is \"a philanthropic opportunity, not a Front Seat project.\"", rerun:"AI-built stakeholder map from the tracker and notes." },
+  { d:"2025-04", when:"Apr 2025", tag:"dave", name:"Social scheduling app (helloalmo.com)", what:"Lunch-scheduling \"human connection\" prototype.", end:"Matt: \"not edgy enough or 10X enough.\" Domain dropped Dec 2025.", rerun:"Low." },
+  { d:"2026-01", when:"Jan 2026", tag:"mike", name:"Video intake tool", what:"Recorded patient interviews, transcribed and categorized by AI.", end:"Prototype.", rerun:"" },
+  { d:"2026-01", when:"Jan – Jul 2026", tag:"mike", name:"UW Long COVID clinic website", what:"Discovery work on the clinic's site, a grant commitment.", end:"Mike: \"a dead end\" (under 1,000 visitors a month).", rerun:"" },
+  { d:"2026-02", when:"Feb – Mar 2026", tag:"mike", name:"Trial of One health coach", what:"Telegram agent for symptom and medication tracking, Whoop data and patient summaries.", end:"A month of daily use; Mike wanted it to \"take charge.\" Fed into Wake.", rerun:"" },
+  { d:"2026-03", when:"Mar – Apr 2026", tag:"civic", name:"Getting Sick Alert", link:"https://mrlerner.github.io/getting-sick-alert/", what:"Wearable data flagged illness 2–3 days before symptoms, for Matt and Mike.", end:"Matt: trivial for Whoop or Apple to add.", rerun:"None." },
+  { d:"2026-04", when:"Apr 2026", tag:"civic", name:"AI analysis pages", link:"https://mrlerner.github.io/ai/mythos-dashboard.html", what:"Mythos system card dashboard, AI Index 2026, and \"The Ledger\" prediction-market paper.", end:"Mike: the goal is to \"find political alliances… or markets.\"", rerun:"Low." },
+  { d:"2026-04", when:"Apr – May 2026", tag:"mike", name:"Wake sleep app", what:"iPhone sleep coach on Apple Health data; Front Seat's Apple developer account revived for it.", end:"TestFlight beta, then shelved: \"a marketing slog in the wellness space.\"", rerun:"" },
+  { d:"2026-05", when:"May 2026", tag:"civic", name:"Two Screens for Teachers archive", link:"https://twoscreensforteachers.org/", what:"Moved the old site off Squarespace.", end:"Archived. Mike: \"its moment has passed.\"", rerun:"None." },
+  { d:"2026-05", when:"May – Sep 2026", tag:"mike", name:"A-Hole Remover", link:"https://www.aholeremover.com/", what:"Joke app that erases a person from a photo.", end:"Live.", rerun:"" },
+  { d:"2026-06", when:"Jun – Oct 2026", tag:"mike", name:"Care site for Erin", what:"Recipes, communication cards and care-team roles.", end:"Published; limited adoption by aides.", rerun:"" },
+  { d:"2026-07", when:"Jul – Aug 2026", tag:"mike", name:"$5/month payroll-tax filing", what:"Mike's idea: an agent that files payroll taxes for WA micro-employers (nannies, one-person orgs like Front Seat) instead of $100+/month QuickBooks. Feasibility study and product plan written Jul 30; Front Seat payroll moved to a new system in August.", end:"Research says feasible at $9–15/month, with support cost as the make-or-break. Not built.", rerun:"Concierge test: file Front Seat's own Q4 taxes with an agent in January." },
+  { d:"2026-08", when:"Aug – Sep 2026", tag:"mike", name:"NYC events daily brief", what:"Daily email of NYC events and Resy openings.", end:"Mike runs it in the cloud; novelty is the open problem.", rerun:"" },
+  { d:"2026-08", when:"Aug – Oct 2026", tag:"mike", name:"Delegation engine and EA handoff", what:"Mari's SOPs turned into a handoff guide for Serena, plus a workspace that routes tasks to Mike, AI, Matt or Serena.", end:"Handoff done; the engine \"flopped\" in the Oct 2 test.", rerun:"" },
+  { d:"2026-08", when:"Aug – Dec 2026", tag:"mike", name:"Google Cloud billing cleanup", what:"Closing an orphaned Front Seat payments profile.", end:"Refund won; projects deleted Dec 2.", rerun:"" },
+  { d:"2026-09", when:"Sep 2026", tag:"mike", name:"Furniture page", what:"Consignment and giveaway page for the move.", end:"Done.", rerun:"" },
+  { d:"2026-09", when:"Sep 2026", tag:"civic", name:"San Francisco public disorder memo", what:"What SF has tried; sent to Mike and Dave.", end:"Done.", rerun:"Fold into the pledge." },
+  { d:"2026-10", when:"Oct 2026", tag:"civic", name:"Midterm giving shortlist", link:"https://mrlerner.github.io/ai/midterms.html", what:"The top races to give to.", end:"Done.", rerun:"2028 version." },
+  { d:"2026-10", when:"Oct 2026", tag:"civic", name:"Denver vs. Seattle homelessness", link:"https://mrlerner.github.io/ai/denver-vs-seattle-homelessness.html", what:"Why Denver's locked-door room offer worked and Seattle's approach hasn't.", end:"Mike: \"what's stopping Seattle?\"", rerun:"Answer that with a players-and-incentives model." },
+  { d:"2026-10", when:"Oct – Nov 2026", tag:"civic", name:"Crosswalk Watch", link:"https://crosswalkwatch.org/seattle/", what:"Where Seattle needs crosswalks, with neighbor voting, flag ordering and grants.", end:"Live; no more work planned (SDOT capacity is the limit).", rerun:"Add traffic volumes; target SDOT's budget process." },
+  { d:"2026-10", when:"Oct – Nov 2026", tag:"civic", name:"Public Places Pledge", what:"Council candidates sign or refuse a pledge to keep schools, parks and sidewalks clear, with a monthly report card.", end:"Stalled: no mechanism of power. Mike compared it to Dave's redistricting.", rerun:"Agent-based model of the 2027 council races." },
+  { d:"2026-11", when:"Nov 2026", tag:"civic", name:"Orca Borca", what:"Orca-sighting alerts for shoreline parks.", end:"Live; possible fundraiser for Orca Network.", rerun:"\"Orca speeding tickets\" from public ship data." },
+  { d:"2026-11", when:"Nov – Dec 2026", tag:"civic", name:"Front Seat Idea Generator", what:"Daily pipeline: reads ~1,000 papers and news items, pulls out new capabilities, generates and scores ideas.", end:"Running; emails \"five worth a look.\"", rerun:"Feed it the old idea spreadsheet and the 10X list (Mike, Nov 4)." },
+  { d:"2026-11", when:"Nov – Dec 2026", tag:"civic", name:"Understanding the Exponential", link:"https://mrlerner.github.io/ai/understanding-the-exponential.html", what:"AI capability projections and 2031 scenarios.", end:"Mike: reads like \"a run-on sentence\"; the scenarios should feed idea generation.", rerun:"Wire into the Idea Generator." },
+  { d:"2026-11", when:"Nov 2026 – now", tag:"mike", name:"Wealth manager replacement", what:"Claude analysis of exported Schwab data, in place of Laird Norton.", end:"Paused; the CSV-not-PDF advice is noted.", rerun:"" },
+  { d:"2026-12", when:"Dec 2026", tag:"civic", name:"Apartment cost comparison", what:"One standard apartment building priced under ten cities' building codes.", end:"In progress.", rerun:"Feeds building-code reform." },
+  { d:"2026-12", when:"Dec 2026", tag:"civic", name:"Backyard cottage fit tool", link:"https://mrlerner.github.io/ai/cottage/", what:"Type any Seattle address: a pre-approved backyard cottage placed in 3D and checked against zoning.", end:"Built in a morning; an \"underwhelming\" demo.", rerun:"A \"30-day fast lane\" rallying cry for a candidate." },
+  { d:"2026-12", when:"Dec 2026", tag:"civic", name:"Permit speed / AI plan review", link:"https://mrlerner.github.io/ai/increasing-permit-speed.html", what:"Claude reviews real SDCI plan sets, scored against the city's own correction comments.", end:"Beats human reviewers; incentives look like a showstopper.", rerun:"Send to Alan at Sightline; model the players; give the reader to development opponents." },
+];
+
+const IDEAS = [
+  { d:"2024-12", when:"Dec 2024", tag:"civic", name:"Litter Pickup Prioritizer", by:"Mike", why:"Rank cleanup spots by foot traffic × disgust. Litter hot spots turned out to be homelessness, so we pivoted to Unsheltered." },
+  { d:"2024-12", when:"Dec 2024", tag:"civic", name:"Neighborhood champions playbook", by:"Mike", why:"A recipe for building- or employer-based cleanups with Adopt-a-Street leaderboards. Not pursued." },
+  { d:"2025-01", when:"Jan 2025", tag:"civic", name:"Real-time shelter bed availability", by:"Matt", why:"Anything Helps said the data doesn't exist and may not be in the city's interest." },
+  { d:"2025-01", when:"Jan 2025", tag:"product", name:"\"Experts for good\" collaborator network", by:"Mike", why:"Score potential experts for a civic issue from LinkedIn. Not pursued." },
+  { d:"2025-02", when:"Feb 2025", tag:"product", name:"Front Seat 10X Ideas doc", by:"Matt", why:"12 ideas, including life stories for 100M people, free buprenorphine, 100K engaged Seattleites, scam protection and AI pen pals. None pursued." },
+  { d:"2025-03", when:"Mar 2025", tag:"civic", name:"Shelter Seattle QR signs and petition", by:"Matt, Mike", why:"Signs at problem parks collecting signatures. We couldn't agree on the ask, and it was \"not 10X.\" Domains registered, signs mocked up." },
+  { d:"2025-03", when:"Mar 2025", tag:"civic", name:"\"No camping on schools\" campaign", by:"Matt", why:"Dave's map showed only a handful of encampments near schools." },
+  { d:"2025-03", when:"Mar 2025", tag:"product", name:"FlameScore", by:"Mike", why:"Rate how provocative a post or email is, \"from the founders of Walk Score.\" No clear customer." },
+  { d:"2025-03", when:"Mar – May 2025", tag:"product", name:"Local Ocean surf park in Seattle", by:"Matt", why:"Mike: the \"single biggest thing you're missing… who the market is.\" Mesa, AZ looked far easier than Seattle." },
+  { d:"2025-04", when:"Apr 2025", tag:"civic", name:"StreetCrisis.org", by:"Matt", why:"Your address, nearby encampments, housing needed, contact your officials. Dave: data journalism, \"not by itself 10x.\"" },
+  { d:"2025-04", when:"Apr 2025", tag:"civic", name:"Overlay zoning on encampment data to find shelter sites", by:"Robi Ganguly", why:"Not followed up." },
+  { d:"2025-04", when:"Apr 2025", tag:"product", name:"ALTER: personal transformation as a real-world RPG", by:"Matt", why:"Hard to get people to act in the real world; not different enough from the foundation models." },
+  { d:"2025-11", when:"Nov 2025", tag:"gov", name:"Off-year vs. consolidated municipal elections", by:"Mike", why:"Turnout gap: 44.85% (2025) vs. 81.06% (2024). Alan Durning expects no action before 2027." },
+  { d:"2025-12", when:"Dec 2025", tag:"gov", name:"Climate-risk scores: \"the rest of the Walk Score playbook\"", by:"Alan Durning", why:"Unsure we could beat First Street or ClimateCheck, and homeowners \"would go crazy.\"" },
+  { d:"2026-03", when:"Mar & Oct 2026", tag:"product", name:"Credential and password automation layer for agents", by:"Mike", why:"Dedupe, rotate and safely delegate credentials to AI. Not built." },
+  { d:"2026-04", when:"Apr 2026", tag:"gov", name:"Building-code \"DOGE redux\" with Sightline", by:"Matt", why:"The coffee was cancelled and never rescheduled. Resurfaced as the Dec 2026 permit work." },
+  { d:"2026-04", when:"Apr 2026", tag:"product", name:"Mike's April brainstorms", by:"Mike", why:"AI nutrition label, an unsaturable benchmark, agent discovery for agents, an enterprise agent-management layer. No follow-up." },
+  { d:"2026-05", when:"May 2026", tag:"gov", name:"Score existing redistricting maps", by:"Dave", why:"Not started." },
+  { d:"2026-05", when:"May 2026", tag:"gov", name:"Which candidate each LLM would vote for", by:"Matt", why:"Idea only." },
+  { d:"2026-05", when:"May & Dec 2026", tag:"product", name:"Personal cyber-hardening and agentic tech support", by:"Matt, Mike", why:"Hard to motivate: \"nothing bad has happened yet.\"" },
+  { d:"2026-05", when:"May – Jun 2026", tag:"product", name:"Strategy review skill (\"vibe strategizing\")", by:"Matt", why:"Approach sketched; not built." },
+  { d:"2026-06", when:"Jun 2026", tag:"product", name:"Mike's June brainstorms", by:"Mike", why:"A persuasion agent, \"Intelligence Carry\" (a 2+20% share for towns hosting data centers), consciousness explainers for congressional staff. No follow-up." },
+  { d:"2026-07", when:"Jul 2026", tag:"product", name:"TAM of 1 list", by:"Matt", why:"Ski forecaster, points-travel sniper, campsite finder, cyber scanner. Mike: \"what is the value add?\" Only NYC events got built." },
+  { d:"2026-10", when:"Oct 2026", tag:"gov", name:"Election protection monitor", by:"Mike", why:"A \"satellite photo\" of nine kinds of election interference. Matt saw no killer AI advantage." },
+  { d:"2026-10", when:"Oct 2026", tag:"product", name:"Offline survival model; humanitarian model thumb drives", by:"Matt, Mike", why:"No one to do the legwork and fundraising." },
+  { d:"2026-10", when:"Oct 2026", tag:"product", name:"Revoking AI memory after a collaborator leaves", by:"Mike", why:"Came from the Mari handoff. Discussion only." },
+  { d:"2026-10", when:"Oct 2026", tag:"product", name:"Front Seat token-inequality Gini coefficient", by:"Mike", why:"Using Ramp data; could go viral. Idea only." },
+  { d:"2026-10", when:"Oct 2026", tag:"civic", name:"Agent-based model of local politics", by:"Mike", why:"Aggregate budget, nonprofit, voting and candidate data to model Seattle politics. Not started." },
+  { d:"2026-10", when:"Oct 2026", tag:"civic", name:"\"Places I wish I could go\" voting site", by:"Mike", why:"Mike's twist on Crosswalk Watch (Oct 29 email): neighbors vote on the parks, school routes and sidewalks they'd use \"without drug addicts spoiling it,\" set against city encampment reports, so the city sees what voters most want cleared when not everything can be. Matt's reply: unlike crosswalks, there's nothing a neighbor can do about it themselves. Not pursued." },
+  { d:"2026-11", when:"Nov 2026", tag:"civic", name:"Political landscape map, starting with the RV-veto letter", by:"Mike", why:"Who signed, who didn't and why. Assigned to Matt on Nov 4; not built." },
+  { d:"2026-12", when:"Dec 2026", tag:"civic", name:"Give the AI plan reader to development opponents", by:"Mike", why:"So developers feel pressure to pre-check their plans. New." },
+  { d:"2026-12", when:"Dec 2026", tag:"civic", name:"Fund business improvement districts for cameras", by:"Matt", why:"The Chris Larsen model. New." },
+  { d:"2026-12", when:"Dec 2026", tag:"product", name:"Orca speeding tickets", by:"Matt", why:"An advocacy campaign from public ship (AIS) data. Idea only." },
+  { d:"2026-12", when:"Dec 2026 (idea from ~2011)", tag:"gov", name:"Trade on Dear Colleague letters as early bill signals", by:"Mike", why:"An old idea from Mike's DA days; never pursued." },
+];
+
+const TAGS = { dave:"With Dave", civic:"Civic", mike:"For Mike", gov:"Gov & elections", product:"Product" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const state = { built:{ filter:"all", sort:"desc" }, ideas:{ filter:"all", sort:"desc" } };
+
+function render(listKey) {
+  const data = listKey === "built" ? BUILT : IDEAS;
+  const { filter, sort } = state[listKey];
+  const items = data
+    .map((x, i) => ({ ...x, i }))
+    .filter(x => filter === "all" || x.tag === filter)
+    .sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : a.i - b.i) * (sort === "asc" ? 1 : -1));
+  let html = "", lastYear = null;
+  for (const x of items) {
+    const year = x.d.startsWith("0000") ? "Earlier" : x.d.slice(0, 4);
+    if (year !== lastYear) { html += `<div class="year">${year}</div>`; lastYear = year; }
+    const name = x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name);
+    const tag = `<span class="tag ${x.tag}">${TAGS[x.tag]}</span>`;
+    let body;
+    if (listKey === "built") {
+      body = `<p class="what">${esc(x.what)}</p>
+        <p class="detail"><b>Where it ended:</b> ${esc(x.end)}${x.rerun ? ` &nbsp;·&nbsp; <b>Rerun angle:</b> ${esc(x.rerun)}` : ""}</p>`;
+    } else {
+      body = `<p class="detail"><b>Raised by ${esc(x.by)}.</b> ${esc(x.why)}</p>`;
+    }
+    html += `<div class="row"><div class="when">${esc(x.when)}</div><div><div class="name">${name}${tag}</div>${body}</div></div>`;
+  }
+  document.getElementById(listKey + "List").innerHTML = html || `<p class="empty">Nothing here.</p>`;
+  document.getElementById(listKey === "built" ? "cBuilt" : "cIdeas").textContent = `(${items.length})`;
+}
+
+document.querySelectorAll(".controls").forEach(ctrl => {
+  const key = ctrl.dataset.list;
+  ctrl.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const kind = b.dataset.filter ? "filter" : "sort";
+    state[key][kind] = b.dataset[kind];
+    ctrl.querySelectorAll(`button[data-${kind}]`).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render(key);
+  });
+});
+document.getElementById("nBuilt").textContent = BUILT.length;
+document.getElementById("nIdeas").textContent = IDEAS.length;
+render("built"); render("ideas");
+
+// ---- AI-coding infographic ----
+const VIZ = {
+  daveP:[1,1,1,1,1,2,2,2,3,5,5,7,7,7,7,8,9,9,9,10,12,13,13,13,14],
+  soloP:[2,3,4,6,8,9,10,13,15,19,23,26],
+  daveL:[4641,4641,4641,4641,4641,6540,6540,6540,6540,10735,10735,16031,16031,16031,16031,20090,20090,20090,20090,20090,24194,24194,24194,24194,24194],
+  soloL:[2018,6611,7489,108999,118847,121869,122097,130715,131838,149596,186505,205349],
+  daveN:[["Engage-o-tron"],[],[],[],[],["CDP-Summarize"],[],[],[],["vs. Trump fund","CountMore"],[],["VoterBowl"],[],[],[],["voter-tools"],[],[],[],[],["Unsheltered Seattle"],[],[],[],[]],
+  soloN:[["Video intake tool"],["Trial of One health coach"],["Getting Sick Alert"],["AI analysis pages","Wake sleep app"],["Two Screens archive","A-Hole Remover"],["Care site for Erin"],["$5 payroll research"],["NYC events brief","Delegation engine"],["Furniture page"],["Midterm shortlist","Denver vs. Seattle","Crosswalk Watch","Public Places Pledge"],["Orca Borca","Idea Generator","Understanding the Exponential"],["Apartment costs","Backyard cottage tool","Permit speed"]]
+};
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const daveDate = m => { const i = 3 + m - 1; return MON[i % 12] + " " + (2023 + Math.floor(i / 12)); };
+const soloDate = m => MON[m - 1] + " 2026";
+const fmt = n => n.toLocaleString("en-US");
+const short = n => n >= 1000 ? (n >= 10000 ? Math.round(n / 1000) : (n / 1000).toFixed(1).replace(/\.0$/, "")) + "K" : String(n);
+
+function drawChart(el, cfg) {
+  const W = 520, H = 290, L = 44, R = 18, T = 14, B = 32, NS = "http://www.w3.org/2000/svg";
+  const pw = W - L - R, ph = H - T - B, X = m => L + (m - 1) / 24 * pw, Y = v => T + ph - v / cfg.max * ph;
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", cfg.aria);
+  const add = (tag, attrs, parent = svg) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+  const g = add("g", { class: "grid" });
+  cfg.ticks.forEach(v => { add("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v) }, g); add("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end" }).textContent = cfg.tick(v); });
+  [1, 6, 12, 18, 24].forEach(m => add("text", { x: X(m), y: H - 12, "text-anchor": "middle" }).textContent = m);
+  add("text", { x: W - R, y: H - 12, "text-anchor": "end" }).textContent = "";
+  add("text", { x: L + pw / 2, y: H, "text-anchor": "middle" }).textContent = "Month of work";
+  // Dave-era total reference
+  const ref = cfg.dave[cfg.dave.length - 1];
+  const path = (arr, color) => add("path", { d: arr.map((v, i) => (i ? "L" : "M") + X(i + 1).toFixed(1) + " " + Y(v).toFixed(1)).join(" "), fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  path(cfg.dave, "var(--s1)"); path(cfg.solo, "var(--s2)");
+  const dot = (m, v, color, parent = svg) => add("circle", { cx: X(m), cy: Y(v), r: 4, fill: color, stroke: "var(--surface)", "stroke-width": 2 }, parent);
+  dot(25, ref, "var(--s1)"); dot(12, cfg.solo[11], "var(--s2)");
+  const endLabel = (x, y, a, b, anchor) => { const t = add("text", { class: "end", x, y, "text-anchor": anchor }); t.textContent = a; const s = add("tspan", { class: "sub", x, dy: 14 }, t); s.textContent = b; };
+  endLabel(X(25), Y(ref) - 22, "With Dave", cfg.endDave, "end");
+  endLabel(X(12) + 8, Y(cfg.solo[11]) + 4, "Matt + AI", cfg.endSolo, "start");
+  if (cfg.note) { const n = cfg.note; if (n.mark) dot(n.m, n.mark, "var(--s2)"); const t = add("text", { class: "note", x: X(n.m) + (n.anchor === "end" ? -10 : 8), y: Y(n.v) + 4, "text-anchor": n.anchor || "start" }); t.textContent = n.text; }
+  // hover layer
+  const hair = add("line", { class: "hair", y1: T, y2: T + ph, opacity: 0 });
+  const hg = add("g", { opacity: 0 });
+  const hd = dot(1, 0, "var(--s1)", hg), hs = dot(1, 0, "var(--s2)", hg);
+  const hit = add("rect", { x: L, y: T, width: pw, height: ph, fill: "transparent" });
+  el.appendChild(svg);
+  const tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip);
+  const row = (c, label, val, names) => `<div class="r"><span class="sw" style="background:${c}"></span><span>${label}: <b>${val}</b>${names.length ? `<br><span class="n">New: ${names.join(", ")}</span>` : ""}</span></div>`;
+  const move = e => {
+    const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * W;
+    const m = Math.max(1, Math.min(25, Math.round((sx - L) / pw * 24 + 1)));
+    hair.setAttribute("x1", X(m)); hair.setAttribute("x2", X(m)); hair.setAttribute("opacity", 1); hg.setAttribute("opacity", 1);
+    hd.setAttribute("cx", X(m)); hd.setAttribute("cy", Y(cfg.dave[m - 1]));
+    const s = m <= 12; hs.style.display = s ? "" : "none";
+    if (s) { hs.setAttribute("cx", X(m)); hs.setAttribute("cy", Y(cfg.solo[m - 1])); }
+    tip.innerHTML = `<div class="t">Month ${m}</div>` +
+      (s ? row("var(--s2)", "Matt + AI, " + soloDate(m), cfg.val(cfg.solo[m - 1]), VIZ.soloN[m - 1]) : `<div class="r n">Matt + AI: not yet</div>`) +
+      row("var(--s1)", "With Dave, " + daveDate(m), cfg.val(cfg.dave[m - 1]), VIZ.daveN[m - 1]);
+    tip.style.opacity = 1;
+    const er = el.getBoundingClientRect(), px = X(m) / W * r.width + (r.left - er.left), tw = tip.offsetWidth;
+    tip.style.left = (px + 12 + tw > er.width ? px - 12 - tw : px + 12) + "px";
+    tip.style.top = (r.top - er.top + 10) + "px";
+  };
+  const leave = () => { tip.style.opacity = 0; hair.setAttribute("opacity", 0); hg.setAttribute("opacity", 0); };
+  hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move); hit.addEventListener("pointerleave", leave);
+}
+drawChart(document.getElementById("chartP"), {
+  dave: VIZ.daveP, solo: VIZ.soloP, max: 28, ticks: [0, 7, 14, 21, 28], tick: v => v,
+  val: v => v + (v === 1 ? " prototype" : " prototypes"), endDave: "14 in 25 months", endSolo: "26 in 12 months",
+  note: { m: 9, v: 17.5, mark: 15, anchor: "end", text: "Passed the Dave-era total in month 9" },
+  aria: "Running total of prototypes by month of work: 14 over 25 months with Dave, 26 over 12 months for Matt with AI."
+});
+drawChart(document.getElementById("chartL"), {
+  dave: VIZ.daveL, solo: VIZ.soloL, max: 220000, ticks: [0, 50000, 100000, 150000, 200000], tick: short,
+  val: v => fmt(v) + " lines", endDave: "24,000 lines", endSolo: "205,000 lines",
+  note: { m: 4, v: 70000, text: "Wake, the iPhone sleep app: 99,000 lines" },
+  aria: "Running total of project complexity, in lines of code, by month of work: 24,000 over 25 months with Dave, 205,000 over 12 months for Matt with AI."
+});
+(() => {
+  let h = `<table><thead><tr><th>Month</th><th>With Dave</th><th>Prototypes</th><th>Complexity (lines)</th><th>Matt + AI</th><th>Prototypes</th><th>Complexity (lines)</th></tr></thead><tbody>`;
+  for (let m = 1; m <= 25; m++) {
+    const s = m <= 12;
+    h += `<tr><td>${m}</td><td>${daveDate(m)}</td><td>${VIZ.daveP[m-1]}</td><td>${fmt(VIZ.daveL[m-1])}</td><td>${s ? soloDate(m) : "—"}</td><td>${s ? VIZ.soloP[m-1] : ""}</td><td>${s ? fmt(VIZ.soloL[m-1]) : ""}</td></tr>`;
+  }
+  document.getElementById("vizTable").innerHTML = h + "</tbody></table>";
+})();
+</script>
+</body>
+</html>
