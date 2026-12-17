@@ -109,6 +109,8 @@
   svg.chart .c-proj { fill:var(--s1-soft); stroke:var(--s1); stroke-width:1.5; stroke-dasharray:5 4; } svg.chart .c-hi { fill:var(--s1); } svg.chart .c-dim { fill:var(--dim); } svg.chart .c-soft { fill:var(--s1-soft); }
   svg.chart .brk { stroke:var(--muted); stroke-width:1.2; fill:none; }
   svg.chart .hit { fill:transparent; }
+  svg.chart .ln { fill:none; stroke:var(--s1); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+  svg.chart .xh { stroke:var(--muted); stroke-width:1; stroke-dasharray:3 3; pointer-events:none; }
 
   details.tbl { margin-top:12px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; overflow-x:auto; }
   details.tbl summary { cursor:pointer; font-size:14.5px; color:var(--blue); }
@@ -367,6 +369,27 @@
   </div></details>
 </div>
 
+<!-- ============ Appendix 2 ============ -->
+<div class="section" style="margin-top:40px">
+  <h3 class="sub">Appendix: Fewer applications, faster reviews</h3>
+  <h2 class="headline">Permit applications are down, and the city's reviews have sped up. It is too soon to tell whether the two-year wait for big buildings will follow.</h2>
+  <div class="panel">
+    <div class="chart-wrap"><svg class="chart" id="vol" viewBox="0 0 860 470" role="img" aria-label="Three panels by quarter, 2018 to 2026: building permit applications, median days to the city's first review, and median city days per later review round. Applications and review days both fall after 2022."></svg></div>
+  </div>
+  <details class="tbl"><summary>Details</summary><div class="in">
+    <div class="conf">
+      <div class="lvl">How much data, and how sure: medium for the pattern, low for the cause.</div>
+      <p><b>The data.</b> Every building permit application in the city's open "Building Permits" data since 2010 (<span data-f="n0:vol.apps2010"></span>), downloaded December 17, 2026. The city's review-time records start in April 2018, so the chart starts there: <span data-f="n0:vol.q"></span> quarters. The second half of 2026 is left out because many of those applications have not had a first review yet.<sup data-c="sdcivol"></sup></p>
+      <p><b>How sure.</b> Busier quarters had slower reviews: the correlation between applications and review days is <span data-f="r2:vol.rFirst"></span> for the first review and <span data-f="r2:vol.rLater"></span> for later rounds (1 would be a perfect match). But the data cover one boom and one bust, and other things changed in the same years, such as the move to electronic plan markup in 2022 and the 2025 permit reforms, and the data say nothing about how many reviewers the city had. So the data show the two moving together, not that fewer applications caused faster reviews. The chart's medians are mostly small permits, such as houses and remodels.</p>
+    </div>
+    <p><b>All permits.</b> In 2018–19 the city took in about <span data-f="c:vol.appsE"></span> building permit applications a quarter; since 2023, about <span data-f="c:vol.appsL"></span>. Over the same years the median first review went from about <span data-f="n0:vol.firstE"></span> days to <span data-f="n0:vol.firstL"></span>, and each later round from about <span data-f="n0:vol.laterE"></span> city days to <span data-f="n0:vol.laterL"></span>.<sup data-c="sdcivol"></sup></p>
+    <p><b>Big apartment buildings.</b> The drop is steepest here: new buildings of 20 or more homes, counted once per site, averaged <span data-f="n0:vol.bigE"></span> applications a year in 2018–21 and <span data-f="n0:vol.bigL"></span> in 2023–25. Their reviews got quicker too, but the recent counts are small.<sup data-c="sdcivol"></sup></p>
+    <table id="t6"></table>
+    <p><b>Why the two-year wait has not fallen yet.</b> Big buildings permitted in 2023–25 mostly applied in 2020–22, when the city had the most work. Of the <span data-f="n0:vol.bigAppsL"></span> big projects that applied in 2023–25, only <span data-f="n0:vol.bigIssuedL"></span> have their permits so far, so their total waits are not yet known.</p>
+    <p><b>What it means for AI review.</b> If the city reviews faster when it has less work, much of its time is spent waiting in line rather than reading plans. That is the time AI review would cut.</p>
+  </div></details>
+</div>
+
 <div class="section" style="margin-top:40px">
   <h3 class="sub">Sources</h3>
   <div class="sources"><ol id="sources"></ol></div>
@@ -469,6 +492,16 @@ const DSW = [
 ];
 const DSW_SHOW = { top:5, bottom:5, around:2 };   // fastest, slowest, and cities either side of Seattle
 
+/* Appendix 2: permit volume vs. review speed. SDCI Building Permits (76t5-zqzr), downloaded Dec 17, 2026 (applications to
+   Dec 15), research/10 section 1j. SEA_VOL: [quarter applied, Building-type applications accepted that quarter, median days
+   to the city's first review done, median city days per later review round]. Review fields start April 2018; 2026 Q3-Q4 left
+   out because many of those applications have no first review yet. */
+const SEA_VOL = [['2018Q2',1861,42.5,24.2],['2018Q3',1888,36,21],['2018Q4',1845,41.5,21.5],['2019Q1',1780,33,19.5],['2019Q2',1954,30,17],['2019Q3',1707,29,15],['2019Q4',1515,22,14],['2020Q1',1641,21,16],['2020Q2',1216,22,17],['2020Q3',1529,27,16.5],['2020Q4',1433,32,18],['2021Q1',1656,35,18.2],['2021Q2',1618,46,13.8],['2021Q3',1612,43,15.9],['2021Q4',1389,33,16],['2022Q1',1515,29,15],['2022Q2',1628,33,16.3],['2022Q3',1611,28,15],['2022Q4',1341,29,15],['2023Q1',1291,22,13.5],['2023Q2',1375,24,12],['2023Q3',1239,20,11.5],['2023Q4',1150,21,11.4],['2024Q1',1352,20,11.3],['2024Q2',1374,18,13],['2024Q3',1368,20,14],['2024Q4',1409,33,16.5],['2025Q1',1338,36,14.5],['2025Q2',1444,21,14],['2025Q3',1508,21,14],['2025Q4',1411,31,14],['2026Q1',1497,23,13],['2026Q2',1486,23,11]];
+/* SEA_BIG: new buildings of 20+ homes by year APPLIED, grouped by development site: [year, projects, homes, median first-review
+   days, projects with a first review, median city days per later round, projects with all review done, projects issued] */
+const SEA_BIG = [[2018,72,7389,83,51,39,48,64],[2019,71,7988,86,52,32,41,55],[2020,123,16693,77,86,40,75,94],[2021,74,9143,156,54,48,39,44],[2022,41,4554,98,28,31,22,23],[2023,36,6065,65,27,23,20,23],[2024,35,4477,68,24,23,8,14],[2025,21,2262,74,17,26,4,6],[2026,8,903,67,7,17,3,2]];
+const SEA_VOL_DL = { apps2010:106554 };                     /* Building-type applications since Jan 1, 2010 in the download */
+
 /* DATA-END */
 
 const SOURCES = [
@@ -478,6 +511,7 @@ const SOURCES = [
   ['sdcidata','City of Seattle open data, SDCI Building Permits (dataset 76t5-zqzr), downloaded December 11, 2026. New buildings of 20+ homes grouped by project; days from accepted application to first issue; review cycles. This project\'s arithmetic (research/10).','https://data.seattle.gov/Permitting/Building-Permits/76t5-zqzr'],
   ['auditor','Seattle Office of City Auditor, "City\'s Construction Permitting Needs More Customer Focus and Consistency," 2023, p. 19.','https://www.seattle.gov/documents/Departments/CityAuditor/auditreports/2023/ConstructionPermittingAudit_final.pdf'],
   ['seaperm','City of Seattle Innovation and Performance, "Modernizing Seattle\'s Permitting Process" (672-day median for large apartment buildings).','https://www.seattle.gov/innovation-and-performance/our-work/permitting'],
+  ['sdcivol','City of Seattle open data, SDCI Building Permits (dataset 76t5-zqzr), downloaded December 17, 2026 (applications to December 15): every building permit application since 2010, with review times from April 2018; big projects grouped by site. This project\'s arithmetic (research/10, section 1j).','https://data.seattle.gov/Permitting/Building-Permits/76t5-zqzr'],
   ['sdcidash','Seattle Department of Construction and Inspections, "Construction Permit Performance" dashboard, large multifamily (7+ homes), intake to construction permit: median 905 days (April 2025) and 539 days (June 2026), a rolling count of 2 to 5 permits a month.','https://www.seattle.gov/sdci/about-us/construction-permit-performance'],
   ['ecm','City of Seattle, permit document records (SDCI\'s public document service, no login needed): the applicants\' plan sets as filed and the city\'s correction letters for each permit, used as the AI\'s input and the answer key.',''],
   ['bae','BAE Urban Economics for the Portland Housing Bureau, "Residential Development Cost Study," January 30, 2024, Table 6 (three months of extra approval time for a 143-home building; about $287 per apartment a month, cost of money only).','https://www.portland.gov/phb/documents/residential-development-cost-study-2024/download'],
@@ -594,6 +628,19 @@ function cite(keys){ return '<sup>'+keys.filter(k=>SRCNUM[k]).map(k=>'<a href="#
     tbl.addEventListener('click', ev=>{ const b=ev.target.closest('button[data-gap]'); if(!b) return;
       tbl.querySelectorAll(`tr[data-in-gap="${b.dataset.gap}"]`).forEach(t=>t.hidden=false); b.closest('tr').remove(); });
   }
+  /* ---------- appendix 2: permit volume vs. review speed ---------- */
+  {
+    const corr = (x,y) => { const mx=avg(x), my=avg(y); let sxy=0,sx=0,sy=0; x.forEach((a,i)=>{ sxy+=(a-mx)*(y[i]-my); sx+=(a-mx)**2; sy+=(y[i]-my)**2; }); return sxy/Math.sqrt(sx*sy); };
+    const pick = (a,b) => SEA_VOL.filter(r=>r[0]>=a&&r[0]<=b), early = pick('2018Q2','2019Q4'), late = pick('2023Q1','2026Q2');
+    const big = y => SEA_BIG.find(r=>r[0]===y), bigE = [2018,2019,2020,2021].map(big), bigL = [2023,2024,2025].map(big);
+    V.vol = { q:SEA_VOL.length, apps2010:SEA_VOL_DL.apps2010,
+      appsE:avg(early.map(r=>r[1])), appsL:avg(late.map(r=>r[1])), firstE:avg(early.map(r=>r[2])), firstL:avg(late.map(r=>r[2])),
+      laterE:avg(early.map(r=>r[3])), laterL:avg(late.map(r=>r[3])),
+      rFirst:corr(SEA_VOL.map(r=>r[1]),SEA_VOL.map(r=>r[2])), rLater:corr(SEA_VOL.map(r=>r[1]),SEA_VOL.map(r=>r[3])),
+      bigE:avg(bigE.map(r=>r[1])), bigL:avg(bigL.map(r=>r[1])), bigAppsL:bigL.reduce((s,r)=>s+r[1],0), bigIssuedL:bigL.reduce((s,r)=>s+r[7],0) };
+    V.vol.bigDrop = 1 - V.vol.bigL/V.vol.bigE;
+  }
+  Object.assign(fmt, { r2:v=>v.toFixed(2) });
   Object.assign(fmt, { ord:v=>v+((v%100>=11&&v%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[v%10]||'th')), txt:v=>v, mo1:v=>v.toFixed(0) });
   document.querySelectorAll('[data-f]').forEach(e=>{ const [f,p]=e.getAttribute('data-f').split(':'); e.textContent=fmt[f](get(p)); });
   document.querySelectorAll('sup[data-c]').forEach(e=>{ e.outerHTML = cite(e.getAttribute('data-c').split(',')); });
@@ -677,8 +724,35 @@ function cite(keys){ return '<sup>'+keys.filter(k=>SRCNUM[k]).map(k=>'<a href="#
     tabsEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected', x===b)); drawAI(); });
   document.getElementById('t4b').innerHTML = '<tr><th>Building type</th><th class="n">Projects</th><th class="n">Median rounds</th><th class="n">Today (days)</th><th class="n">Fewer rounds</th><th class="n">With AI</th><th class="n">Times faster</th></tr>' +
     Object.values(TYPES).map(t=>`<tr><td>${t.tab}</td><td class="n">${comma(t.n)}</td><td class="n">${comma(Math.round(t.rounds))}</td><td class="n">${comma(Math.round(t.now))}</td><td class="n">${comma(Math.round(t.r2))}</td><td class="n"><b>${comma(Math.round(t.ai))}</b></td><td class="n">${t.times.toFixed(1)}</td></tr>`).join('');
+  /* ---------- appendix 2: applications and review speed, three panels on one time axis (never two y-scales on one panel) ---------- */
+  function drawVol(){
+    const svg=document.getElementById('vol'); svg.innerHTML=''; const W=fitW(svg), narrow=W<560, L=52, R=8, n=SEA_VOL.length, slot=(W-L-R)/n;
+    const P=[ {lab:'Building permit applications a quarter', i:1, max:2000, ticks:[0,1000,2000], kind:'bar'},
+              {lab:"Median days to the city's first review", i:2, max:50, ticks:[0,25,50], kind:'line'},
+              {lab:'Median city days per later review round', i:3, max:25, ticks:[0,10,20], kind:'line'} ];
+    const ph=narrow?86:96, gap=44, top0=24; const H=top0+P.length*(ph+gap)-gap+30;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const cx = i => L+slot*i+slot/2;
+    P.forEach((p,k)=>{ const t=top0+k*(ph+gap), y=v=>t+ph-v/p.max*ph;
+      tx(svg,L,t-10,p.lab,{class:'lbl'});
+      p.ticks.forEach(v=>{ el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),class:v?'grid':'base'},svg); tx(svg,L-8,y(v)+4,comma(v),{'text-anchor':'end',class:'ax'}); });
+      if(p.kind==='bar'){ const bw=Math.max(2,slot-2); SEA_VOL.forEach((r,i)=>el('path',{d:col(cx(i)-bw/2,y(0),bw,y(0)-y(r[p.i]),Math.min(4,bw/2)),class:'c-dim'},svg)); }
+      else el('path',{d:SEA_VOL.map((r,i)=>(i?'L':'M')+cx(i).toFixed(1)+','+y(r[p.i]).toFixed(1)).join(' '),class:'ln'},svg);
+    });
+    const yb=top0+P.length*(ph+gap)-gap;
+    SEA_VOL.forEach((r,i)=>{ if(r[0].endsWith('Q1') && (!narrow || +r[0].slice(0,4)%2===0)) tx(svg,cx(i),yb+20,narrow?"'"+r[0].slice(2,4):r[0].slice(0,4),{'text-anchor':'middle',class:'ax'}); });
+    const xh=el('line',{x1:0,x2:0,y1:top0-4,y2:yb,class:'xh',style:'opacity:0'},svg);
+    SEA_VOL.forEach((r,i)=>{ const h=el('rect',{x:L+slot*i,y:top0-20,width:slot,height:yb-top0+20,class:'hit'},svg);
+      bind(h,`<b>${r[0].slice(0,4)}, quarter ${r[0].slice(5)}</b><br>${comma(r[1])} applications<br>First review: ${r[2]} days (median)<br>Each later round: ${r[3]} city days (median)`);
+      h.addEventListener('mouseenter',()=>{ xh.setAttribute('x1',cx(i)); xh.setAttribute('x2',cx(i)); xh.style.opacity=1; });
+      h.addEventListener('mouseleave',()=>{ xh.style.opacity=0; }); });
+    document.getElementById('t6').innerHTML='<tr><th>Year applied</th><th class="n">Projects</th><th class="n">Homes</th><th class="n">First review, median days</th><th class="n">City days per later round</th><th class="n">Permits issued so far</th></tr>'+
+      SEA_BIG.map(r=>`<tr><td>${r[0]}${r[0]===2026?' (to Dec 15)':''}</td><td class="n">${r[1]}</td><td class="n">${comma(r[2])}</td><td class="n"><b>${r[3]}</b> <span class="why">(${r[4]})</span></td><td class="n"><b>${r[5]}</b> <span class="why">(${r[6]})</span></td><td class="n">${r[7]}</td></tr>`).join('')+
+      '<tr><td colspan="6" class="why">In brackets: how many projects each median counts. Later rounds count only projects whose review is finished, so recent years are few and lean fast.</td></tr>';
+  }
+
   /* redraw whenever a chart's box changes width (window resize, rotation, zoom) */
-  [['days',drawDays],['homes',drawHomes],['ai',drawAI]].forEach(([id,draw])=>{ let lastW=0;
+  [['days',drawDays],['homes',drawHomes],['ai',drawAI],['vol',drawVol]].forEach(([id,draw])=>{ let lastW=0;
     new ResizeObserver(es=>{ const w=Math.round(es[0].contentRect.width); if (w && w!==lastW){ lastW=w; draw(); } }).observe(document.getElementById(id).parentNode); });
 
   /* ---------- sources ---------- */
