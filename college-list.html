@@ -20,7 +20,7 @@
     color: #222;
     line-height: 1.45;
   }
-  .wrap { max-width: 1000px; margin: 0 auto; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
   h1 { margin: 0 0 0.25rem; font-size: 1.7rem; }
   .subtitle { color: #666; margin-bottom: 1.5rem; font-size: 0.95rem; }
   h2 {
@@ -64,6 +64,7 @@
   tr:nth-child(even) td { background: #fafaf8; }
   tr:hover td { background: #f0f4f8; }
   td.rate { font-variant-numeric: tabular-nums; font-weight: 600; }
+  table.schools td:nth-child(3), table.schools td:nth-child(4), table.schools td:nth-child(5) { white-space: nowrap; }
   .none { color: #bbb; }
   .remove td { color: var(--muted); }
   .remove .school-name::after {
@@ -149,7 +150,7 @@
   .footnotes li { margin-bottom: 0.3rem; }
 
   /* Phones: nothing may be wider than the screen. Each school becomes a card, one line per round. */
-  @media (max-width: 1060px) {
+  @media (max-width: 1130px) {
     body { padding: 1rem; }
     h1 { font-size: 1.4rem; }
     h2 { flex-wrap: wrap; }
@@ -170,9 +171,9 @@
     table.schools td { padding: 0.2rem 0; background: none; white-space: normal; }
     table.schools td.none, table.schools td:empty { display: none; }
     table.schools td.school-name { font-size: 1.05rem; padding-bottom: 0.35rem; }
-    table.schools td:nth-child(n+2):nth-child(-n+9) { display: flex; gap: 0.5rem; }
+    table.schools td:nth-child(n+2):nth-child(-n+10) { display: flex; gap: 0.5rem; }
     table.schools td.none:nth-child(n+2) { display: none; }
-    table.schools td:nth-child(n+2):nth-child(-n+9)::before {
+    table.schools td:nth-child(n+2):nth-child(-n+10)::before {
       flex: 0 0 8.5rem;
       color: #666;
       font-weight: 400;
@@ -185,13 +186,14 @@
     table.schools td:nth-child(7)::before { content: "Overall admit"; }
     table.schools td:nth-child(8)::before { content: "RD admit"; }
     table.schools td:nth-child(9)::before { content: "ED admit"; }
+    table.schools td:nth-child(10)::before { content: "ED2 admit (est.)"; }
     table.schools td.done::after { content: "✓"; }
     table.schools td.done, table.schools td.ed-plan, table.schools td.pending-cell {
       margin: 0.1rem -0.4rem;
       padding: 0.2rem 0.4rem;
       border-radius: 4px;
     }
-    table.schools td:nth-child(10) {
+    table.schools td:nth-child(11) {
       margin-top: 0.45rem;
       padding-top: 0.5rem;
       border-top: 1px solid #eee;
@@ -211,44 +213,43 @@
   <div class="subtitle">Deadlines for the 2026–27 application cycle (fall 2027 entry) · sorted by overall admit rate within each group · RD Admit is the rate for applicants outside Early Decision</div>
 
   <div class="note">
-    <strong>15 schools:</strong> <span style="color:var(--reach); font-weight:600;">7 reach</span> · <span style="color:var(--target); font-weight:600;">5 target</span> · <span style="color:var(--safety); font-weight:600;">3 safety</span>
-    <br><strong>9 of 15 submitted</strong> (as of Nov 28, 2026): Brown (ED1), Macalester (EA), U. of Washington, CU Boulder (EA), and the UC application (Berkeley, UCLA, UC Irvine, UC Santa Barbara, UC Santa Cruz). The green cell in each row is the round that was submitted.
+    <strong>14 schools:</strong> <span style="color:var(--reach); font-weight:600;">7 reach</span> · <span style="color:var(--target); font-weight:600;">5 target</span> · <span style="color:var(--safety); font-weight:600;">2 safety</span>
+    <br><strong>9 of 14 submitted</strong> (as of Nov 28, 2026): Brown (ED1), Macalester (EA), U. of Washington, CU Boulder (EA), and the UC application (Berkeley, UCLA, UC Irvine, UC Santa Barbara, UC Santa Cruz). The green cell in each row is the round that was submitted.
     <br><strong>Brown ED1: deferred to Regular Decision</strong> (Dec 15, 2026). Final decision in late March. Brown says deferred students are admitted at about the same rate as Regular Decision applicants. See <a href="#ed2-odds">Should Theo apply ED2 to WashU?</a> below.
   </div>
 
   <h2><span class="pill reach">Reach</span> <span class="band">admit rate under 20%</span></h2>
   <table class="schools">
-    <thead><tr><th>School</th><th>Undergrads</th><th>ED 1</th><th>ED 2</th><th>EA</th><th>Regular Decision</th><th>Overall Admit</th><th>RD Admit</th><th>ED Admit</th><th>Notes</th></tr></thead>
+    <thead><tr><th>School</th><th>Undergrads</th><th>ED 1</th><th>ED 2</th><th>EA</th><th>Regular Decision</th><th>Overall Admit</th><th>RD Admit</th><th>ED Admit</th><th>ED2 Admit (est.)</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr class="submitted deferred"><td class="school-name">Brown</td><td>~7,200</td><td class="done">Nov 1</td><td class="none">—</td><td class="none">—</td><td class="pending-cell">Deferred → decision late March</td><td class="rate">~5%</td><td class="rate">~4%</td><td class="rate">~17%</td><td><strong>Deferred to RD on Dec 15, 2026.</strong> To do: school sends the Midyear School Report and Transcript by mid-February. Upload a short update letter through the Brown Applicant Portal: new work since November (neighborhood blog posts, new short stories) and that Brown is still his first choice. No ED2. Two core-subject teacher recs; superscore SAT; optional video</td></tr>
-      <tr><td class="school-name">Pomona</td><td>~1,750</td><td>Nov 8</td><td>Jan 8</td><td class="none">—</td><td>Jan 8</td><td class="rate">~7%</td><td class="rate">~6%</td><td class="rate">~13%</td><td>Loved the visit. Applying RD — too competitive to spend the ED card on</td></tr>
-      <tr class="submitted"><td class="school-name">UCLA</td><td>~33,000</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 30</td><td class="rate">~9%</td><td class="rate">~9%</td><td class="none">—</td><td>Same UC app — checkbox add. The fun UC flagship; strong English. OOS admits ~8–9%; no early round or legacy lever</td></tr>
-      <tr><td class="school-name">Tufts</td><td>~6,800</td><td>Nov 1</td><td>Jan 4</td><td class="none">—</td><td>Jan 4</td><td class="rate">~10%</td><td class="rate">~8%</td><td class="rate">~32%</td><td></td></tr>
-      <tr class="submitted"><td class="school-name">UC Berkeley</td><td>~33,000</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 30</td><td class="rate">~11%</td><td class="rate">~11%</td><td class="none">—</td><td>Same UC app — checkbox add (added Nov 14, 2026). Arguably the top public English department in the country; intellectual, scrappy Bay Area feel. No extra essays. Berkeley may invite 1–2 optional rec letters in Dec–Jan (a good sign if it comes), and some admits are offered a spring start instead of fall</td></tr>
-      <tr><td class="school-name">WashU (St. Louis)</td><td>~8,100</td><td>Nov 2</td><td class="ed-plan">Jan 4</td><td>Nov 2</td><td>Jan 4</td><td class="rate">~12%</td><td class="rate">~9%</td><td class="rate">~27%</td><td><strong>Plan: apply ED2 right after the Brown decision (mid-Dec) if Theo isn't admitted.</strong> Brown deferred him on Dec 15, so this plan is now in play. See <a href="#ed2-odds">the odds below</a>. ED2 application deadline: <strong>Jan 4</strong>. Nemerov Writing Scholars (up to 10 scholarships a year, $3,000 each): priority date is Dec 16 — <strong>we plan to miss it</strong>. The two writing samples are due Jan 4, uploaded in the WashU Pathway after the application is submitted. Optional 90-second video due Jan 13. <a href="https://admissions.washu.edu/how-to-apply/optional-video-supplement/">Details</a></td></tr>
-      <tr><td class="school-name">Wesleyan</td><td>~3,200</td><td>Nov 15</td><td>Jan 1</td><td class="none">—</td><td>Jan 1</td><td class="rate">~16%</td><td class="rate">~14%</td><td class="rate">~38%</td><td>English is a top program; non-evaluative "WesChat"</td></tr>
+      <tr class="submitted deferred"><td class="school-name">Brown</td><td>~7,200</td><td class="done">Nov 1</td><td class="none">—</td><td class="none">—</td><td class="pending-cell">Deferred → decision late March</td><td class="rate">~5%</td><td class="rate">~4%</td><td class="rate">~17%</td><td class="none">—</td><td><strong>Deferred to RD on Dec 15, 2026.</strong> To do: school sends the Midyear School Report and Transcript by mid-February. Upload a short update letter through the Brown Applicant Portal: new work since November (neighborhood blog posts, new short stories) and that Brown is still his first choice. No ED2. Two core-subject teacher recs; superscore SAT; optional video</td></tr>
+      <tr><td class="school-name">Pomona</td><td>~1,750</td><td>Nov 8</td><td>Jan 8</td><td class="none">—</td><td>Jan 8</td><td class="rate">~7%</td><td class="rate">~6%</td><td class="rate">~14%</td><td class="rate">~8%</td><td>Loved the visit. Applying RD — too competitive to spend the ED card on</td></tr>
+      <tr class="submitted"><td class="school-name">UCLA</td><td>~33,000</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 30</td><td class="rate">~9%</td><td class="rate">~9%</td><td class="none">—</td><td class="none">—</td><td>Same UC app — checkbox add. The fun UC flagship; strong English. OOS admits ~8–9%; no early round or legacy lever</td></tr>
+      <tr><td class="school-name">Tufts</td><td>~6,800</td><td>Nov 1</td><td>Jan 4</td><td class="none">—</td><td>Jan 4</td><td class="rate">~10%</td><td class="rate">~8%</td><td class="rate">~32%</td><td class="rate">~19%</td><td></td></tr>
+      <tr class="submitted"><td class="school-name">UC Berkeley</td><td>~33,000</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 30</td><td class="rate">~11%</td><td class="rate">~11%</td><td class="none">—</td><td class="none">—</td><td>Same UC app — checkbox add (added Nov 14, 2026). Arguably the top public English department in the country; intellectual, scrappy Bay Area feel. No extra essays. Berkeley may invite 1–2 optional rec letters in Dec–Jan (a good sign if it comes), and some admits are offered a spring start instead of fall</td></tr>
+      <tr><td class="school-name">WashU (St. Louis)</td><td>~8,100</td><td>Nov 2</td><td class="ed-plan">Jan 4</td><td>Nov 2</td><td>Jan 4</td><td class="rate">~12%</td><td class="rate">~9%</td><td class="rate">~27%</td><td class="rate">~18%</td><td><strong>Plan: apply ED2 right after the Brown decision (mid-Dec) if Theo isn't admitted.</strong> Brown deferred him on Dec 15, so this plan is now in play. See <a href="#ed2-odds">the odds below</a>. ED2 application deadline: <strong>Jan 4</strong>. Nemerov Writing Scholars (up to 10 scholarships a year, $3,000 each): priority date is Dec 16 — <strong>we plan to miss it</strong>. The two writing samples are due Jan 4, uploaded in the WashU Pathway after the application is submitted. Optional 90-second video due Jan 13. <a href="https://admissions.washu.edu/how-to-apply/optional-video-supplement/">Details</a></td></tr>
+      <tr><td class="school-name">Wesleyan</td><td>~3,200</td><td>Nov 15</td><td>Jan 1</td><td class="none">—</td><td>Jan 1</td><td class="rate">~16%</td><td class="rate">~14%</td><td class="rate">~43%</td><td class="rate">~26%</td><td>English is a top program; non-evaluative "WesChat"</td></tr>
     </tbody>
   </table>
 
   <h2><span class="pill target">Target</span> <span class="band">admit rate 20–50%</span></h2>
   <table class="schools">
-    <thead><tr><th>School</th><th>Undergrads</th><th>ED 1</th><th>ED 2</th><th>EA</th><th>Regular Decision</th><th>Overall Admit</th><th>RD Admit</th><th>ED Admit</th><th>Notes</th></tr></thead>
+    <thead><tr><th>School</th><th>Undergrads</th><th>ED 1</th><th>ED 2</th><th>EA</th><th>Regular Decision</th><th>Overall Admit</th><th>RD Admit</th><th>ED Admit</th><th>ED2 Admit (est.)</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td class="school-name">Carleton</td><td>~2,000</td><td>Nov 15</td><td>Jan 15</td><td class="none">—</td><td>Jan 15</td><td class="rate">~21%</td><td class="rate">~20%</td><td class="rate">~35%</td><td>Top-5 liberal arts academics; quirky, unpretentious, zero prep culture. Trimester system; brutal winters. Reach/target borderline</td></tr>
-      <tr class="submitted"><td class="school-name">UC Irvine</td><td>~29,000</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 30</td><td class="rate">~26%</td><td class="rate">~26%</td><td class="none">—</td><td>Same UC app — checkbox add. Best writing reputation in the UC system; suburban-quiet campus</td></tr>
-      <tr class="submitted admitted"><td class="school-name">Macalester</td><td>~2,200</td><td>Nov 1</td><td>Jan 1</td><td class="done">Nov 1 → Admitted</td><td>Jan 15</td><td class="rate">~28%</td><td class="rate">~27%</td><td class="rate">~42%</td><td><strong>Admitted Early Action (Dec 2026).</strong> Not binding.</td></tr>
-      <tr class="submitted"><td class="school-name">UC Santa Barbara</td><td>~23,500</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 30</td><td class="rate">~33%</td><td class="rate">~33%</td><td class="none">—</td><td>UC app only — no ED/EA anywhere in the UC system. One app covers all UC campuses. <strong>College of Creative Studies (Writing &amp; Literature): decided no (Nov 14, 2026).</strong> Theo doesn't want to be pigeonholed as a writer. CCS admits to one specific major and starts it in the first quarter, which is more commitment than he wants going in. Apply to the College of Letters &amp; Science only: list a Letters &amp; Science major (English or undeclared) on the UC app, and skip the CCS supplemental. The door stays open — current UCSB students can apply to CCS later if he changes his mind</td></tr>
-      <tr class="submitted"><td class="school-name">U. of Washington</td><td>~36,000</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 15</td><td class="rate">~43%</td><td class="rate">~43%</td><td class="none">—</td><td>Single deadline — no ED/EA. Applies by major; local. <strong>Open question: apply to Interdisciplinary Honors?</strong> Smaller academic community with courses that connect science, literature, history, etc. alongside the regular major — a good fit for someone who likes to read widely and argue across fields. It is a checkbox on the UW app plus one extra 450-word essay (2027 prompt: why you want to push your learning outside your comfort areas), same Nov 15 deadline, no separate application. Honors is decided separately from UW admission, so low cost to try</td></tr>
+      <tr><td class="school-name">Carleton</td><td>~2,000</td><td>Nov 15</td><td>Jan 15</td><td class="none">—</td><td>Jan 15</td><td class="rate">~21%</td><td class="rate">~20%</td><td class="rate">~35%</td><td class="rate">~21%</td><td>Top-5 liberal arts academics; quirky, unpretentious, zero prep culture. Trimester system; brutal winters. Reach/target borderline</td></tr>
+      <tr class="submitted"><td class="school-name">UC Irvine</td><td>~29,000</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 30</td><td class="rate">~26%</td><td class="rate">~26%</td><td class="none">—</td><td class="none">—</td><td>Same UC app — checkbox add. Best writing reputation in the UC system; suburban-quiet campus</td></tr>
+      <tr class="submitted admitted"><td class="school-name">Macalester</td><td>~2,200</td><td>Nov 1</td><td>Jan 1</td><td class="done">Nov 1 → Admitted</td><td>Jan 15</td><td class="rate">~28%</td><td class="rate">~27%</td><td class="rate">~42%</td><td class="rate">~25%</td><td><strong>Admitted Early Action (Dec 2026).</strong> Not binding.</td></tr>
+      <tr class="submitted"><td class="school-name">UC Santa Barbara</td><td>~23,500</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 30</td><td class="rate">~33%</td><td class="rate">~33%</td><td class="none">—</td><td class="none">—</td><td>UC app only — no ED/EA anywhere in the UC system. One app covers all UC campuses. <strong>College of Creative Studies (Writing &amp; Literature): decided no (Nov 14, 2026).</strong> Theo doesn't want to be pigeonholed as a writer. CCS admits to one specific major and starts it in the first quarter, which is more commitment than he wants going in. Apply to the College of Letters &amp; Science only: list a Letters &amp; Science major (English or undeclared) on the UC app, and skip the CCS supplemental. The door stays open — current UCSB students can apply to CCS later if he changes his mind</td></tr>
+      <tr class="submitted"><td class="school-name">U. of Washington</td><td>~36,000</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 15</td><td class="rate">~43%</td><td class="rate">~43%</td><td class="none">—</td><td class="none">—</td><td>Single deadline — no ED/EA. Applies by major; local. <strong>Open question: apply to Interdisciplinary Honors?</strong> Smaller academic community with courses that connect science, literature, history, etc. alongside the regular major — a good fit for someone who likes to read widely and argue across fields. It is a checkbox on the UW app plus one extra 450-word essay (2027 prompt: why you want to push your learning outside your comfort areas), same Nov 15 deadline, no separate application. Honors is decided separately from UW admission, so low cost to try</td></tr>
     </tbody>
   </table>
 
   <h2><span class="pill safety">Likely / Safety</span> <span class="band">admit rate over 50%</span></h2>
   <table class="schools">
-    <thead><tr><th>School</th><th>Undergrads</th><th>ED 1</th><th>ED 2</th><th>EA</th><th>Regular Decision</th><th>Overall Admit</th><th>RD Admit</th><th>ED Admit</th><th>Notes</th></tr></thead>
+    <thead><tr><th>School</th><th>Undergrads</th><th>ED 1</th><th>ED 2</th><th>EA</th><th>Regular Decision</th><th>Overall Admit</th><th>RD Admit</th><th>ED Admit</th><th>ED2 Admit (est.)</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr class="submitted"><td class="school-name">UC Santa Cruz</td><td>~18,000</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 30</td><td class="rate">~62%</td><td class="rate">~62%</td><td class="none">—</td><td>Same UC app as UCSB — just check another campus box. Mellow, redwoods, solid literature program</td></tr>
-      <tr><td class="school-name">Chapman</td><td>~7,800</td><td>Nov 1</td><td class="none">—</td><td>Nov 1</td><td>Jan 15</td><td class="rate">~72%</td><td class="rate">~72%</td><td class="rate">~51%</td><td>Creative writing BFA through the English department. Use the non-binding EA</td></tr>
-      <tr class="submitted"><td class="school-name">CU Boulder</td><td>~31,000</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 15</td><td>Jan 15</td><td class="rate">~80%</td><td class="rate">~80%</td><td class="none">—</td><td></td></tr>
+      <tr class="submitted"><td class="school-name">UC Santa Cruz</td><td>~18,000</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 30</td><td class="rate">~62%</td><td class="rate">~62%</td><td class="none">—</td><td class="none">—</td><td>Same UC app as UCSB — just check another campus box. Mellow, redwoods, solid literature program</td></tr>
+      <tr class="submitted"><td class="school-name">CU Boulder</td><td>~31,000</td><td class="none">—</td><td class="none">—</td><td class="done">Nov 15</td><td>Jan 15</td><td class="rate">~80%</td><td class="rate">~80%</td><td class="none">—</td><td class="none">—</td><td></td></tr>
     </tbody>
   </table>
 
@@ -259,12 +260,13 @@
 
   <ul class="footnotes">
     <li>Deadlines are 11:59pm local time on the date shown (per the doc's note, Jan deadlines are end-of-day).</li>
-    <li>Overall Admit = all rounds together. RD Admit = admits outside Early Decision ÷ applicants outside Early Decision, from each school's 2025–26 Common Data Set (class that entered in fall 2025; Brown's is for fall 2026). This is the rate to use for a Regular Decision application. At Macalester and Chapman it also counts Early Action applicants. Schools with no Early Decision have one round, so both rates are the same.</li>
-    <li>ED Admit = combined ED1+ED2 rate from the most recent published cycle (Class of 2028–2030 depending on school). Schools do not publish ED1 vs ED2 rates separately; ED2 runs well below the combined figure (about 18% at WashU against 27% combined; see <a href="#ed2-rate">where the 18% comes from</a>). Macalester's ED rate varies notably by source/year. Chapman's ED rate (~51%) is below its overall rate because its strong applicants mostly use EA instead.</li>
+    <li>Overall Admit = all rounds together. RD Admit = admits outside Early Decision ÷ applicants outside Early Decision, from each school's 2025–26 Common Data Set (class that entered in fall 2025; Brown's is for fall 2026). This is the rate to use for a Regular Decision application. At Macalester it also counts Early Action applicants. Schools with no Early Decision have one round, so both rates are the same. Brown's ~4% is the published rate; for Theo's own odds in the sections below we use 6%, boosted because he is a deferred double legacy.</li>
+    <li>ED2 Admit (est.) is our estimate; none of these schools publishes it. WashU's comes from subtracting its announced ED1 results from its Early Decision total (see <a href="#ed2-rate">where the 18% comes from</a>). The others are 0.6 × the combined ED rate: at the five schools where both rounds are known (Grinnell, Emory, Vanderbilt, Rice and WashU), the ED2 rate was 38–51% of the ED1 rate, with about half the Early Decision applicants in each round. These could be off by several points either way.</li>
+    <li>ED Admit = combined ED1+ED2 rate from the most recent published cycle (Class of 2028–2030 depending on school). Schools do not publish ED1 vs ED2 rates separately; ED2 runs well below the combined figure (about 18% at WashU against 27% combined; see <a href="#ed2-rate">where the 18% comes from</a>). Macalester's ED rate varies notably by source/year.</li>
     <li>ED (Early Decision) is binding; EA (Early Action) is not. Only one ED1 application allowed; ED2 can follow an ED1 deferral/denial elsewhere.</li>
     <li>Dates reflect each school's most recently published cycle; a few schools shift by a day or two year-to-year — confirm on each portal before submitting.</li>
-    <li>Removed from the list (Aug 2026): Amherst, Davidson, Colorado College, Kenyon, Bard, Occidental, U. of Vermont, Pitzer, UW–Madison, Skidmore, Emory. Schools marked <em>MAYBE</em> are still under discussion.</li>
-    <li>Doc questions answered: ED1-only schools = Brown, Chapman. ED1+ED2 = Pomona, Tufts, WashU, Wesleyan, Carleton. No ED at all = the publics (UC Berkeley, UCLA, UCI, UCSB, UCSC, UW, CU Boulder).</li>
+    <li>Removed from the list (Aug 2026): Amherst, Davidson, Colorado College, Kenyon, Bard, Occidental, U. of Vermont, Pitzer, UW–Madison, Skidmore, Emory. Removed Dec 19, 2026: Chapman. Schools marked <em>MAYBE</em> are still under discussion.</li>
+    <li>Doc questions answered: ED1-only school = Brown. ED1+ED2 = Pomona, Tufts, WashU, Wesleyan, Carleton. No ED at all = the publics (UC Berkeley, UCLA, UCI, UCSB, UCSC, UW, CU Boulder).</li>
   </ul>
 
   <section class="odds" id="ed2-odds">
@@ -274,17 +276,17 @@
     <table>
       <thead><tr><th>Theo ends up at</th><th class="num">Apply ED2 to WashU</th><th class="num">Don't apply ED2</th></tr></thead>
       <tbody>
-        <tr><td>Brown</td><td class="num">~5%</td><td class="num">~6%</td></tr>
+        <tr><td>Brown</td><td class="num">~3%</td><td class="num">~6%</td></tr>
         <tr><td>WashU</td><td class="num">~19%</td><td class="num">~8%</td></tr>
-        <tr><td>Somewhere else on his list</td><td class="num">~76%</td><td class="num">~86%</td></tr>
+        <tr><td>Somewhere else on his list</td><td class="num">~78%</td><td class="num">~86%</td></tr>
       </tbody>
     </table>
 
-    <div class="takeaway"><strong>Takeaway:</strong> applying ED2 more than doubles his chance of ending up at WashU (8% → 19%) and lowers his chance at Brown by only about 1 point (6% → 5%).</div>
+    <div class="takeaway"><strong>Takeaway:</strong> applying ED2 more than doubles his chance of ending up at WashU (8% → 19%) and cuts his chance at Brown about in half (6% → 3%). His chance of ending up at one of his top two rises from about 14% to about 22%.</div>
 
-    <h3>Why Brown drops only about 1 point</h3>
-    <p>Applying ED2 only costs Theo Brown if WashU says yes (about a 19% chance) <em>and</em> Brown would also have said yes (about a 6% chance): 19% × 6% ≈ 1.1%, or about 1 point.</p>
-    <p>Put another way, imagine 100 Theos who apply ED2. 19 get into WashU in February and withdraw from Brown, but Brown would have taken only about 1 of them anyway. The other 81 stay in Brown's pool, and about 5 of them get in.</p>
+    <h3>Why Brown drops about 3 points</h3>
+    <p>Applying ED2 only costs Theo Brown if WashU says yes <em>and</em> Brown would also have said yes. If the two decisions were unrelated, that would be 19% × 6% ≈ 1 point. But both schools read the same application, so the cases where Brown would say yes are the cases where WashU is most likely to say yes too. Allowing for that, WashU takes him first in about half of the cases where Brown would have admitted him: about 3 points.</p>
+    <p>Put another way, imagine 100 Theos who apply ED2. 19 get into WashU in February and withdraw from Brown; Brown would have taken about 3 of them. The other 81 stay in Brown's pool, and about 3 of them get in.</p>
 
     <h3>Assumptions behind the table</h3>
     <table class="assump">
@@ -307,8 +309,8 @@
         </tr>
         <tr>
           <td>How the two decisions relate</td>
-          <td class="num">—</td>
-          <td>The math treats the WashU and Brown decisions as unrelated. In reality, an applicant WashU likes is more likely to be one Brown likes too, so the true Brown cost is probably a little higher than 1 point, maybe 2.</td>
+          <td class="num">Moderate link</td>
+          <td>Both schools read the same grades, essays and recommendations, so an applicant WashU likes is more likely to be one Brown likes too. No one publishes how closely two schools' decisions track each other, so the moderate link is our judgment. With no link at all, Brown would drop only 1 point (6% → 5%); with a weaker or stronger link than we assume, 2 to 3 points.</td>
         </tr>
       </tbody>
     </table>
@@ -331,8 +333,8 @@
 
     <h3>The arithmetic</h3>
     <ul>
-      <li><strong>Apply ED2:</strong> WashU = 19%. Brown = 81% (WashU says no) × 6% ≈ 5%. Elsewhere = the remaining 76%.</li>
-      <li><strong>Don't apply ED2:</strong> Brown = 6%. WashU = 9% × 94% (Brown says no) ≈ 8%; anyone admitted to both picks Brown. Elsewhere = the remaining 86%.</li>
+      <li><strong>Apply ED2:</strong> WashU = 19%. Brown = 6% minus the roughly 3 in 100 cases where WashU says yes first ≈ 3%. Elsewhere = the remaining 78%.</li>
+      <li><strong>Don't apply ED2:</strong> Brown = 6%. WashU = 9% minus the 1 to 2 in 100 cases where Brown also says yes ≈ 8%; anyone admitted to both picks Brown. Elsewhere = the remaining 86%.</li>
     </ul>
 
     <ul class="footnotes">
@@ -346,13 +348,13 @@
     <p>Another way to look at the ED2 question: if Theo doesn't apply ED2 and applies Regular Decision to the five reach schools outside the UC system, how likely is it that at least one says yes?</p>
 
     <table>
-      <thead><tr><th>School (Regular Decision)</th><th class="num">Admit rate</th><th>Where it comes from</th></tr></thead>
+      <thead><tr><th>School</th><th class="num">RD admit rate</th><th>Where it comes from</th></tr></thead>
       <tbody>
         <tr><td>Wesleyan</td><td class="num">~14%</td><td>1,929 admits ÷ 13,753 applicants outside Early Decision</td></tr>
         <tr><td>WashU</td><td class="num">~9%</td><td>2,635 ÷ 28,349 (from the ED2 section above)</td></tr>
         <tr><td>Tufts</td><td class="num">~8%</td><td>2,542 ÷ 30,071</td></tr>
-        <tr><td>Brown (deferred)</td><td class="num">~6%</td><td>Regular Decision is 3.9%, nudged up for a deferred double legacy (from the ED2 section above)</td></tr>
         <tr><td>Pomona</td><td class="num">~6%</td><td>663 ÷ 10,814</td></tr>
+        <tr><td>Brown</td><td class="num">~6%</td><td>Published rate is 3.9% (1,674 ÷ 42,531). Boosted to 6% for Theo because he is a deferred double legacy; that is our judgment</td></tr>
         <tr><td><strong>At least one of the five, if the decisions were unrelated</strong></td><td class="num">~37%</td><td>100% minus the chance that all five say no</td></tr>
         <tr><td><strong>At least one of the five, more realistic</strong></td><td class="num">~29%</td><td>The five decisions are related, which lowers it (see below)</td></tr>
       </tbody>
@@ -372,14 +374,14 @@
 
     <h3>The arithmetic</h3>
     <ul>
-      <li><strong>If the decisions were unrelated:</strong> the chance that all five say no is 86.0% × 90.7% × 91.5% × 94.0% × 93.9% ≈ 63%, so the chance that at least one says yes is about 37%. With ED2: 19% + 81% (WashU says no) × 30.5% (at least one of the other four) ≈ 44%.</li>
+      <li><strong>If the decisions were unrelated:</strong> the chance that all five say no is 86.0% × 90.7% × 91.5% × 93.9% × 94.0% ≈ 63%, so the chance that at least one says yes is about 37%. With ED2: 19% + 81% (WashU says no) × 30.5% (at least one of the other four) ≈ 44%.</li>
       <li><strong>Why the realistic number is lower:</strong> all five schools read the same grades, essays and recommendations, so if one says no, the others are more likely to say no too. If the five always agreed, the answer would be 14%, the same as Wesleyan alone. The truth is in between. There is no published data on how closely schools agree, so the ~29% assumes a moderate link. That is our judgment; a weaker or stronger link gives 27–31%.</li>
     </ul>
 
     <ul class="footnotes">
       <li>These are averages for everyone who applied Regular Decision, not Theo's personal odds. Competition from top students is already in them: each rate is what happened to that whole pool. What they can't show is where Theo stands in the pool.</li>
-      <li>They assume he applies Regular Decision to all five (Wesleyan Jan 1, Tufts and WashU Jan 4, Pomona Jan 8; Brown is already in).</li>
-      <li>Rates are for the class that entered in fall 2025: total admits minus Early Decision admits, divided by total applicants minus Early Decision applicants, from each school's 2025–26 Common Data Set. A few of those admits came off the waitlist.</li>
+      <li>They assume he applies Regular Decision to all five (Wesleyan Jan 1, Tufts and WashU Jan 4, Pomona Jan 8; Brown is already in). Brown is the one rate we boosted: 6% for Theo instead of the published 3.9%, here and in the ED2 section above.</li>
+      <li>Rates are for the class that entered in fall 2025 (Brown: fall 2026): total admits minus Early Decision admits, divided by total applicants minus Early Decision applicants, from each school's 2025–26 Common Data Set. A few of those admits came off the waitlist.</li>
       <li>Sources: <a href="https://www.collegetransitions.com/blog/how-to-get-into-wesleyan-university/">Wesleyan</a> · <a href="https://www.collegetransitions.com/blog/tufts-university-inside-the-numbers/">Tufts</a> · <a href="https://www.collegetransitions.com/blog/how-to-get-into-pomona-college/">Pomona</a> (College Transitions, from the Common Data Sets) · WashU and Brown as in the ED2 section above.</li>
     </ul>
   </section>
